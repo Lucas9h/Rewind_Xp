@@ -53,6 +53,30 @@ html,body{height:100%;overflow:hidden}body{background:#194799;-webkit-font-smoot
 .xp-window.inactive{border-color:#7795c4;box-shadow:2px 3px 5px rgba(0,0,0,.34)}
 .xp-window.maximized{left:0!important;top:0!important;width:100%!important;height:100%!important;resize:none;border-radius:0}
 .xp-window.minimized{display:none}
+
+@media (prefers-reduced-motion: no-preference) {
+  #desktop {
+    animation: rewind-reveal 180ms ease-out;
+  }
+
+  .xp-window {
+    animation: xp-window-appear 140ms ease-out;
+    transition: border-color 100ms, box-shadow 100ms;
+  }
+
+  #start-menu:not([hidden]),
+  #programs-menu:not([hidden]),
+  #context-menu:not([hidden]),
+  #crt-settings:not([hidden]),
+  .dialog-mask {
+    animation: rewind-reveal 110ms ease-out;
+  }
+}
+
+@keyframes xp-window-appear {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
 .xp-titlebar{height:29px;min-height:29px;display:flex;align-items:center;padding:2px 3px 2px 4px;gap:5px;background:linear-gradient(to bottom,#0b49ba 0%,#1362d8 19%,#2a80ef 45%,#0c5ad5 84%,#0342b3 100%);border-radius:5px 5px 0 0;position:relative;color:#fff;touch-action:none;user-select:none;cursor:move}
 .xp-titlebar:after{position:absolute;content:"";height:1px;left:5px;right:5px;top:1px;background:linear-gradient(to right,#adccff,transparent)}
 .xp-window.inactive .xp-titlebar{background:linear-gradient(#809bcb,#8faedf 30%,#7597cb 85%,#6c8ebe)}

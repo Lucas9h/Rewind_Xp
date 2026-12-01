@@ -229,6 +229,13 @@ h1:focus { outline: none; }
   .boot-blocks { animation: none; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .profiles:not([hidden]),
+  .powered-off:not([hidden]) .power-console {
+    animation: rewind-reveal 170ms ease-out;
+  }
+}
+
 /* Persistent CRT layer above every session screen. */
 #crt-overlay{position:fixed;inset:0;z-index:999999;pointer-events:none;contain:strict}
 #crt-overlay::before,#crt-overlay::after{content:"";position:absolute;inset:0;pointer-events:none}

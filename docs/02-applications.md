@@ -60,6 +60,9 @@ comparaison de versions et la navigation dans une discothèque numérique.
 - Une navigation qui évoque le site **DaFont** historique.
 - Présentation d'une sélection de typographies étudiées ; chaque police mène à sa **page individuelle**.
 - Conserver la structure générale d'une page DaFont, en y intégrant **un texte explicatif pédagogique supplémentaire**.
+- Le catalogue conserve le thème bleu et permet de basculer entre grille et liste.
+- Le texte d’essai actualise tous les spécimens. Vider le champ rétablit les aperçus par défaut.
+- Les références de design et d’usage sont présentées dans une galerie d’images légendées. Un bouton de téléchargement est proposé lorsque la police peut être distribuée.
 
 ### Contenus attendus
 
@@ -79,6 +82,7 @@ comparaison de versions et la navigation dans une discothèque numérique.
 - Permettre la sélection de **lieux sur la carte**, ouvrant des explications / fiches de lieux.
 - Chaque fiche peut associer **texte, photos et vues de type Street View / environnement** selon les ressources disponibles.
 - Prévoir davantage d'espace pour le texte et **intégrer les images dans la fiche**, plutôt que de réduire l'information à une petite infobulle.
+- La fiche peut s’agrandir dans la zone de carte. Sa galerie accueille plusieurs images légendées et se parcourt avec des commandes manuelles.
 - Utiliser les icônes vintage adaptées à l'application.
 
 ### Problèmes historiques signalés (à auditer)
@@ -98,6 +102,7 @@ comparaison de versions et la navigation dans une discothèque numérique.
 
 - Utiliser le langage d'un **eBay d'époque** pour parler d'objets de design des années 2000.
 - Présenter les objets dans des **fiches de type annonce**, tout en conservant leur dimension culturelle (concepteur, date, contexte, matériaux, portée graphique et historique, sources).
+- Afficher une vignette par objet dans le catalogue et un carrousel manuel d’images légendées dans sa fiche.
 
 ### À DÉFINIR
 

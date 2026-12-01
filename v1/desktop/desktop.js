@@ -1,6 +1,9 @@
 /* Windows XP — browser-based desktop emulation. No network or framework required. */
 import { createWindowManager } from './windows.mjs';
 import { mountInternetExplorer } from './apps/internet/internet.mjs';
+import { mountEarth } from './apps/earth/earth.mjs';
+import { mountMediaPlayer } from './apps/media/player.mjs';
+import { mountPhotoshop } from './apps/photoshop/photoshop.mjs';
 
 (() => {
   'use strict';
@@ -25,12 +28,12 @@ import { mountInternetExplorer } from './apps/internet/internet.mjs';
     recycle: {title:'Corbeille',icon:'Recycle Bin Empty',w:690,h:475, mount: renderExplorer},
     explorer: {title:'Explorateur Windows',icon:'Windows Explorer',w:790,h:555, mount: renderExplorer},
     internet: {title:'Internet Explorer 7',icon:'Internet Explorer',w:1020,h:690,mount:mountInternetExplorer},
-    earth: {title:'Google Earth',icon:'Globe',w:990,h:650},
+    earth: {title:'Google Earth',icon:'Globe',w:990,h:650,mount:mountEarth},
     notepad: {title:'Sans titre - Bloc-notes',icon:'Nodepad',w:690,h:465, mount: renderNotepad},
     paint: {title:'Sans titre - Paint',icon:'Paint',w:840,h:590, mount: renderPaint},
     calculator: {title:'Calculatrice',icon:'Calculator',w:287,h:340, mount: renderCalculator},
-    mediaplayer:{title:'Lecteur Windows Media',icon:'Windows Media Player',w:890,h:625},
-    photoshop:{title:'Adobe Photoshop CS2',icon:'Paint',w:1110,h:705},
+    mediaplayer:{title:'Lecteur Windows Media',icon:'Windows Media Player',w:890,h:625,mount:mountMediaPlayer},
+    photoshop:{title:'Adobe Photoshop CS2',icon:'Paint',w:1110,h:705,mount:mountPhotoshop},
     minesweeper:{title:'Démineur',icon:'Minesweeper',w:285,h:368, mount: renderMinesweeper},
     control:{title:'Panneau de configuration',icon:'Control Panel',w:770,h:535, mount: renderExplorer},
     run:{title:'Exécuter',icon:'Run',w:383,h:205, mount: renderRun},

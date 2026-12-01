@@ -1,6 +1,6 @@
 # Rewind XP — Reprendre le projet
 
-**État de la V1 au 18 novembre 2026**
+**État de la V1 au 1er décembre 2026**
 
 Rewind XP est une expérience pédagogique sur la culture graphique des années
 2000. Le visiteur explore les recherches du groupe à travers des interfaces
@@ -25,10 +25,19 @@ sur `http://127.0.0.1:4173/`. Les corrections courantes concernent la V1.
   Suivante.
 - Effet CRT permanent sur les quatre écrans. Le réglage d'intensité est
   disponible dans la zone de notification et conservé localement.
-- IE7, Google Earth, Photoshop et Windows Media Player sont présents sous
-  forme de raccourcis dans la V1. Le parcours narratif et Pix sont à explorer
-  dans le prototype historique. Le statut de chaque fonction est détaillé
-  dans la roadmap et les audits liés plus bas.
+
+| Depuis | Application | État de la V1 |
+| --- | --- | --- |
+| Bureau → IE7 | Wikipédia, article « Années 2000 » | Validée |
+| Accueil IE7 | DaFont, catalogue, texte d’essai, fiches et téléchargement VT323 | Validée |
+| Bureau | Google Earth, globe interactif, cinq lieux et fiches agrandissables | Validée |
+| Accueil IE7 | eBay, six annonces illustrées avec recherche, filtres et carrousels | Validée |
+| Bureau | Windows Media Player, lecteur de fichiers locaux et six fiches | Validée |
+| Accueil IE7 | DeviantArt, six études, favoris et commentaires de session | Intégrée, à valider |
+| Bureau | Photoshop CS2, cinq documents, calques et export JPEG | Intégrée, à valider |
+
+La validation indique un arbitrage du responsable. Les contrôles et les
+vérifications navigateur encore à faire figurent dans la roadmap.
 
 ## Où intervenir
 
@@ -38,15 +47,21 @@ sur `http://127.0.0.1:4173/`. Les corrections courantes concernent la V1.
 | [v1/design-system.css](../v1/design-system.css) | Typographie, couleurs de texte et focus partagés entre la page et le bureau. |
 | [v1/desktop/desktop.js](../v1/desktop/desktop.js) | Registre des applications, menus, raccourcis et accessoires. |
 | [v1/desktop/windows.mjs](../v1/desktop/windows.mjs) | Fenêtres, focus, barre des tâches et libération des ressources à la fermeture. |
-| [v1/desktop/apps/](../v1/desktop/apps/) | Styles hérités pour les futures intégrations d'IE7, Wikipédia et Google Earth. |
+| [v1/desktop/apps/](../v1/desktop/apps/) | Modules IE7 et ses sites, Google Earth, Windows Media Player et Photoshop CS2. |
 | [public/assets/](../public/assets/) | Icônes du kit, logo Windows XP, fond Bliss et police VT323 avec sa licence. Les URLs consommées par la V1 sont définies dans [son serveur local](../v1/serve.mjs). |
 
-Pour continuer, intégrer une application à la fois à partir de `legacy/`,
-en conservant le registre et le gestionnaire de fenêtres. Une application
-peut utiliser `mount(win, signal)` pour connecter son interface et libérer
-ses ressources à la fermeture. Rejouer les transitions de session et les
-interactions de fenêtres après chaque intégration. Le scénario et l'identité
-finale de Pix restent à arbitrer avec le groupe.
+Pour la reprise, ouvrir DeviantArt et Photoshop depuis leurs entrées
+habituelles. Dans DeviantArt, publier un commentaire, fermer puis rouvrir
+IE7 et vérifier qu’il disparaît à la fermeture de session. Dans Photoshop,
+déplacer et masquer des calques, changer de document puis exporter un JPEG.
+Terminer la revue des contenus avec les recherches, visuels et crédits
+fournis par les groupes. Pour Windows Media Player, essayer un fichier
+audio et un fichier vidéo réels dans le navigateur.
+
+Conserver `mount(win, signal)` pour brancher les applications et libérer
+leurs ressources à la fermeture. Le prototype historique reste la
+référence du parcours guidé. Le rôle de Pix et les passerelles dans la V1
+restent à arbitrer avec le groupe.
 
 ## Références et décisions
 

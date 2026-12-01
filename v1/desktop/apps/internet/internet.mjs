@@ -1,4 +1,9 @@
 import { years2000Article } from './years-2000.mjs';
+import { bindDaFont, dafontPages } from './dafont.mjs';
+import { bindEbay, ebayPages } from './ebay.mjs';
+import { bindDeviantArt, deviantArtPages } from './deviantart.mjs';
+
+const archivePages = [...dafontPages, ...ebayPages, ...deviantArtPages];
 
 const internetIcon = '/desktop/icons/Internet%20Explorer.png';
 
@@ -51,9 +56,15 @@ export function mountInternetExplorer(win, signal) {
         <div class="ie7-homepage" data-ie-page="home">
           <h1 tabindex="-1">Rewind XP</h1>
           <p>Explorez la culture graphique des années 2000.</p>
-          <a href="rewind://wikipedia/annees-2000" data-ie-action="history">Lire l’article « Années 2000 » sur Wikipédia</a>
+          <ul class="ie7-archive-links">
+            <li><a href="rewind://wikipedia/annees-2000" data-ie-action="history">Lire l’article « Années 2000 » sur Wikipédia</a></li>
+            <li><a href="rewind://dafont" data-ie-action="dafont">Explorer les polices sur DaFont</a></li>
+            <li><a href="rewind://ebay" data-ie-action="ebay">Découvrir les objets de design sur eBay</a></li>
+            <li><a href="rewind://deviantart" data-ie-action="deviantart">Explorer la galerie deviantArt</a></li>
+          </ul>
         </div>
         ${years2000Article}
+        ${archivePages.map(view => view.html).join('')}
       </div>
     </div>
     <div class="ie-statusbar">
@@ -73,6 +84,9 @@ export function mountInternetExplorer(win, signal) {
     home: { element: page.querySelector('[data-ie-page="home"]'), title: 'Accueil', address: 'rewind://accueil' },
     history: { element: page.querySelector('[data-ie-page="history"]'), title: 'Années 2000', address: 'rewind://wikipedia/annees-2000' },
   };
+  for (const { key, title, address } of archivePages) {
+    views[key] = { element: page.querySelector(`[data-ie-page="${key}"]`), title, address };
+  }
   const entries = [{ key: 'home', scrollTop: 0 }];
   let position = 0;
   let activeView = views.home;
@@ -86,10 +100,14 @@ export function mountInternetExplorer(win, signal) {
   const zoom = content.querySelector('.rewind-ie-zoom');
   const tools = content.querySelector('#rewind-ie-tools');
   const toolsButton = content.querySelector('[data-ie-action="tools"]');
-  const searchable = [...page.querySelectorAll('h1, h2, h3, .wiki-intro, .wiki-section > p, .ie7-homepage > p')].map(element => ({
+  const searchable = [...page.querySelectorAll('h1, h2:not(:has(a)), h3, .wiki-intro, .wiki-section > p, .ie7-homepage > p, .font-archive-body > p:not(.font-specimen), .market-body > p:not(:has(a), [role]), .da-analysis > p')].map(element => ({
     element,
     text: element.textContent,
   }));
+
+  bindDaFont(page, signal);
+  bindEbay(page, signal);
+  bindDeviantArt(page, signal);
 
   function showTools(open) {
     tools.hidden = !open;
@@ -101,9 +119,12 @@ export function mountInternetExplorer(win, signal) {
   }
 
   function showEntry(entry) {
-    activeView.element.hidden = true;
-    activeView = views[entry.key];
-    activeView.element.hidden = false;
+    const nextView = views[entry.key];
+    if (activeView !== nextView) {
+      activeView.element.hidden = true;
+      activeView = nextView;
+      activeView.element.hidden = false;
+    }
     address.value = activeView.address;
     tabLabel.textContent = activeView.title;
     back.disabled = position === 0;
@@ -152,12 +173,13 @@ export function mountInternetExplorer(win, signal) {
     firstMatch?.scrollIntoView({ block: 'nearest' });
   }, { signal });
 
-  for (const link of content.querySelectorAll('[data-ie-action="home"], [data-ie-action="history"]')) {
+  for (const link of page.querySelectorAll('a[data-ie-action]')) {
     link.addEventListener('click', event => {
       event.preventDefault();
       navigate(link.dataset.ieAction);
     }, { signal });
   }
+  content.querySelector('button[data-ie-action="home"]').addEventListener('click', () => navigate('home'), { signal });
   back.addEventListener('click', () => moveHistory(-1), { signal });
   forward.addEventListener('click', () => moveHistory(1), { signal });
   for (const link of page.querySelectorAll('[data-wiki-jump]')) {

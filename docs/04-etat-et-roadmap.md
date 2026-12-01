@@ -2,6 +2,147 @@
 
 ## V1 — Socle de session
 
+### Transmission — 1er décembre 2026
+
+Wikipédia, DaFont, Google Earth, eBay et Windows Media Player sont validés
+en V1 par le responsable. DeviantArt et Photoshop CS2 sont intégrés et
+attendent la revue navigateur et la validation. Le [guide de reprise](README.md)
+réunit les points d’entrée et les vérifications à reprendre.
+
+Les contenus provisoires restent identifiés dans les applications.
+Les recherches et crédits des groupes, les extraits audiovisuels
+autorisés et les choix de narration sont les principaux travaux éditoriaux
+à poursuivre. Les éléments du parcours guidé, dont Pix et la publication
+simulée d’un export Photoshop dans DeviantArt, restent consultables dans
+le prototype historique.
+
+### DeviantArt et Photoshop CS2 — 1er décembre 2026
+
+DeviantArt s’ouvre depuis l’accueil IE7. La galerie contient six études
+illustratives avec filtre, description, analyse, favoris et commentaires.
+Les contributions restent en mémoire dans la session du bureau. Le
+rechargement de la session restaure les commentaires fictifs d’origine.
+Photoshop CS2 s’ouvre depuis le bureau avec cinq documents provisoires.
+Chaque document prend en charge la visibilité et le déplacement des
+calques, le quadrillage, la réinitialisation et l’export JPEG.
+
+Un contrôle Node couvre le filtre et les commentaires textuels, la reprise
+des contributions à la réouverture, les calques, le déplacement, la
+réinitialisation et le déclenchement de l’export. Les routes répondent
+en HTTP 200 et les trois tests de fenêtres passent. Le rendu dans le
+navigateur et la validation du responsable restent à vérifier.
+
+### Windows Media Player — 1er décembre 2026
+
+Le raccourci de la V1 ouvre un lecteur de fichiers audio et vidéo locaux
+et une bibliothèque de six fiches réparties entre cinéma, séries et
+musique. Les fiches s’ouvrent indépendamment de la lecture. Les routes
+répondent en HTTP 200. Un contrôle Node avec média simulé couvre l’import,
+la lecture, l’arrêt, le déplacement, le volume, le changement de fichier,
+la fermeture et la consultation des fiches. Les trois tests de fenêtres
+passent. Le rendu et le décodage de fichiers réels restent à vérifier
+dans le navigateur.
+
+### eBay — 1er décembre 2026
+
+L’accueil IE7 donne accès à un catalogue de six objets avec recherche,
+filtre par catégorie et prix fictifs. Chaque annonce présente les
+matériaux, le contexte, une analyse et une source. Un contrôle Node
+vérifie la recherche combinée au filtre, l’état vide et les six liens.
+Le serveur livre le module et les six icônes en HTTP 200. Les trois
+tests de fenêtres passent. Le rendu et la navigation dans le navigateur
+restent à valider. Les icônes sont des repères de catégorie provisoires.
+
+Les vignettes illustrées remplacent les icônes de catégorie. Chaque fiche
+présente une vue d’ensemble et un détail sous forme de carrousel manuel.
+Un contrôle Node a confirmé les douze PNG servis, leurs dimensions,
+les six vignettes et la navigation dans les deux sens.
+
+### État des transitions — 1er décembre 2026
+
+| Zone | État observé et ajustement |
+| --- | --- |
+| Session | Le démarrage possédait déjà sa barre animée. Les écrans de connexion et d’arrêt et l’arrivée au bureau gagnent un fondu de 170 à 180 ms. |
+| Bureau | L’ouverture ou la restauration d’une fenêtre possédait déjà un fondu. Le menu Démarrer, Tous les programmes, le menu contextuel, les réglages CRT et les dialogues de session gagnent un fondu de 110 ms. Le déplacement, la réduction et la fermeture restent immédiats. |
+| IE7 | Un changement de document, y compris vers Wikipédia, le catalogue DaFont et ses fiches, affiche un fondu de 115 ms. Le menu Outils utilise le même effet. Le texte d’essai, les filtres et le défilement restent immédiats. |
+| Google Earth | La rotation vers le lieu et l’apparition de la fiche sont déjà prévues. Le déplacement manuel et le zoom répondent directement. |
+
+Les nouveaux effets sont conditionnés par `prefers-reduced-motion`.
+Un contrôle HTTP vérifie la livraison des feuilles, leurs sélecteurs
+et l’inclusion de la feuille partagée dans les deux points d’entrée.
+Les trois tests du gestionnaire de fenêtres passent. Le rendu des nouveaux
+fondus reste à contrôler dans le navigateur.
+
+### Google Earth — 1er décembre 2026
+
+Le raccourci Google Earth du bureau ouvre le module local. Le moteur du
+prototype et sa texture servent au globe interactif, et cinq lieux hérités
+ouvrent des fiches avec illustrations stylisées. Les routes du module
+répondent en HTTP 200, les données des cinq lieux et la signature JPEG ont
+été contrôlées avec Node, et les trois tests de fenêtres passent. Le
+contrôle visuel et les essais d’interaction restent à réaliser.
+
+Les fenêtres ont désormais une apparition brève. Un contrôle Node avec
+horloge de rendu simulée confirme le déplacement progressif du globe,
+l’affichage différé de la fiche, le remplacement d’un trajet par une
+nouvelle sélection, l’affichage immédiat en mouvement réduit et l’annulation
+de l’image en attente à la fermeture. Le rendu des transitions reste à
+vérifier dans le navigateur.
+
+La fiche Google Earth propose un mode Pleine fiche, des sections de
+présentation et d’analyse et un carrousel manuel. Un contrôle Node confirme
+l’agrandissement et sa bascule inverse, le compteur, les deux directions
+du carrousel et la fermeture. Le contenu actuel reprend l’illustration
+du prototype et une vue du globe lorsque sa texture est chargée.
+
+### DaFont — 1er décembre 2026
+
+L’accueil d’IE7 donne accès au catalogue DaFont et à six fiches
+provisoires issues des spécimens du prototype. Dans l’aperçu VS Code,
+le catalogue affiche les six entrées. La fiche Techno 2000, le retour
+au catalogue et les boutons Précédente et Suivante ont été vérifiés.
+Les trois tests du gestionnaire de fenêtres passent. La sélection des
+polices définitives et la validation de la V1 restent à recueillir.
+
+Après reprise de la direction graphique, la grille bleue et la colonne
+de thèmes ont été observées dans l’aperçu VS Code. Le filtre Techno affiche
+Techno 2000 et masque Pixel 8bit. Le bouton Tous réaffiche les deux entrées.
+
+La vue Liste et le texte d’essai partagent le même catalogue. Un contrôle
+Node des événements vérifie le changement de vue, le filtre, la mise à jour
+des aperçus et leur restauration quand le champ est vidé. Les six fiches
+provisoires reprennent les rubriques prévues. Le rendu de cette itération
+reste à vérifier dans le navigateur.
+
+Les six fiches proposent un exemple de composition et un lien vers la
+référence officielle de leur police d’aperçu. La fiche Pixel 8bit ajoute
+VT323 comme police libre complémentaire. Après relance du serveur, la
+route `/assets/fonts/VT323.zip` répond en HTTP 200 et l’archive contient
+le TTF et la licence OFL.
+
+Les fiches DaFont présentent ensuite deux compositions originales chacune
+dans une galerie d’images cliquables. Un contrôle Node confirme les
+douze PNG en HTTP 200 et leurs dimensions de 720 × 420, ainsi que le
+bouton de téléchargement dans Pixel 8bit et la réponse du ZIP.
+
+### Revue IE7 et Wikipédia — 1er décembre 2026
+
+Dans l’aperçu local de VS Code, ouvrir IE7 depuis le bureau, cliquer sur
+« Années 2000 », puis sur Précédente et Suivante. L’accueil et l’article
+s’affichent et les boutons reflètent l’état de l’historique. Le menu
+Outils affiche ses commandes de recherche et de zoom. La recherche
+« YouTube » fait apparaître le terme dans l’article. Le cadre IE7,
+le sommaire et l’infobox sont visibles. Le responsable a validé
+la V1 de Wikipédia le 1er décembre 2026.
+
+### Vérification du lancement local — 1er décembre 2026
+
+`node v1/serve.mjs` démarre sur `127.0.0.1:4174`. Les requêtes GET
+vers `/`, `/desktop/`, `/desktop/apps/internet/internet.mjs` et
+`/assets/wallpaper.jpg` répondent en HTTP 200. Les trois tests de
+`node --test v1/desktop/windows.test.mjs` passent. La vérification
+couvre les réponses du serveur et les tests Node.
+
 ### Premier article Wikipédia — 19 novembre 2026
 
 Depuis l'accueil IE7, ouvrir « Années 2000 » pour accéder aux six récits

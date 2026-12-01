@@ -48,6 +48,46 @@ pour ce premier lot.
 l'interface historique comme référence et intégrer les visuels et
 les expériences interactives dans le corps de l'article.
 
+**1er décembre 2026 — VALIDÉ.** Le responsable valide la V1 de Wikipédia
+dans IE7. Les applications suivantes seront soumises une par une à une
+validation du graphisme et des fonctionnalités.
+
+**1er décembre 2026 — RÉFÉRENCE FOURNIE.** Pour DaFont, le responsable
+fournit une capture avec fond blanc, bandeau noir, thèmes à gauche et
+spécimens bleus en grille. Elle remplace la direction beige du premier essai.
+
+**1er décembre 2026 — VALIDÉ.** Conserver le thème bleu de DaFont, ajouter
+une vue Liste en plus de la grille et appliquer un texte d’essai commun aux
+spécimens. Les fiches suivent la structure éditoriale des spécifications.
+
+**1er décembre 2026 — VALIDÉ.** Le responsable valide DaFont pour la V1,
+avec la galerie de références et le bouton de téléchargement de VT323.
+
+**1er décembre 2026 — VALIDÉ.** Ajouter des transitions courtes aux fenêtres
+et animer la rotation du globe puis l’apparition des fiches de Google Earth.
+
+**1er décembre 2026 — VALIDÉ.** Étendre les transitions courtes aux
+changements d’écran et de document ainsi qu’aux panneaux temporaires,
+avec prise en compte du mouvement réduit.
+
+**1er décembre 2026 — VALIDÉ.** Prévoir des fiches de lieux plus spacieuses
+et plusieurs images dans Google Earth. Le premier lot utilise une fiche
+agrandissable avec un carrousel manuel.
+
+**1er décembre 2026 — VALIDÉ.** Le responsable valide Google Earth V1
+avec son globe, ses transitions et ses fiches agrandissables. eBay est
+l’application suivante à soumettre.
+
+**1er décembre 2026 — VALIDÉ.** Pour eBay, afficher une vignette dans
+chaque ligne du catalogue et un carrousel dans chaque fiche produit.
+
+**1er décembre 2026 — VALIDÉ.** Le responsable valide eBay V1 avec
+ses vignettes et ses carrousels. Windows Media Player est l’application
+suivante à soumettre.
+
+**1er décembre 2026 — VALIDÉ.** Le responsable valide Windows Media
+Player V1 et demande les V1 des applications restantes.
+
 ## Décisions non encore verrouillées
 
 - Architecture React / Vite vs poursuite du HTML existant : **proposition**, pas migration actée.

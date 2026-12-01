@@ -10,3 +10,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
+@keyframes rewind-reveal {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}

@@ -37,3 +37,81 @@
 .ge-intro{display:flex;align-items:flex-start;gap:6px}
 .ge-intro-text{display:block}
 .ge-meta-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+
+.ge-shell button { cursor: pointer; }
+.ge-sidebar { width: clamp(115px, 30%, 228px); }
+.ge-local-layers { height: auto; }
+.ge-load-status {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  color: #fff;
+  pointer-events: none;
+}
+.ge-local-sheet {
+  width: calc(100% - 28px);
+  min-height: 0;
+  max-height: 55%;
+  overflow: auto;
+}
+.ge-local-sheet.ge-sheet-expanded {
+  inset: 12px 14px 14px;
+  width: auto;
+  max-height: none;
+}
+.ge-sheet-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #becde0;
+}
+.ge-sheet-actions, .ge-gallery-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ge-gallery-controls { justify-content: center; padding-top: 6px; }
+.ge-gallery-controls[hidden] { display: none; }
+.ge-local-sheet :is(.ge-sheet-actions, .ge-gallery-controls) button {
+  position: static;
+  min-width: 24px;
+  min-height: 22px;
+  padding: 2px 6px;
+  border: 1px solid #8a9eb7;
+  border-radius: 2px;
+  background: linear-gradient(#fff, #dce7f4);
+  color: #174c89;
+  font: inherit;
+}
+.ge-sheet-research h4 { margin: 0 0 5px; font-size: 13px; }
+.ge-sheet-research p { max-width: 70ch; }
+.ge-local-sheet .ge-placemark-layout {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+.ge-local-sheet figure { margin: 0; }
+.ge-local-sheet img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  max-height: min(190px, 30vh);
+  object-fit: contain;
+  background: #e4ecf7;
+}
+.ge-sheet-expanded img { max-height: min(320px, 45vh); }
+.ge-local-sheet figcaption { margin-top: 4px; color: #43566b; }
+.ge-local-sheet[hidden], .ge-load-status[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .ge-local-sheet:not([hidden]) { animation: ge-sheet-appear 170ms ease-out; }
+}
+@keyframes ge-sheet-appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ge-scene { container-type: inline-size; }
+@container (max-width: 440px) {
+  .ge-local-sheet .ge-placemark-layout { grid-template-columns: minmax(0, 1fr); }
+  .ge-compass { display: none; }
+}

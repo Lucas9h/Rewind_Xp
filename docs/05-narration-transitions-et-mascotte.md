@@ -49,6 +49,16 @@ Les transitions sont à envisager à plusieurs niveaux :
 
 Ne pas imposer d'animation longue, de séquence bloquante, de narration automatique, d'effet sonore ou de mécanisme de progression sans validation. Préserver la fluidité et la lisibilité.
 
+**1er décembre 2026 — VALIDÉ.** Ajouter une apparition brève des
+fenêtres. Dans Google Earth, la sélection d’un lieu déplace le globe
+jusqu’au repère, puis fait apparaître la fiche. Le réglage de mouvement
+réduit rend ces changements immédiats.
+
+**1er décembre 2026 — VALIDÉ.** Étendre les transitions de la V1 quand
+elles aident à repérer un changement d’écran, l’ouverture d’un panneau
+ou la navigation vers un autre document. Les interactions directes
+restent immédiates, notamment le déplacement des fenêtres et la saisie.
+
 ## 5. Mascotte ou figure d'accompagnement
 
 **Sujet explicitement signalé par le responsable du projet :** une mascotte fait partie des éléments narratifs évoqués au cours de la conception. **La documentation précédente ne donne pas de définition exploitable de ses caractéristiques** ; elles sont donc en attente de récupération / confirmation.

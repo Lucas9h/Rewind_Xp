@@ -9,12 +9,25 @@ const routes = new Map([
   ['/design-system.css', ['./design-system.css', 'text/css; charset=utf-8']],
   ['/styles.css', ['./styles.css', 'text/css; charset=utf-8']],
   ['/assets/fonts/VT323-Regular.ttf', ['../public/assets/fonts/VT323-Regular.ttf', 'font/ttf']],
+  ['/assets/fonts/VT323.zip', ['../public/assets/fonts/VT323.zip', 'application/zip']],
   ['/session.mjs', ['./session.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/', ['./desktop/index.html', 'text/html; charset=utf-8']],
   ['/desktop/styles.css', ['./desktop/styles.css', 'text/css; charset=utf-8']],
   ['/desktop/desktop.js', ['./desktop/desktop.js', 'text/javascript; charset=utf-8']],
   ['/desktop/windows.mjs', ['./desktop/windows.mjs', 'text/javascript; charset=utf-8']],
+  ['/desktop/apps/earth/earth.mjs', ['./desktop/apps/earth/earth.mjs', 'text/javascript; charset=utf-8']],
+  ['/desktop/apps/earth/places.mjs', ['./desktop/apps/earth/places.mjs', 'text/javascript; charset=utf-8']],
+  ['/desktop/apps/earth/styles.css', ['./desktop/apps/earth/styles.css', 'text/css; charset=utf-8']],
+  ['/desktop/apps/earth/globe.jpg', ['./desktop/apps/earth/globe.jpg', 'image/jpeg']],
+  ['/desktop/apps/media/player.mjs', ['./desktop/apps/media/player.mjs', 'text/javascript; charset=utf-8']],
+  ['/desktop/apps/media/library.mjs', ['./desktop/apps/media/library.mjs', 'text/javascript; charset=utf-8']],
+  ['/desktop/apps/media/styles.css', ['./desktop/apps/media/styles.css', 'text/css; charset=utf-8']],
+  ['/desktop/apps/photoshop/photoshop.mjs', ['./desktop/apps/photoshop/photoshop.mjs', 'text/javascript; charset=utf-8']],
+  ['/desktop/apps/photoshop/styles.css', ['./desktop/apps/photoshop/styles.css', 'text/css; charset=utf-8']],
   ['/desktop/apps/internet/internet.mjs', ['./desktop/apps/internet/internet.mjs', 'text/javascript; charset=utf-8']],
+  ['/desktop/apps/internet/dafont.mjs', ['./desktop/apps/internet/dafont.mjs', 'text/javascript; charset=utf-8']],
+  ['/desktop/apps/internet/ebay.mjs', ['./desktop/apps/internet/ebay.mjs', 'text/javascript; charset=utf-8']],
+  ['/desktop/apps/internet/deviantart.mjs', ['./desktop/apps/internet/deviantart.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/internet/years-2000.mjs', ['./desktop/apps/internet/years-2000.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/internet/styles.css', ['./desktop/apps/internet/styles.css', 'text/css; charset=utf-8']],
   ['/assets/flag.png', [iconFolder + 'Windows Flag.png', 'image/png']],
@@ -25,6 +38,14 @@ const routes = new Map([
 for (const icon of await readdir(new URL(iconFolder, import.meta.url))) {
   if (icon.endsWith('.png')) {
     routes.set('/desktop/icons/' + encodeURIComponent(icon), [iconFolder + icon, 'image/png']);
+  }
+}
+for (const gallery of ['dafont', 'ebay']) {
+  const folder = `../public/assets/images/${gallery}/`;
+  for (const image of await readdir(new URL(folder, import.meta.url))) {
+    if (image.endsWith('.png')) {
+      routes.set(`/assets/images/${gallery}/` + encodeURIComponent(image), [folder + image, 'image/png']);
+    }
   }
 }
 
