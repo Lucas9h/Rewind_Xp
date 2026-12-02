@@ -126,7 +126,7 @@ export function mountInternetExplorer(win, signal) {
   const historyPanel = content.querySelector('#rewind-ie-history');
   const historyList = historyPanel.querySelector('ol');
   const historyToggle = content.querySelector('.rewind-ie-history-toggle');
-  const searchable = [...page.querySelectorAll('h1, h2:not(:has(a)), h3, .wiki-intro, .wiki-section > p, .ie7-portal-banner p, .ie7-archive-links a > :is(strong, span:last-child), .font-archive-body > p:not(.font-specimen), .market-body > p:not(:has(a), [role]), .da-analysis > p')].map(element => ({
+  const searchable = [...page.querySelectorAll('h1, :is(h2, h3):not(:has(a)), .wiki-intro, .wiki-section > p, .ie7-portal-banner p, .ie7-archive-links a > :is(strong, span:last-child), .font-archive-body > p:not(.font-specimen), .market-description > p, .da-analysis > p')].map(element => ({
     element,
     text: element.textContent,
   }));

@@ -2,12 +2,18 @@ import { objects } from './ebay-objects.mjs';
 
 const catalogAddress = 'rewind://ebay';
 const header = `<header class="market-header">
-  <img class="market-logo" src="/assets/images/ie7/ebay.svg" alt="eBay" width="1543" height="642">
-  <a href="${catalogAddress}" data-ie-action="ebay">Catalogue</a>
-  <a href="rewind://accueil" data-ie-action="home">Accueil Rewind XP</a>
+  <div class="market-brand">
+    <img class="market-logo" src="/assets/images/ie7/ebay.svg" alt="eBay" width="1543" height="642">
+    <span>Archives Rewind XP</span>
+  </div>
+  <nav aria-label="Navigation eBay">
+    <a href="${catalogAddress}" data-ie-action="ebay">Catalogue</a>
+    <a href="rewind://accueil" data-ie-action="home">Accueil Rewind XP</a>
+  </nav>
 </header>`;
 const imagePath = name => `/assets/images/ebay/recherche/${name}`;
 const categories = [...new Set(objects.map(object => object.category))];
+const featured = [['imac', 'iMac G4'], ['ghost', 'Louis Ghost'], ['nintendo-ds', 'Nintendo DS']];
 
 export const ebayPages = [
   {
@@ -17,10 +23,20 @@ export const ebayPages = [
     html: `<section class="market-archive" data-ie-page="ebay" hidden>
       ${header}
       <div class="market-body">
-        <form class="market-search" role="search" aria-label="Recherche dans le catalogue eBay">
+        <div class="market-welcome">
+          <h1 tabindex="-1">Objets de design des années 2000</h1>
+          <div class="market-featured" aria-label="Objets à découvrir">
+            ${featured.map(([id, label]) => {
+              const { images } = objects.find(object => object.id === id);
+              return `<a href="${catalogAddress}/${id}" data-ie-action="ebay-${id}">
+                <img src="${imagePath(images[0][0])}" alt="" loading="lazy"><span>${label}</span>
+              </a>`;
+            }).join('')}
+          </div>
+        </div>
+        <form id="market-search" class="market-search" role="search" aria-label="Recherche dans le catalogue eBay">
           <label>Rechercher un objet <input type="search" name="query"></label>
           <label>Catégorie <select name="category"><option value="">Toutes</option>${categories.map(category => `<option>${category}</option>`).join('')}</select></label>
-          <label>Trier par <select name="sort"><option value="">Ordre du catalogue</option><option value="year">Année</option><option value="category">Catégorie</option></select></label>
           <button type="submit">Rechercher</button>
         </form>
         <div class="market-catalog-layout">
@@ -28,19 +44,24 @@ export const ebayPages = [
             <h2>Catégories</h2>
             ${['', ...categories].map(category => `<button type="button" data-market-category="${category}" aria-pressed="${!category}">${category || 'Toutes les catégories'}</button>`).join('')}
           </aside>
-          <section class="market-catalog" aria-label="Résultats">
-        <h1 tabindex="-1">Objets de design des années 2000</h1>
-        <div class="market-results-bar"><p class="market-results" role="status">${objects.length} annonces</p><span>Prix fictifs</span></div>
-        <ul class="market-list">
-          ${objects.map(object => `<li data-market-object="${object.id}">
-            <a class="market-thumbnail" href="${catalogAddress}/${object.id}" data-ie-action="ebay-${object.id}" aria-label="Voir ${object.title}">
-              <img src="${imagePath(object.images[0][0])}" alt="" loading="lazy">
-            </a>
-            <div><h2><a href="${catalogAddress}/${object.id}" data-ie-action="ebay-${object.id}">${object.title}</a></h2>
-            <p>${object.category} · ${object.year}</p></div>
-            <span class="market-price"><b>${object.price}</b><small>Prix fictif</small></span>
-          </li>`).join('')}
-        </ul>
+          <section class="market-catalog" aria-labelledby="market-results-title">
+            <h2 id="market-results-title">Annonces</h2>
+            <div class="market-results-bar">
+              <label>Trier par <select form="market-search" name="sort"><option value="">Ordre du catalogue</option><option value="year">Année</option><option value="category">Catégorie</option></select></label>
+              <p class="market-results" role="status">${objects.length} annonces</p>
+            </div>
+            <div class="market-columns market-list-row" aria-hidden="true"><span>Photo</span><span>Objet</span><span>Année</span><span>Prix fictif</span></div>
+            <ul class="market-list">
+              ${objects.map(object => `<li class="market-list-row" data-market-object="${object.id}">
+                <a class="market-thumbnail" href="${catalogAddress}/${object.id}" data-ie-action="ebay-${object.id}" aria-label="Voir ${object.title}">
+                  <img src="${imagePath(object.images[0][0])}" alt="" loading="lazy">
+                </a>
+                <div><h3><a href="${catalogAddress}/${object.id}" data-ie-action="ebay-${object.id}">${object.title}</a></h3>
+                <p>${object.category}</p></div>
+                <span class="market-year">${object.year}</span>
+                <span class="market-price"><b>${object.price}</b><small>Prix fictif</small></span>
+              </li>`).join('')}
+            </ul>
           </section>
         </div>
       </div>
@@ -54,7 +75,7 @@ export const ebayPages = [
       ${header}
       <div class="market-body">
         <p class="market-breadcrumb"><a href="${catalogAddress}" data-ie-action="ebay">Catalogue</a> › ${object.category}</p>
-        <h1 tabindex="-1">${object.title}</h1>
+        <h1 class="market-item-title" tabindex="-1">${object.title}</h1>
         <div class="market-details">
           <div class="market-gallery" role="group" aria-label="Galerie du produit">
             ${object.images.map(([name, caption, credit, source], index) => `<figure ${index ? 'hidden' : ''}>
@@ -84,10 +105,12 @@ export const ebayPages = [
           </dl>
           </div>
         </div>
-        <h2>Contexte</h2><p>${object.context}</p>
-        <h2>Analyse du design</h2><p>${object.analysis}</p>
-        <h2>Importance</h2><p>${object.importance}</p>
-        <h2>Sources</h2><ul class="market-sources">${object.sources.map(([label, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a></li>`).join('')}</ul>
+        <div class="market-description">
+          <h2>Contexte</h2><p>${object.context}</p>
+          <h2>Analyse du design</h2><p>${object.analysis}</p>
+          <h2>Importance</h2><p>${object.importance}</p>
+          <h2>Sources</h2><ul class="market-sources">${object.sources.map(([label, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a></li>`).join('')}</ul>
+        </div>
       </div>
     </article>`,
   })),

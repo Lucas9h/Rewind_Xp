@@ -2,6 +2,15 @@
 
 ## V1 — Socle de session
 
+### Accueil eBay inspiré de 2003–2004
+
+Le bandeau bleu présente trois objets du catalogue. La recherche jaune,
+les catégories à gauche et les annonces en lignes reprennent les repères
+décrits dans la [comparaison des archives eBay](references/ebay/README.md#comparaison-20032004).
+Dans Chrome, à 1 440, 1 024, 768, 390 et 320 px, la recherche, le filtre,
+le tri par année, le retour au catalogue et les dix galeries de quatre
+images ont été vérifiés. Les trois tests de fenêtres passent.
+
 ### Fonctions Photoshop du prototype historique — 2 décembre 2026
 
 La V1 reprend les cinq onglets de documents, le compteur de consultation,
