@@ -31,10 +31,10 @@ sur `http://127.0.0.1:4173/`. Les corrections courantes concernent la V1.
 | Bureau → IE7 | Wikipédia, article « Années 2000 » | Validée |
 | Accueil IE7 | DaFont, catalogue, texte d’essai, fiches et téléchargement VT323 | Validée |
 | Bureau | Google Earth, globe interactif, cinq lieux et fiches agrandissables | Validée |
-| Accueil IE7 | eBay, six annonces illustrées avec recherche, filtres et carrousels | Validée |
+| Accueil IE7 | eBay, dix objets documentés dont quatre issus des recherches du groupe, avec filtres et galeries | V1 validée, contenu mis à jour |
 | Bureau | Windows Media Player, lecteur de fichiers locaux et six fiches | Validée |
 | Accueil IE7 | DeviantArt, six études, favoris et commentaires de session | Intégrée, à valider |
-| Bureau | Photoshop CS2, cinq documents, calques et export JPEG | Intégrée, à valider |
+| Bureau | Photoshop CS2, cinq documents à calques, aperçu, notes et export JPEG avec publication locale dans DeviantArt | Intégrée, à valider |
 
 La validation indique un arbitrage du responsable. Les contrôles et les
 vérifications navigateur encore à faire figurent dans la roadmap.
@@ -64,6 +64,9 @@ référence du parcours guidé. Le rôle de Pix et les passerelles dans la V1
 restent à arbitrer avec le groupe.
 
 ## Références et décisions
+
+- [Captures historiques par application](references/README.md)
+- [Audit comparatif des applications et chantiers proposés](08-audit-comparatif-applications.md)
 
 - [Briefs officiels](briefs-officiels/) et [vision du projet](01-vision-du-projet.md)
 - [Spécifications des applications](02-applications.md) et [journal des décisions](03-decisions-et-evolutions.md)

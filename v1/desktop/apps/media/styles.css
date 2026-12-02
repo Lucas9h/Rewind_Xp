@@ -33,17 +33,20 @@
 }
 .wmp-workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
   flex: 1;
   min-height: 0;
 }
 .wmp-playback {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  min-height: 0;
-  border-right: 1px solid #8da6bf;
+  display: contents;
 }
+.wmp-modes { display: flex; padding: 3px 8px; gap: 3px; background: #243049; }
+.wmp-modes button { border: 1px solid #647c9b; padding: 5px 10px; color: white; background: #35445e; }
+.wmp-modes button[aria-pressed="true"] { background: #567eb1; }
+.wmp-screen, .wmp-library { grid-row: 1; grid-column: 1; }
+.wmp-controls { grid-row: 2; grid-column: 1; }
+.wmp-player[data-mode="library"] .wmp-screen,
+.wmp-player[data-mode="playback"] .wmp-library { display: none; }
 .wmp-screen {
   position: relative;
   display: grid;
@@ -79,7 +82,9 @@
 .wmp-library { min-width: 0; overflow: auto; padding: 12px; }
 .wmp-library h2 { margin: 0 0 10px; font-size: 17px; }
 .wmp-list { margin: 12px 0; padding: 0; list-style: none; }
-.wmp-library:has(.wmp-sheet:not([hidden])) > :is(label, .wmp-list) { display: none; }
+.wmp-library:has(.wmp-sheet:not([hidden])) > :is(label, .wmp-list, .wmp-empty) { display: none; }
+.wmp-library > label { display: inline-flex; gap: 5px; align-items: center; margin: 0 10px 6px 0; }
+.wmp-library input { min-width: 0; max-width: 100%; }
 .wmp-list button {
   display: grid;
   gap: 4px;
@@ -109,7 +114,5 @@
 }
 
 @container (max-width: 500px) {
-  .wmp-workspace { display: block; overflow: auto; }
-  .wmp-screen { min-height: 145px; }
-  .wmp-playback { border-right: 0; border-bottom: 1px solid #8da6bf; }
+  .wmp-header strong { flex-basis: 60%; }
 }

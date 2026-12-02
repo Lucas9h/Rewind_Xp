@@ -11,9 +11,6 @@ export function mountEarth(win, signal) {
   const $ = (selector, root = c) => root.querySelector(selector);
   c.innerHTML = `<div class="ge-shell">
     <div class="ge-toolbar">
-      <button class="ge-tool" data-tool="home" title="Vue globale" aria-label="Vue globale">${icon('Globe')}</button>
-      <button class="ge-tool" data-tool="in" title="Zoom avant" aria-label="Zoom avant">+</button>
-      <button class="ge-tool" data-tool="out" title="Zoom arrière" aria-label="Zoom arrière">−</button>
       <span class="ge-toolbar-label">Architecture des années 2000</span>
     </div>
     <div class="ge-workspace">
@@ -38,7 +35,12 @@ export function mountEarth(win, signal) {
       </aside>
       <section class="ge-scene" aria-label="Carte">
         <canvas class="ge-globe-canvas" role="img" aria-label="Globe interactif. Les lieux sont aussi accessibles dans le panneau."></canvas>
-        <div class="ge-compass" aria-hidden="true"></div>
+        <div class="ge-map-controls" role="group" aria-label="Commandes de la carte">
+          <div class="ge-compass" aria-hidden="true"></div>
+          <button type="button" class="ge-tool" data-tool="in" title="Zoom avant" aria-label="Zoom avant">+</button>
+          <button type="button" class="ge-tool" data-tool="out" title="Zoom arrière" aria-label="Zoom arrière">−</button>
+          <button type="button" class="ge-tool" data-tool="home" title="Vue globale" aria-label="Vue globale">${icon('Globe')}</button>
+        </div>
         <p class="ge-load-status" role="status">Chargement du globe…</p>
         <article class="ge-placemark ge-local-sheet" hidden></article>
       </section>

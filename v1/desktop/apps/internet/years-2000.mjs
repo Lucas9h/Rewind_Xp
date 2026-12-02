@@ -128,7 +128,7 @@ export const years2000Article = `
         <div class="wiki-subtitle">Adaptation de l’article « Années 2000 » de Wikipédia pour Rewind XP</div>
         <aside class="wiki-infobox" aria-label="Repères de la décennie">
           <div class="wiki-infobox-header">Années 2000</div>
-          <div class="wiki-infobox-symbol" aria-hidden="true"><img src="/desktop/icons/Internet%20Explorer.png" alt="" width="36" height="36"></div>
+          <div class="wiki-infobox-symbol" aria-hidden="true"><span class="wiki-decade-mark">2000–2009</span></div>
           <div class="wiki-info-row"><b>Période</b><span>2000–2009</span></div>
           <div class="wiki-info-row"><b>Thème</b><span>Culture graphique</span></div>
         </aside>
@@ -168,7 +168,7 @@ export const years2000Article = `
           <p>Les rubriques historiques s’appuient sur l’article francophone de Wikipédia. Les références numérotées documentent les encadrés Rewind XP.</p>
           <a href="${wikipediaArticle}" target="_blank" rel="noopener noreferrer">Lire l’article « Années 2000 » sur Wikipédia ↗</a>
           <ol>
-            ${chapters.map(({ id, source: [label, url] }) => `<li id="wiki-source-${id}" tabindex="-1"><a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a></li>`).join('')}
+            ${chapters.map(({ id, source: [label, url] }) => `<li id="wiki-source-${id}" tabindex="-1"><a href="#wiki-${id}" data-wiki-jump aria-label="Retour au passage cité">↑</a> <a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a></li>`).join('')}
           </ol>
         </section>
       </article>

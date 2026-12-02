@@ -11,13 +11,17 @@ function formatTime(seconds) {
 export function mountMediaPlayer(win, signal) {
   const content = win.el.querySelector('.xp-window-content');
   const find = selector => content.querySelector(selector);
-  content.innerHTML = `<div class="wmp-player">
+  content.innerHTML = `<div class="wmp-player" data-mode="library">
     <header class="wmp-header">
       <img src="${icon}" alt="" width="24" height="24">
       <strong>Lecteur Windows Media</strong>
       <button type="button" class="wmp-open">Ouvrir un fichier…</button>
       <input type="file" accept="audio/*,video/*" hidden>
     </header>
+    <nav class="wmp-modes" aria-label="Modes du lecteur">
+      <button type="button" data-wmp-mode="playback" aria-pressed="false">Lecture en cours</button>
+      <button type="button" data-wmp-mode="library" aria-pressed="true">Médiathèque</button>
+    </nav>
     <div class="wmp-workspace">
       <section class="wmp-playback" aria-label="Lecteur de fichiers locaux">
         <div class="wmp-screen">
@@ -42,11 +46,13 @@ export function mountMediaPlayer(win, signal) {
       </section>
       <section class="wmp-library" aria-labelledby="wmp-library-title">
         <h2 id="wmp-library-title">Médiathèque</h2>
+        <label>Rechercher <input type="search" class="wmp-find" placeholder="Titre ou auteur"></label>
         <label>Catégorie <select class="wmp-category">
           <option value="">Toutes</option>
           ${categories.map(category => `<option>${category}</option>`).join('')}
         </select></label>
-        <ul class="wmp-list">${library.map(work => `<li data-category="${work.category}">
+        <p class="wmp-empty" role="status" hidden>Aucune fiche trouvée.</p>
+        <ul class="wmp-list">${library.map(work => `<li data-category="${work.category}" data-library-work="${work.id}">
           <button type="button" data-work="${work.id}">${work.title}<small>${work.category} · ${work.year}</small></button>
         </li>`).join('')}</ul>
         <article class="wmp-sheet" hidden></article>
@@ -63,10 +69,22 @@ export function mountMediaPlayer(win, signal) {
   const time = find('.wmp-time');
   const status = find('.wmp-status');
   const category = find('.wmp-category');
+  const searchLibrary = find('.wmp-find');
+  const emptyLibrary = find('.wmp-empty');
   const sheet = find('.wmp-sheet');
+  const player = find('.wmp-player');
+  const modes = [...content.querySelectorAll('[data-wmp-mode]')];
   let objectUrl;
   let filename;
   let selectedButton;
+
+  function showMode(mode) {
+    player.dataset.mode = mode;
+    for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.wmpMode === mode));
+  }
+  for (const button of modes) {
+    button.addEventListener('click', () => showMode(button.dataset.wmpMode), { signal });
+  }
 
   function sync() {
     const duration = Number.isFinite(media.duration) ? media.duration : 0;
@@ -103,6 +121,7 @@ export function mountMediaPlayer(win, signal) {
     placeholder.hidden = true;
     media.hidden = false;
     media.src = objectUrl;
+    showMode('playback');
     status.textContent = filename;
     sync();
   }, { signal });
@@ -137,11 +156,20 @@ export function mountMediaPlayer(win, signal) {
   }, { signal });
   signal.addEventListener('abort', clearMedia, { once: true });
 
-  category.addEventListener('change', () => {
+  const normalize = value => value.toLocaleLowerCase('fr').normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  function filterLibrary() {
+    const query = normalize(searchLibrary.value.trim());
+    let hasResults = false;
     for (const row of content.querySelectorAll('[data-category]')) {
-      row.hidden = Boolean(category.value && row.dataset.category !== category.value);
+      const work = library.find(item => item.id === row.dataset.libraryWork);
+      row.hidden = Boolean(category.value && row.dataset.category !== category.value)
+        || !normalize(`${work.title} ${work.creator}`).includes(query);
+      hasResults ||= !row.hidden;
     }
-  }, { signal });
+    emptyLibrary.hidden = hasResults;
+  }
+  category.addEventListener('change', filterLibrary, { signal });
+  searchLibrary.addEventListener('input', filterLibrary, { signal });
 
   find('.wmp-list').addEventListener('click', event => {
     const button = event.target.closest('[data-work]');

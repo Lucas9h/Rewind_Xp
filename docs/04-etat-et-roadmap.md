@@ -2,6 +2,144 @@
 
 ## V1 — Socle de session
 
+### Fonctions Photoshop du prototype historique — 2 décembre 2026
+
+La V1 reprend les cinq onglets de documents, le compteur de consultation,
+les quatre calques, la manipulation directe sur la toile, les notes de
+restauration et les actions du menu Fichier. Le Navigateur affiche un
+aperçu de la composition. Le zoom, les déplacements au clavier et les
+réglages propres à chaque document restent disponibles. Les modifications
+et la consultation des documents sont conservées à la réouverture de la
+fenêtre pendant la session du bureau.
+
+La grille d’affichage est un repère de travail exclu du JPEG. Le calque
+Grille de construction fait partie de la composition lorsqu’il est activé.
+Fichier → Enregistrer pour le Web prépare le JPEG, puis le bouton vers
+DeviantArt permet de l’y publier et de le télécharger localement. Les
+cinq compositions restent des documents d’étude simulés.
+
+Vérifié dans Chrome à 1 280 px. Le glisser-déposer réel, le déplacement au
+clavier, les calques, les notes, le zoom, le rétablissement, le contenu des
+JPEG et la publication locale dans DeviantArt passent. À 768 et 390 px,
+l’ouverture, le changement de document et les notes sont accessibles.
+Depuis l’écran de connexion, le téléchargement produit un JPEG lisible.
+La fermeture de session efface les modifications et la publication
+locale. L’accès à eBay par le portail IE7 fonctionne après reconnexion.
+Les trois tests de fenêtres passent avec `node --test v1/desktop/windows.test.mjs`.
+
+### Galeries d’objets eBay — 2 décembre 2026
+
+Les dix annonces présentent chacune quatre vues. Le premier visuel sert
+aussi de vignette dans le catalogue. Le carrousel affiche les légendes
+et relie chaque crédit à sa source. Des photographies remplacent les
+illustrations du prototype pour l’iPod, le Nokia 7280, la Wii et le XO.
+Le Set de Base Pokémon associe des scans de cartes à un visuel du
+booster. Le Dyson associe sa photographie de produit à trois documents
+sur le rangement, le transport et le vidage. Les licences Creative
+Commons et le domaine public sont indiqués lorsqu’ils sont documentés.
+Les scans et les autres visuels d’archives sont identifiés par leur
+provenance.
+
+Vérifié dans Chrome à 1 440, 1 024, 768 et 390 px sur le serveur V1.
+Les dix fiches s’ouvrent depuis le catalogue. Les quarante visuels se
+chargent et chaque miniature sélectionne son image, sa légende et
+son crédit. Les flèches bouclent aux extrémités du carrousel et le
+retour au catalogue fonctionne. Aucun débordement horizontal constaté.
+
+### Extension du catalogue eBay — 2 décembre 2026
+
+Six fiches documentées complètent les quatre fiches du groupe. Le catalogue
+ajoute l’iPod original, le Nokia 7280, le Dyson DC11 Télescope, la Nintendo
+Wii RVL-001, l’iPhone original et le One Laptop per Child XO. Chaque fiche
+cite ses sources et comporte deux vues légendées. L’iPod, le Nokia, la Wii et
+le XO utilisent les illustrations schématiques du prototype. Les visuels du
+Dyson proviennent de l’APCI et d’une publication de la Design Society.
+Les photographies de l’iPhone sont créditées à Pavel Ševela.
+
+Vérification sur le serveur V1, port 4174. Le module produit dix fiches
+et leurs vingt images répondent en HTTP 200 avec une signature PNG valide.
+Sous Chrome, à 1 440, 1 024, 768 et 390 px, les essais passent pour le filtre
+Mobilier, le carrousel de Louis Ghost et le retour au catalogue filtré.
+Les trois tests de fenêtres passent avec `node --test v1/desktop/windows.test.mjs`.
+
+### Intégration de la recherche eBay — 2 décembre 2026
+
+Les diapositives 48 à 55 du [dossier du groupe](https://www.figma.com/slides/pjvv2S8lnBPgXyRvkfRoib)
+documentent le Set de Base Pokémon, la Nintendo DS NTR-001, le fauteuil
+Louis Ghost et l’iMac G4 15 pouces. Ils remplacent les six annonces de
+démonstration dans le catalogue actif. Les textes reprennent le contexte,
+l’analyse et l’importance des objets. Les fiches ajoutent les dimensions,
+les sources et les crédits d’images.
+
+Sept images viennent des diapositives et une de Wikimedia Commons.
+La photo de l’iMac avec clavier provient directement du fichier de Maxime
+Bober, car le visuel correspondant dans le Figma diffère du fichier source.
+Le crédit de la vue frontale de la diapositive 54 reste à confirmer.
+Les photos Getty des diapositives ne sont pas incluses. Tous les prix
+du catalogue restent fictifs.
+
+Le serveur livre les huit images en HTTP 200. Sous Chrome à 1 440, 1 024,
+768 et 390 px, les essais confirment le filtre Mobilier, le carrousel de
+Louis Ghost et le retour au catalogue filtré. Les trois tests de fenêtres
+passent.
+
+### Refonte eBay — 2 décembre 2026
+
+Le catalogue reprend des repères des références 2000–2005, avec le
+logo d’époque, une colonne de catégories et des résultats en liste.
+Les fiches distinguent la galerie, le prix fictif et les caractéristiques
+de l’objet. Sous Chrome hors écran à 1 440, 1 024, 768 et 390 px, les
+essais ont couvert le logo, le filtre Audio, la sélection d’une miniature
+et le retour au catalogue filtré, sans débordement horizontal constaté.
+
+### Accueil visuel IE7 — 2 décembre 2026
+
+Le portail Rewind XP affiche un bandeau et quatre liens illustrés vers
+Wikipédia, DaFont, eBay et DeviantArt. Les visuels réemploient les icônes
+et illustrations du projet. Sous Chrome hors écran à 1 280 × 850, les
+quatre aperçus apparaissent sur une rangée et les quatre destinations
+s’ouvrent depuis le portail. Les trois tests du gestionnaire de fenêtres
+passent.
+
+Les aperçus utilisent ensuite les quatre logos historiques, centrés
+dans des bandeaux sobres. Le rendu et les liens ont été revérifiés sous
+Chrome à la même résolution. Les versions et les crédits figurent avec
+les [références IE7](references/internet-explorer-7/README.md#logos-des-bandeaux-du-portail).
+
+La revue du portail avec `design-taste-frontend` a confirmé le chargement
+des logos et l’absence de débordement horizontal sous Chrome à 1 440,
+1 024, 768 et 390 px. La grille affiche respectivement quatre, quatre,
+deux et une colonne.
+
+### Audit comparatif — 2 décembre 2026
+
+Les huit interfaces ont été comparées à leurs références historiques.
+Dix captures de la V1 ont été produites sous Chrome à 1 280 × 850. La
+galerie DeviantArt apparaît écrasée à droite à cette taille en raison d’une
+règle CSS héritée. Les chantiers proposés et leurs critères de recette
+figurent dans l’[audit comparatif des applications](08-audit-comparatif-applications.md).
+
+### Corrections de l’audit — 2 décembre 2026
+
+DeviantArt retrouve une grille multicolonne et permet d’afficher les
+favoris. Photoshop sépare la barre de commandes des options, identifie
+l’outil actif et ajoute le zoom. Windows Media Player distingue Lecture
+en cours et Médiathèque, avec recherche et commandes communes.
+eBay ajoute le tri et les miniatures du carrousel. Google Earth regroupe
+ses commandes sur la carte et réduit la hauteur de la fiche compacte.
+IE7 ajoute un volet d’historique, Wikipédia un retour de chaque référence
+au passage cité, et DaFont un réglage de taille des spécimens.
+
+Sous Chrome hors écran à 1 280 × 850, vérifier les huit applications
+depuis le bureau ou le portail IE7. Les essais ont couvert la grille et
+les favoris, le zoom Photoshop, les modes et la recherche du lecteur,
+la lecture et l’arrêt d’un WAV local synthétique, les miniatures et le
+tri eBay, la présence des commandes du globe et de la fiche, le retour
+depuis une référence Wikipédia, la taille DaFont et le volet historique.
+Un redimensionnement à 700 × 560 a vérifié que la fenêtre IE7 tient en
+largeur. Les trois tests du gestionnaire de fenêtres passent. Le
+décodage vidéo et la revue complète en petite fenêtre restent à faire.
+
 ### Transmission — 1er décembre 2026
 
 Wikipédia, DaFont, Google Earth, eBay et Windows Media Player sont validés

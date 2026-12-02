@@ -27,6 +27,7 @@ export function mountInternetExplorer(win, signal) {
       </form>
     </div>
     <div class="rewind-ie-menubar" role="group" aria-label="Barre de menus">
+      <button type="button" class="rewind-ie-history-toggle" aria-expanded="false" aria-controls="rewind-ie-history">Historique</button>
       <button type="button" data-ie-action="find">Rechercher dans la page</button>
       <button type="button" data-ie-action="view">Affichage</button>
     </div>
@@ -52,15 +53,37 @@ export function mountInternetExplorer(win, signal) {
       <button type="button" data-ie-action="reset-zoom">Rétablir le zoom à 100 %</button>
     </div>
     <div class="ie-layout">
+      <aside class="rewind-ie-history" id="rewind-ie-history" aria-label="Historique local" hidden>
+        <strong>Historique</strong>
+        <ol></ol>
+      </aside>
       <div class="browser-content">
         <div class="ie7-homepage" data-ie-page="home">
-          <h1 tabindex="-1">Rewind XP</h1>
-          <p>Explorez la culture graphique des années 2000.</p>
+          <div class="ie7-portal-banner">
+            <img src="${internetIcon}" width="64" height="64" alt="">
+            <div>
+              <h1 tabindex="-1">Rewind XP</h1>
+              <p>Explorez la culture graphique des années 2000.</p>
+            </div>
+          </div>
+          <h2 class="ie7-portal-heading">Sites à explorer</h2>
           <ul class="ie7-archive-links">
-            <li><a href="rewind://wikipedia/annees-2000" data-ie-action="history">Lire l’article « Années 2000 » sur Wikipédia</a></li>
-            <li><a href="rewind://dafont" data-ie-action="dafont">Explorer les polices sur DaFont</a></li>
-            <li><a href="rewind://ebay" data-ie-action="ebay">Découvrir les objets de design sur eBay</a></li>
-            <li><a href="rewind://deviantart" data-ie-action="deviantart">Explorer la galerie deviantArt</a></li>
+            <li><a href="rewind://wikipedia/annees-2000" data-ie-action="history">
+              <span class="ie7-portal-preview ie7-preview-wiki"><img src="/assets/images/ie7/wikipedia.png" alt="" width="1058" height="1058"></span>
+              <strong>Wikipédia</strong><span>Histoire des années 2000</span>
+            </a></li>
+            <li><a href="rewind://dafont" data-ie-action="dafont">
+              <span class="ie7-portal-preview ie7-preview-dafont"><img src="/assets/images/ie7/dafont.gif" alt="" width="245" height="69"></span>
+              <strong>DaFont</strong><span>Catalogue de typographies</span>
+            </a></li>
+            <li><a href="rewind://ebay" data-ie-action="ebay">
+              <span class="ie7-portal-preview ie7-preview-ebay"><img src="/assets/images/ie7/ebay.svg" alt="" width="1543" height="642"></span>
+              <strong>eBay</strong><span>Objets de design</span>
+            </a></li>
+            <li><a href="rewind://deviantart" data-ie-action="deviantart">
+              <span class="ie7-portal-preview ie7-preview-deviantart"><img src="/assets/images/ie7/deviantart.webp" alt="" width="310" height="146"></span>
+              <strong>DeviantArt</strong><span>Arts et photographie</span>
+            </a></li>
           </ul>
         </div>
         ${years2000Article}
@@ -100,14 +123,17 @@ export function mountInternetExplorer(win, signal) {
   const zoom = content.querySelector('.rewind-ie-zoom');
   const tools = content.querySelector('#rewind-ie-tools');
   const toolsButton = content.querySelector('[data-ie-action="tools"]');
-  const searchable = [...page.querySelectorAll('h1, h2:not(:has(a)), h3, .wiki-intro, .wiki-section > p, .ie7-homepage > p, .font-archive-body > p:not(.font-specimen), .market-body > p:not(:has(a), [role]), .da-analysis > p')].map(element => ({
+  const historyPanel = content.querySelector('#rewind-ie-history');
+  const historyList = historyPanel.querySelector('ol');
+  const historyToggle = content.querySelector('.rewind-ie-history-toggle');
+  const searchable = [...page.querySelectorAll('h1, h2:not(:has(a)), h3, .wiki-intro, .wiki-section > p, .ie7-portal-banner p, .ie7-archive-links a > :is(strong, span:last-child), .font-archive-body > p:not(.font-specimen), .market-body > p:not(:has(a), [role]), .da-analysis > p')].map(element => ({
     element,
     text: element.textContent,
   }));
 
   bindDaFont(page, signal);
   bindEbay(page, signal);
-  bindDeviantArt(page, signal);
+  const syncDeviantArt = bindDeviantArt(page, signal);
 
   function showTools(open) {
     tools.hidden = !open;
@@ -118,6 +144,19 @@ export function mountInternetExplorer(win, signal) {
     activeView.element.style.zoom = Number(zoom.value) / 100;
   }
 
+  function renderHistory() {
+    historyList.replaceChildren(...entries.map((entry, index) => {
+      const row = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.historyIndex = index;
+      button.textContent = views[entry.key].title;
+      if (index === position) button.setAttribute('aria-current', 'page');
+      row.append(button);
+      return row;
+    }));
+  }
+
   function showEntry(entry) {
     const nextView = views[entry.key];
     if (activeView !== nextView) {
@@ -126,6 +165,7 @@ export function mountInternetExplorer(win, signal) {
       activeView.element.hidden = false;
     }
     address.value = activeView.address;
+    if (entry.key === 'deviantart') syncDeviantArt();
     tabLabel.textContent = activeView.title;
     back.disabled = position === 0;
     forward.disabled = position === entries.length - 1;
@@ -134,18 +174,23 @@ export function mountInternetExplorer(win, signal) {
     applyZoom();
     activeView.element.querySelector('h1').focus({ preventScroll: true });
     page.scrollTo(0, entry.scrollTop);
+    if (!historyPanel.hidden) renderHistory();
   }
 
   function navigate(key) {
     const entry = entries[position];
     if (entry.key !== key) {
       entry.scrollTop = page.scrollTop;
-      entries.splice(++position, entries.length, { key, scrollTop: 0 });
+      const scrollTop = ['dafont', 'ebay', 'deviantart'].includes(key)
+        ? entries.findLast(item => item.key === key)?.scrollTop ?? 0
+        : 0;
+      entries.splice(++position, entries.length, { key, scrollTop });
     } else {
       entry.scrollTop = 0;
     }
     showEntry(entries[position]);
   }
+  win.navigate = navigate;
 
   function moveHistory(offset) {
     const next = position + offset;
@@ -182,6 +227,15 @@ export function mountInternetExplorer(win, signal) {
   content.querySelector('button[data-ie-action="home"]').addEventListener('click', () => navigate('home'), { signal });
   back.addEventListener('click', () => moveHistory(-1), { signal });
   forward.addEventListener('click', () => moveHistory(1), { signal });
+  historyToggle.addEventListener('click', () => {
+    historyPanel.hidden = !historyPanel.hidden;
+    historyToggle.setAttribute('aria-expanded', String(!historyPanel.hidden));
+    if (!historyPanel.hidden) renderHistory();
+  }, { signal });
+  historyList.addEventListener('click', event => {
+    const entry = event.target.closest('[data-history-index]');
+    if (entry) moveHistory(Number(entry.dataset.historyIndex) - position);
+  }, { signal });
   for (const link of page.querySelectorAll('[data-wiki-jump]')) {
     link.addEventListener('click', event => {
       event.preventDefault();

@@ -4,6 +4,7 @@ import { mountInternetExplorer } from './apps/internet/internet.mjs';
 import { mountEarth } from './apps/earth/earth.mjs';
 import { mountMediaPlayer } from './apps/media/player.mjs';
 import { mountPhotoshop } from './apps/photoshop/photoshop.mjs';
+import { getPhotoshopExport, setPhotoshopExport } from './apps/internet/deviantart.mjs';
 
 (() => {
   'use strict';
@@ -33,7 +34,7 @@ import { mountPhotoshop } from './apps/photoshop/photoshop.mjs';
     paint: {title:'Sans titre - Paint',icon:'Paint',w:840,h:590, mount: renderPaint},
     calculator: {title:'Calculatrice',icon:'Calculator',w:287,h:340, mount: renderCalculator},
     mediaplayer:{title:'Lecteur Windows Media',icon:'Windows Media Player',w:890,h:625,mount:mountMediaPlayer},
-    photoshop:{title:'Adobe Photoshop CS2',icon:'Paint',w:1110,h:705,mount:mountPhotoshop},
+    photoshop:{title:'Adobe Photoshop CS2',icon:'Paint',w:1110,h:705,mount:mountPhotoshopWindow},
     minesweeper:{title:'Démineur',icon:'Minesweeper',w:285,h:368, mount: renderMinesweeper},
     control:{title:'Panneau de configuration',icon:'Control Panel',w:770,h:535, mount: renderExplorer},
     run:{title:'Exécuter',icon:'Run',w:383,h:205, mount: renderRun},
@@ -164,6 +165,17 @@ import { mountPhotoshop } from './apps/photoshop/photoshop.mjs';
       return;
     }
     windows.open(id, app);
+  }
+
+  function mountPhotoshopWindow(win, signal) {
+    mountPhotoshop(win, signal, {
+      saveWebExport: setPhotoshopExport,
+      getWebExport: getPhotoshopExport,
+      openDeviantArt() {
+        openApp('internet');
+        windows.get('internet').navigate('deviantart');
+      },
+    });
   }
 
   function download(name, content, type) {

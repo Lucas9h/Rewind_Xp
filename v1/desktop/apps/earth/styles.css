@@ -51,7 +51,7 @@
 .ge-local-sheet {
   width: calc(100% - 28px);
   min-height: 0;
-  max-height: 55%;
+  max-height: 38%;
   overflow: auto;
 }
 .ge-local-sheet.ge-sheet-expanded {
@@ -111,6 +111,8 @@
   to { opacity: 1; transform: translateY(0); }
 }
 .ge-scene { container-type: inline-size; }
+.ge-map-controls { position: absolute; top: 10px; right: 12px; display: grid; justify-items: end; gap: 5px; }
+.ge-map-controls .ge-compass { position: relative; inset: auto; }
 @container (max-width: 440px) {
   .ge-local-sheet .ge-placemark-layout { grid-template-columns: minmax(0, 1fr); }
   .ge-compass { display: none; }

@@ -78,6 +78,7 @@ export const dafontPages = [
           <p>Spécimens provisoires du prototype.</p>
           <div class="font-preview-controls">
             <label>Texte d’essai <input type="text" data-font-preview maxlength="120" placeholder="Saisir un texte"></label>
+            <label>Taille <select data-font-size><option value="">Auto</option><option value="18">18 px</option><option value="24">24 px</option><option value="32">32 px</option><option value="42">42 px</option></select></label>
             <label>Affichage
               <select data-font-layout>
                 <option value="grid">Grille</option>
@@ -128,6 +129,7 @@ export function bindDaFont(page, signal) {
   const fontCards = page.querySelectorAll('[data-font-category]');
   const preview = page.querySelector('[data-font-preview]');
   const layout = page.querySelector('[data-font-layout]');
+  const size = page.querySelector('[data-font-size]');
   const catalog = page.querySelector('.font-catalog');
   const specimens = page.querySelectorAll('[data-font-sample]');
 
@@ -140,6 +142,11 @@ export function bindDaFont(page, signal) {
 
   layout.addEventListener('change', () => {
     catalog.classList.toggle('font-catalog-list', layout.value === 'list');
+  }, { signal });
+  size.addEventListener('change', () => {
+    for (const specimen of specimens) {
+      specimen.style.fontSize = size.value ? `${size.value}px` : '';
+    }
   }, { signal });
 
   for (const button of themeButtons) {

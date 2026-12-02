@@ -8,7 +8,7 @@
   font: 12px Tahoma, Arial, sans-serif;
   container-type: inline-size;
 }
-.ps-toolbar {
+.ps-toolbar, .ps-options, .ps-documents {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -17,35 +17,64 @@
   border-bottom: 1px solid #9399a1;
   background: linear-gradient(#f4f4f5, #d3d7dd);
 }
-.ps-toolbar label { display: flex; align-items: center; gap: 5px; }
-.ps-toolbar button, .ps-toolbar select { font: inherit; }
-.ps-toolbar button { cursor: pointer; }
+.ps-options { padding-block: 4px; background: #e5e7eb; }
+.ps-options label { display: flex; align-items: center; gap: 5px; }
+.ps-workbench button, .ps-workbench select { font: inherit; }
+.ps-workbench button { cursor: pointer; }
+.ps-file { position: relative; }
+.ps-file-menu {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  inset-inline-start: 0;
+  min-width: max-content;
+  padding: 3px;
+  background: #f0efe8;
+  border: 1px solid #838383;
+  box-shadow: 2px 3px 4px #0005;
+}
+.ps-file-menu button { display: block; width: 100%; padding: 4px 8px; border: 0; background: transparent; text-align: start; }
+.ps-file-menu button:is(:hover, :focus-visible) { background: #c4d7ed; }
+.ps-documents { gap: 2px; padding: 4px 6px 0; }
+.ps-documents button { padding: 4px 7px; color: #24292f; border: 1px solid #9ea3ab; border-bottom: 0; background: #d3d5d8; }
+.ps-documents button[aria-pressed="true"] { background: #f8f8f7; font-weight: bold; }
 .ps-workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(170px, 26%, 240px);
+  grid-template-columns: 58px minmax(0, 1fr) clamp(170px, 26%, 240px);
   min-height: 0;
   flex: 1;
 }
 .ps-stage {
   display: grid;
   align-items: safe center;
-  justify-items: center;
+  justify-items: safe center;
   min-height: 0;
   overflow: auto;
   padding: 14px;
   background: #777e88;
 }
 .ps-paper { width: min(100%, 720px); box-shadow: 1px 3px 8px #0007; background: white; }
+.ps-document-meta { margin: 0; padding: 3px 6px; background: #e7e9ef; border-bottom: 1px solid #9da2ae; font-size: 11px; }
 .ps-paper canvas { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; }
 .ps-paper canvas:active { cursor: grabbing; }
 .ps-panel { min-width: 0; overflow: auto; padding: 9px; border-left: 1px solid #737a83; }
 .ps-panel h2 { margin: 0 0 8px; padding: 5px 7px; color: white; background: #484f5e; font-size: 13px; }
+.ps-navigator { display: block; width: min(100%, 144px); height: auto; margin: 4px auto 10px; outline: 1px solid #777e88; }
 .ps-panel fieldset { min-width: 0; margin: 0; padding: 4px; border: 1px solid #a8adb3; }
-.ps-layer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; padding: 4px 2px; }
-.ps-layer-row label { display: flex; align-items: center; gap: 3px; }
+.ps-layer-row { display: flex; gap: 6px; padding: 4px 2px; border-bottom: 1px solid #b2b7c0; }
+.ps-layer-row:has(input[type="radio"]:checked) { background: #b7cbe4; }
+.ps-layer-chip { flex: none; width: 18px; height: 14px; border: 1px solid #777; background: #ead8bb; }
+.ps-chip-shapes { background: radial-gradient(circle,#29375c 40%,#f8f8f8 44%); }
+.ps-chip-type { background: repeating-linear-gradient(#f8f8f8 0 3px,#29375c 3px 4px); }
+.ps-chip-grid { background: repeating-linear-gradient(#f8f8f800 0 4px,#78839d 4px 5px), repeating-linear-gradient(90deg,#f8f8f8 0 4px,#78839d 4px 5px); }
+.ps-tools { display: grid; align-content: start; place-items: center; gap: 4px; padding: 8px 0; border-right: 1px solid #737a83; }
+.ps-tools span { padding: 2px 6px; border: 1px solid #8d99a7; background: #b7cbe4; font-size: 15px; }
+.ps-tools small { font-size: 8px; }
+.ps-layer-row label { display: flex; align-items: center; min-width: 0; gap: 3px; }
 .ps-panel p { line-height: 1.45; }
-.ps-status { margin: 0; padding: 5px 8px; border-top: 1px solid #9299a1; background: #eaebee; }
+.ps-status { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 5px 8px; border-top: 1px solid #9299a1; background: #eaebee; }
 @container (max-width: 490px) {
   .ps-workspace { display: block; overflow: auto; }
   .ps-panel { border-left: 0; border-top: 1px solid #737a83; }
+  .ps-tools { display: none; }
 }

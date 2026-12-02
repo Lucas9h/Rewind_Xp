@@ -27,9 +27,14 @@ const routes = new Map([
   ['/desktop/apps/internet/internet.mjs', ['./desktop/apps/internet/internet.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/internet/dafont.mjs', ['./desktop/apps/internet/dafont.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/internet/ebay.mjs', ['./desktop/apps/internet/ebay.mjs', 'text/javascript; charset=utf-8']],
+  ['/desktop/apps/internet/ebay-objects.mjs', ['./desktop/apps/internet/ebay-objects.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/internet/deviantart.mjs', ['./desktop/apps/internet/deviantart.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/internet/years-2000.mjs', ['./desktop/apps/internet/years-2000.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/internet/styles.css', ['./desktop/apps/internet/styles.css', 'text/css; charset=utf-8']],
+  ['/assets/images/ie7/wikipedia.png', ['../public/assets/images/ie7/wikipedia.png', 'image/png']],
+  ['/assets/images/ie7/dafont.gif', ['../public/assets/images/ie7/dafont.gif', 'image/gif']],
+  ['/assets/images/ie7/ebay.svg', ['../public/assets/images/ie7/ebay.svg', 'image/svg+xml']],
+  ['/assets/images/ie7/deviantart.webp', ['../public/assets/images/ie7/deviantart.webp', 'image/webp']],
   ['/assets/flag.png', [iconFolder + 'Windows Flag.png', 'image/png']],
   ['/assets/profile-logo.png', ['../public/assets/logo/Windows_XP_Logo.png', 'image/png']],
   ['/assets/user.png', [iconFolder + 'User Account.png', 'image/png']],
@@ -40,11 +45,13 @@ for (const icon of await readdir(new URL(iconFolder, import.meta.url))) {
     routes.set('/desktop/icons/' + encodeURIComponent(icon), [iconFolder + icon, 'image/png']);
   }
 }
-for (const gallery of ['dafont', 'ebay']) {
+const galleryImageTypes = new Map([['.png', 'image/png'], ['.webp', 'image/webp']]);
+for (const gallery of ['dafont', 'ebay', 'ebay/recherche']) {
   const folder = `../public/assets/images/${gallery}/`;
   for (const image of await readdir(new URL(folder, import.meta.url))) {
-    if (image.endsWith('.png')) {
-      routes.set(`/assets/images/${gallery}/` + encodeURIComponent(image), [folder + image, 'image/png']);
+    const type = galleryImageTypes.get(image.slice(image.lastIndexOf('.')));
+    if (type) {
+      routes.set(`/assets/images/${gallery}/` + encodeURIComponent(image), [folder + image, type]);
     }
   }
 }

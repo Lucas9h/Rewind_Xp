@@ -15,6 +15,13 @@ const visual = work => `<div class="da-visual da-visual-${work.id}" style="--da-
 const categories = [...new Set(works.map(work => work.category))];
 const comments = new Map();
 const favorites = new Set();
+let photoshopExport;
+let publishedExport;
+
+export const getPhotoshopExport = () => photoshopExport;
+export function setPhotoshopExport(file) {
+  photoshopExport = file;
+}
 
 export const deviantArtPages = [
   {
@@ -23,13 +30,24 @@ export const deviantArtPages = [
     address,
     html: `<section class="da-archive" data-ie-page="deviantart" hidden>
       ${header}
-      <div class="da-body">
+      <div class="da-current-body">
         <h1 tabindex="-1">Galerie d’arts et de photographie</h1>
         <p>Études illustratives de Rewind XP en attendant la sélection du groupe.</p>
+        <section class="da-upload" aria-label="Ma galerie">
+          <h2>Ma galerie</h2>
+          <p class="da-upload-status" role="status"></p>
+          <button type="button" class="da-upload-publish">Publier mon image exportée</button>
+          <figure hidden>
+            <img width="720" height="500" alt="Image publiée depuis Photoshop">
+            <figcaption><a download>Télécharger le JPEG</a></figcaption>
+          </figure>
+        </section>
         <label>Catégorie <select class="da-filter"><option value="">Toutes</option>
           ${categories.map(category => `<option>${category}</option>`).join('')}
         </select></label>
-        <ul class="da-grid">${works.map(work => `<li data-da-category="${work.category}">
+        <label><input type="checkbox" class="da-only-favorites"> Favoris</label>
+        <p class="da-empty" role="status" hidden>Aucune étude dans cette sélection.</p>
+        <ul class="da-grid">${works.map(work => `<li data-da-category="${work.category}" data-work="${work.id}">
           <a href="${address}/${work.id}" data-ie-action="deviantart-${work.id}">
             ${visual(work)}<strong>${work.title}</strong><small>${work.category}</small>
           </a>
@@ -43,13 +61,13 @@ export const deviantArtPages = [
     address: `${address}/${work.id}`,
     html: `<article class="da-archive" data-ie-page="deviantart-${work.id}" hidden>
       ${header}
-      <div class="da-body">
+      <div class="da-current-body">
         <h1 tabindex="-1">${work.title}</h1>
         <p>${work.category} · Étude illustrative Rewind XP</p>
         <button type="button" class="da-favorite" data-work="${work.id}" aria-pressed="false">Ajouter aux favoris</button>
         <div class="da-detail">
           <figure>${visual(work)}<figcaption>Composition de démonstration</figcaption></figure>
-          <div class="da-analysis"><h2>Description</h2><p>${work.description}</p><h2>Analyse</h2><p>${work.analysis}</p></div>
+          <div class="da-analysis"><dl><dt>Crédit</dt><dd>Rewind XP</dd><dt>Catégorie</dt><dd>${work.category}</dd></dl><h2>Description</h2><p>${work.description}</p><h2>Analyse</h2><p>${work.analysis}</p></div>
         </div>
         <section class="da-comments" aria-label="Commentaires">
           <h2>Commentaires</h2>
@@ -70,11 +88,46 @@ export const deviantArtPages = [
 
 export function bindDeviantArt(page, signal) {
   const filter = page.querySelector('.da-filter');
-  filter.addEventListener('change', () => {
-    for (const tile of page.querySelectorAll('[data-da-category]')) {
-      tile.hidden = Boolean(filter.value && tile.dataset.daCategory !== filter.value);
+  const onlyFavorites = page.querySelector('.da-only-favorites');
+  const empty = page.querySelector('.da-empty');
+  const upload = page.querySelector('.da-upload');
+  const uploadStatus = upload.querySelector('.da-upload-status');
+  const publish = upload.querySelector('.da-upload-publish');
+  const publication = upload.querySelector('figure');
+  const preview = publication.querySelector('img');
+  const download = publication.querySelector('a');
+
+  function syncPublication() {
+    const pending = photoshopExport && photoshopExport !== publishedExport;
+    publish.disabled = !pending;
+    uploadStatus.textContent = pending
+      ? `${photoshopExport.filename} est prêt à être publié pour cette session.`
+      : publishedExport
+        ? 'Image publiée dans cette session.'
+        : 'Utilise Fichier → Enregistrer pour le Web dans Photoshop pour préparer une image.';
+    publication.hidden = !publishedExport;
+    if (publishedExport) {
+      preview.src = publishedExport.url;
+      download.href = publishedExport.url;
+      download.download = publishedExport.filename;
     }
+  }
+  publish.addEventListener('click', () => {
+    if (!photoshopExport) return;
+    publishedExport = photoshopExport;
+    syncPublication();
   }, { signal });
+  function filterGallery() {
+    let hasResults = false;
+    for (const tile of page.querySelectorAll('[data-da-category]')) {
+      tile.hidden = Boolean(filter.value && tile.dataset.daCategory !== filter.value)
+        || (onlyFavorites.checked && !favorites.has(tile.dataset.work));
+      hasResults ||= !tile.hidden;
+    }
+    empty.hidden = hasResults;
+  }
+  filter.addEventListener('change', filterGallery, { signal });
+  onlyFavorites.addEventListener('change', filterGallery, { signal });
 
   for (const button of page.querySelectorAll('.da-favorite')) {
     const id = button.dataset.work;
@@ -87,6 +140,7 @@ export function bindDeviantArt(page, signal) {
     button.addEventListener('click', () => {
       if (!favorites.delete(id)) favorites.add(id);
       syncFavorite();
+      filterGallery();
     }, { signal });
   }
 
@@ -121,4 +175,6 @@ export function bindDeviantArt(page, signal) {
       status.textContent = 'Commentaire ajouté pour cette session.';
     }, { signal });
   }
+  syncPublication();
+  return syncPublication;
 }
