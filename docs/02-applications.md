@@ -43,10 +43,14 @@ comparaison de versions et la navigation dans une discothèque numérique.
 - Permettre de **revenir à la page d'accueil** pour choisir un autre site.
 - Intégrer des pages dans le style Wikipédia dédiées à l'histoire des années 2000 (un ou plusieurs sujets).
 
+- Le bouton **+** ouvre l’accueil dans un nouvel onglet. Un Ctrl/Cmd-clic
+  ou un clic molette ouvre directement le lien local dans un nouvel onglet.
+  Chaque onglet conserve son historique, son zoom et sa position. Les
+  commentaires et les favoris DeviantArt sont communs à la session.
+
 ### À PRÉCISER
 
 - Liste finale exacte des trois favoris : pistes évoquées **Wikipédia, DaFont, DeviantArt** ; à confirmer avant codage des raccourcis.
-- Gestion multi-onglets : possibilité discutée et compatible avec l'esprit IE7 ; comportement et nécessité à statuer en fonction du parcours final.
 - Déterminer les liens internes des sites reconstitués, l'historique, la barre d'adresse et les états de chargement.
 
 ### Vérification technique

@@ -34,12 +34,13 @@ export function mountEarth(win, signal) {
         </div>
       </aside>
       <section class="ge-scene" aria-label="Carte">
-        <canvas class="ge-globe-canvas" role="img" aria-label="Globe interactif. Les lieux sont aussi accessibles dans le panneau."></canvas>
+        <canvas class="ge-globe-canvas" tabindex="0" aria-label="Globe interactif. Utiliser les flèches pour tourner le globe, plus ou moins pour zoomer. Les lieux sont accessibles dans le panneau."></canvas>
+        <p class="ge-hover-label" aria-hidden="true" hidden></p>
         <div class="ge-map-controls" role="group" aria-label="Commandes de la carte">
           <div class="ge-compass" aria-hidden="true"></div>
           <button type="button" class="ge-tool" data-tool="in" title="Zoom avant" aria-label="Zoom avant">+</button>
           <button type="button" class="ge-tool" data-tool="out" title="Zoom arrière" aria-label="Zoom arrière">−</button>
-          <button type="button" class="ge-tool" data-tool="home" title="Vue globale" aria-label="Vue globale">${icon('Globe')}</button>
+          <button type="button" class="ge-tool" data-tool="home" title="Recentrer le globe" aria-label="Recentrer le globe">${icon('Globe')}</button>
         </div>
         <p class="ge-load-status" role="status">Chargement du globe…</p>
         <article class="ge-placemark ge-local-sheet" hidden></article>
@@ -136,8 +137,7 @@ export function mountEarth(win, signal) {
 
   function revealSheet(place) {
     gallery = [
-      { src: place.photo, alt: `Illustration de ${place.name}`, caption: 'Illustration du prototype Rewind XP' },
-      ...(place.images ?? []),
+      ...(place.images ?? [{ src: place.photo, alt: `Illustration de ${place.name}`, caption: 'Illustration du prototype Rewind XP' }]),
     ];
     if (source && canvas.clientWidth >= 2 && canvas.clientHeight >= 2) {
       gallery.push({ src: view.toDataURL(), alt: `Globe centré sur ${place.city}`, caption: 'Localisation sur le globe du prototype' });
@@ -155,8 +155,9 @@ export function mountEarth(win, signal) {
       <section class="ge-sheet-research" aria-label="Recherche sur le lieu">
         <h4>Présentation</h4>
         <p>${place.text}</p>
-        <h4>Analyse architecturale</h4>
+        <div class="ge-sheet-analysis"><h4>Analyse architecturale</h4>
         <p>${place.detail}</p>
+        ${place.visualSource ? `<p><a href="${place.visualSource}" target="_blank" rel="noopener noreferrer">Voir les visuels officiels du musée</a></p>` : ''}</div>
       </section>
       <div class="ge-sheet-gallery" role="group" aria-label="Galerie du lieu">
         <figure><img alt=""><figcaption></figcaption></figure>
@@ -177,11 +178,32 @@ export function mountEarth(win, signal) {
     const image = $('figure img', box);
     image.src = item.src;
     image.alt = item.alt;
-    $('figcaption', box).textContent = item.caption;
+    const caption = $('figcaption', box);
+    caption.textContent = item.caption;
+    if (item.source) {
+      const credit = document.createElement('a');
+      credit.href = item.source;
+      credit.target = '_blank';
+      credit.rel = 'noopener noreferrer';
+      credit.textContent = item.credit;
+      caption.append(' · ', credit, ' · ');
+      if (item.licenseUrl) {
+        const license = document.createElement('a');
+        license.href = item.licenseUrl;
+        license.target = '_blank';
+        license.rel = 'noopener noreferrer';
+        license.textContent = item.license;
+        caption.append(license);
+      } else {
+        caption.append(item.license);
+      }
+      if (item.resized) caption.append(' · Image redimensionnée');
+    }
     $('.ge-gallery-count', box).textContent = `${imageIndex + 1} / ${gallery.length}`;
   }
 
   function showPlace(place) {
+    clearHover();
     flight = null;
     selected = place?.id ?? null;
     for (const button of c.querySelectorAll('[data-place]')) {
@@ -266,6 +288,7 @@ export function mountEarth(win, signal) {
 
   $('[data-layer="markers"]').addEventListener('change', event => {
     labels = event.target.checked;
+    clearHover();
     scheduleDraw();
   }, { signal });
   $('[data-layer="grid"]').addEventListener('change', event => {
@@ -273,26 +296,39 @@ export function mountEarth(win, signal) {
     scheduleDraw();
   }, { signal });
 
+  const hoverLabel = $('.ge-hover-label');
+  function clearHover() {
+    canvas.classList.remove('ge-over-place');
+    canvas.title = '';
+    hoverLabel.hidden = true;
+  }
+  canvas.addEventListener('pointerleave', clearHover, { signal });
   canvas.addEventListener('pointerdown', event => {
     if (drag || event.button !== 0) return;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, ...center, moved: false };
     canvas.setPointerCapture(event.pointerId);
   }, { signal });
   canvas.addEventListener('pointermove', event => {
-    if (drag?.id !== event.pointerId) return;
+    if (!drag) {
+      const place = flight ? undefined : placeAt(event);
+      canvas.classList.toggle('ge-over-place', Boolean(place));
+      canvas.title = place?.name ?? '';
+      hoverLabel.hidden = !place;
+      hoverLabel.textContent = place?.name ?? '';
+      return;
+    }
+    if (drag.id !== event.pointerId) return;
     const dx = event.clientX - drag.x;
     const dy = event.clientY - drag.y;
     if (!drag.moved && Math.abs(dx) + Math.abs(dy) <= 4) return;
     if (flight) showPlace(null);
     drag.moved = true;
+    clearHover();
     center = { lon: normalizeLon(drag.lon - dx * 0.26 / zoom), lat: clamp(drag.lat + dy * 0.19 / zoom, -80, 80) };
     scheduleDraw();
   }, { signal });
-  canvas.addEventListener('pointerup', event => {
-    if (drag?.id !== event.pointerId) return;
-    const moved = drag.moved;
-    drag = null;
-    if (moved || !labels || !source) return;
+  function placeAt(event) {
+    if (!labels || !source) return;
     const rect = canvas.getBoundingClientRect();
     const radius = Math.min(rect.width * 0.39, rect.height * 0.47) * zoom;
     let closest;
@@ -305,10 +341,34 @@ export function mountEarth(win, signal) {
       bestDistance = distance;
       closest = place;
     }
-    if (closest) showPlace(closest);
+    return closest;
+  }
+  canvas.addEventListener('pointerup', event => {
+    if (drag?.id !== event.pointerId) return;
+    const moved = drag.moved;
+    drag = null;
+    const place = moved ? undefined : placeAt(event);
+    if (place) showPlace(place);
   }, { signal });
   canvas.addEventListener('lostpointercapture', event => {
     if (drag?.id === event.pointerId) drag = null;
+  }, { signal });
+  const rotationKeys = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, 6], ArrowDown: [0, -6] };
+  canvas.addEventListener('keydown', event => {
+    const rotation = rotationKeys[event.key];
+    if (rotation) {
+      event.preventDefault();
+      if (flight) showPlace(null);
+      clearHover();
+      center = {
+        lon: normalizeLon(center.lon + rotation[0] / zoom),
+        lat: clamp(center.lat + rotation[1] / zoom, -80, 80),
+      };
+      scheduleDraw();
+    } else if (['+', '=', '-'].includes(event.key)) {
+      event.preventDefault();
+      scale(event.key === '-' ? -0.14 : 0.14);
+    }
   }, { signal });
   canvas.addEventListener('wheel', event => {
     event.preventDefault();

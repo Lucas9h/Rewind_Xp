@@ -1,3 +1,24 @@
+const images = {
+  eternal: ['Michel Gondry en 2008', 'Collaborationfoundation', 'Michel_gondry.jpg', 'by-sa/3.0'],
+  matrix: ['Lana et Lilly Wachowski au Fantastic Fest en 2012', 'Anna Hanks', 'Wachowskis,_Fantastic_Fest,_Cloud_Atlas.jpg', 'by/2.0'],
+  lost: ['Participants à la table ronde de Lost au Comic-Con de San Diego en 2009', 'Ewen Roberts', 'Josh,_Carlton,_Nestor_and_Dominic_Lost_Comic_Con_2009.jpg', 'by/2.0'],
+  wire: ['David Simon à la cérémonie des Peabody Awards en 2004', 'Peabody Awards', 'David_Simon,_May_2004_(2).jpg', 'by/2.0'],
+  discovery: ['Daft Punk sur scène à Coachella en 2006', 'Marcelo Teson', 'Daft_punk_at_coachella.jpg', 'by/2.0'],
+  'demon-days': ['Damon Albarn avec Gorillaz au BUE Festival en 2017', 'leonardo samrani', 'Gorillaz_-_Damon_Albarn_(43302476612).jpg', 'by/2.0'],
+};
+
+function photo(id) {
+  const [caption, credit, file, license] = images[id];
+  return {
+    src: `/assets/images/media/${id}.jpg`,
+    caption,
+    credit,
+    source: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}`,
+    license: license.replace('by-sa/', 'CC BY-SA ').replace('by/', 'CC BY '),
+    licenseUrl: `https://creativecommons.org/licenses/${license}/`,
+  };
+}
+
 export const library = [
   ['eternal', 'Eternal Sunshine of the Spotless Mind', 'Michel Gondry', 2004, 'Cinéma',
     'Le récit passe d’un souvenir à un autre pendant l’effacement de la relation de Joel et Clementine. Les ruptures spatiales et temporelles donnent une forme visible à l’oubli.',
@@ -24,5 +45,5 @@ export const library = [
     'Compare une pochette et un clip. La silhouette, les couleurs et les expressions permettent de reconnaître les personnages d’un support à l’autre.',
     'Gorillaz — discographie', 'https://gorillaz.com/?frontpage=true'],
 ].map(([id, title, creator, year, category, context, analysis, sourceLabel, source]) => ({
-  id, title, creator, year, category, context, analysis, sourceLabel, source,
+  id, title, creator, year, category, context, analysis, sourceLabel, source, photo: photo(id),
 }));

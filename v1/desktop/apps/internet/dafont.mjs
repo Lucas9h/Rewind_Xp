@@ -33,9 +33,9 @@ function referenceSection(id) {
       ${captions.map((caption, index) => {
         const image = `/assets/images/dafont/${id}-${index + 1}.png`;
         return `<figure>
-          <a href="${image}" target="_blank" rel="noopener noreferrer" aria-label="Agrandir : ${caption}">
+          <button type="button" class="ie-image-zoom" data-ie-image aria-label="Agrandir : ${caption}">
             <img src="${image}" alt="${caption} composée en ${family}" width="720" height="420" loading="lazy">
-          </a>
+          </button>
           <figcaption>${caption}</figcaption>
         </figure>`;
       }).join('')}
@@ -78,6 +78,7 @@ export const dafontPages = [
           <p>Spécimens provisoires du prototype.</p>
           <div class="font-preview-controls">
             <label>Texte d’essai <input type="text" data-font-preview maxlength="120" placeholder="Saisir un texte"></label>
+            <button type="button" data-font-preview-reset disabled>Effacer</button>
             <label>Taille <select data-font-size><option value="">Auto</option><option value="18">18 px</option><option value="24">24 px</option><option value="32">32 px</option><option value="42">42 px</option></select></label>
             <label>Affichage
               <select data-font-layout>
@@ -133,11 +134,19 @@ export function bindDaFont(page, signal) {
   const catalog = page.querySelector('.font-catalog');
   const specimens = page.querySelectorAll('[data-font-sample]');
 
-  preview.addEventListener('input', () => {
+  const resetPreview = page.querySelector('[data-font-preview-reset]');
+  function updatePreview() {
+    resetPreview.disabled = !preview.value;
     const sample = preview.value.trim();
     for (const specimen of specimens) {
       specimen.textContent = sample || specimen.dataset.fontSample;
     }
+  }
+  preview.addEventListener('input', updatePreview, { signal });
+  resetPreview.addEventListener('click', () => {
+    preview.value = '';
+    preview.focus();
+    updatePreview();
   }, { signal });
 
   layout.addEventListener('change', () => {

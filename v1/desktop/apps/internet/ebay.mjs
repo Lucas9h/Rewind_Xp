@@ -77,9 +77,20 @@ export const ebayPages = [
         <p class="market-breadcrumb"><a href="${catalogAddress}" data-ie-action="ebay">Catalogue</a> › ${object.category}</p>
         <h1 class="market-item-title" tabindex="-1">${object.title}</h1>
         <div class="market-details">
+          <div class="market-item-info">
+            <h2>Détails de l’annonce</h2>
+            <p class="market-lot-price"><span>Prix fictif <small class="market-price-year">· ${object.year}</small></span><strong>${object.price}</strong></p>
+            <dl>
+              <dt>Conception</dt><dd>${object.creator}</dd>
+              <dt>Fabricant / éditeur</dt><dd>${object.maker}</dd>
+              <dt>Année</dt><dd>${object.year}</dd>
+              <dt>Matériaux</dt><dd>${object.materials}</dd>
+              <dt>Dimensions</dt><dd>${object.dimensions}</dd>
+            </dl>
+          </div>
           <div class="market-gallery" role="group" aria-label="Galerie du produit">
             ${object.images.map(([name, caption, credit, source], index) => `<figure ${index ? 'hidden' : ''}>
-              <img src="${imagePath(name)}" alt="${caption}" loading="lazy">
+              <button type="button" class="ie-image-zoom" data-ie-image aria-label="Agrandir la photo"><img src="${imagePath(name)}" alt="${caption}" loading="lazy"></button>
               <figcaption>${caption}<br><a href="${source}" target="_blank" rel="noopener noreferrer">${credit}</a></figcaption>
             </figure>`).join('')}
             <div class="market-gallery-controls">
@@ -92,17 +103,6 @@ export const ebayPages = [
                 <img src="${imagePath(name)}" alt="" loading="lazy">
               </button>`).join('')}
             </div>
-          </div>
-          <div class="market-item-info">
-          <h2>Détails de l’annonce</h2>
-          <p class="market-lot-price"><span>Prix fictif</span><strong>${object.price}</strong></p>
-          <dl>
-            <dt>Conception</dt><dd>${object.creator}</dd>
-            <dt>Fabricant / éditeur</dt><dd>${object.maker}</dd>
-            <dt>Année</dt><dd>${object.year}</dd>
-            <dt>Matériaux</dt><dd>${object.materials}</dd>
-            <dt>Dimensions</dt><dd>${object.dimensions}</dd>
-          </dl>
           </div>
         </div>
         <div class="market-description">
@@ -173,16 +173,25 @@ export function bindEbay(page, signal) {
     const counter = gallery.querySelector('[role="status"]');
     const thumbnails = [...gallery.querySelectorAll('[data-gallery-index]')];
     let active = 0;
-    gallery.addEventListener('click', event => {
-      const control = event.target.closest('[data-gallery-step], [data-gallery-index]');
-      if (!control) return;
+    function selectImage(index) {
       slides[active].hidden = true;
-      active = control.hasAttribute('data-gallery-index')
-        ? Number(control.dataset.galleryIndex)
-        : (active + Number(control.dataset.galleryStep) + slides.length) % slides.length;
+      active = (index + slides.length) % slides.length;
       slides[active].hidden = false;
       thumbnails.forEach((button, index) => button.setAttribute('aria-pressed', String(index === active)));
       counter.textContent = `${active + 1} / ${slides.length}`;
+    }
+    gallery.addEventListener('click', event => {
+      const control = event.target.closest('[data-gallery-step], [data-gallery-index]');
+      if (!control) return;
+      selectImage(control.hasAttribute('data-gallery-index')
+        ? Number(control.dataset.galleryIndex)
+        : active + Number(control.dataset.galleryStep));
+    }, { signal });
+    gallery.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      selectImage(active + (event.key === 'ArrowRight' ? 1 : -1));
+      thumbnails[active].focus();
     }, { signal });
   }
 }

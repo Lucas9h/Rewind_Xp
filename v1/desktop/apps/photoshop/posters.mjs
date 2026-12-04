@@ -1,0 +1,28 @@
+export const posters = [
+  {
+    id: 'elephants-dream',
+    title: 'Elephants Dream',
+    year: 2006,
+    credits: 'Bassam Kurdali, Andy Goralczyk et Blender Foundation',
+    creditLines: ['Bassam Kurdali, Andy Goralczyk', 'et Blender Foundation'],
+    source: 'https://commons.wikimedia.org/wiki/File:ElephantsDreamPoster.jpg',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    palette: ['#e7d7bb', '#997046', '#372a22'],
+    titleLines: ['Elephants', 'Dream'],
+    observation: 'Les visages éclairés conduisent vers le titre clair. Une diagonale relie le bras levé au décor mécanique.',
+  },
+  {
+    id: 'big-buck-bunny',
+    title: 'Big Buck Bunny',
+    year: 2008,
+    credits: '© Blender Foundation | www.bigbuckbunny.org',
+    creditLines: ['© Blender Foundation', 'www.bigbuckbunny.org'],
+    source: 'https://commons.wikimedia.org/wiki/File:Big_buck_bunny_poster_big.jpg',
+    license: 'CC BY 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+    palette: ['#e4e9e9', '#1d84ba', '#174359'],
+    titleLines: ['Big Buck', 'Bunny'],
+    observation: 'Le groupe de personnages forme une pyramide. Le titre bleu, dense et horizontal, stabilise la composition.',
+  },
+];

@@ -2,6 +2,195 @@
 
 ## V1 — Socle de session
 
+### Photoshop, affiches et outils de calques — 4 décembre 2026
+
+Photoshop ouvre l’étude de l’affiche *Elephants Dream* (2006). L’affiche
+de *Big Buck Bunny* (2008) et les cinq documents précédents restent dans
+les onglets. Les affiches sont des images aplaties créditées. Le fond,
+le titre et les repères sont des calques de la planche réalisée pour
+Rewind XP. Les notes donnent la source, la licence et une observation
+sur chaque composition. Les crédits et la licence figurent dans les JPEG
+dérivés quand l’affiche est visible.
+
+Les palettes Navigateur, Historique et Calques associent miniatures
+réelles, opacité, visibilité, verrouillage et ordre des calques.
+Annuler et Rétablir traitent les déplacements, l’opacité, la visibilité
+et l’ordre par document. Les outils Main et Loupe fonctionnent sur la
+toile et le Navigateur peut la recentrer. La palette miniPaint a servi
+à comparer la sélection et le réordonnancement. La V1 utilise ses
+propres commandes et son moteur Canvas.
+
+Vérifié dans Chrome à 1 280, 700 et 390 px. Les essais couvrent les deux
+affiches, les crédits, l’indépendance des historiques, le verrouillage,
+l’opacité, le réordonnancement, la visibilité, l’annulation et le
+rétablissement, la Main, la Loupe, le Navigateur et la publication d’un
+JPEG dans DeviantArt. Les trois tests du gestionnaire de fenêtres passent.
+[Palette miniPaint](https://github.com/viliusle/miniPaint/blob/master/src/js/core/gui/gui-layers.js) ·
+[Affiche Elephants Dream](https://commons.wikimedia.org/wiki/File:ElephantsDreamPoster.jpg) ·
+[Affiche Big Buck Bunny](https://commons.wikimedia.org/wiki/File:Big_buck_bunny_poster_big.jpg)
+
+### Galerie DeviantArt de la V1 — 4 décembre 2026
+
+Le bandeau de recherche, les rangées de vignettes sur fond vert gris,
+la colonne « Ma galerie » et l’organisation des fiches s’appuient sur
+les captures de 2006 à 2008. Le catalogue contient quinze entrées.
+Huit photographies et images photographiques d’époque et un photogramme
+3D rejoignent les six études Rewind XP dans des collections distinctes.
+Les nouvelles fiches indiquent auteur, date, analyse visuelle, source et
+licence. Chaque image dispose d’une miniature locale distincte du JPEG
+agrandissable et téléchargeable.
+
+La recherche combine titre, auteur et thème avec la catégorie et le
+filtre de favoris. Les liens entre fiches suivent la sélection visible.
+Le retour préserve les filtres. Commentaires et favoris restent communs
+aux onglets pendant une session. La publication Photoshop continue
+d’apparaître dans « Ma galerie ».
+
+Sous Chrome, le catalogue compte quinze entrées et les dix-huit routes
+d’image répondent en JPEG. Vérifications interactives sur la recherche,
+les collections, la navigation entre fiches, l’agrandissement et les
+crédits, les favoris, les commentaires, la nouvelle session et le JPEG
+Photoshop. Galerie inspectée à 1 280, 700 et 390 px. Les parcours IE7
+et Wikipédia et les trois tests de fenêtres passent.
+[Références DeviantArt](references/deviantart/README.md)
+
+### Navigation, file de lecture et documents illustrés — 4 décembre 2026
+
+La barre d’adresse IE7 accepte les URL des archives locales et les domaines
+reconnus des quatre sites. Chaque destination entre dans l’historique de
+l’onglet. Une adresse inconnue laisse la page courante en place.
+L’article « Années 2000 » réutilise la photographie de l’iPhone déjà
+créditée dans eBay. Le même agrandissement est accessible pour les
+spécimens DaFont et les études DeviantArt. Les flèches changent la vue
+et déplacent la sélection dans la galerie eBay.
+
+Windows Media Player accepte une sélection multiple de fichiers locaux.
+Les commandes Précédent et Suivant, la sélection dans la file et le
+passage automatique au fichier suivant sont disponibles. La médiathèque
+reste indépendante de la lecture. Chaque fiche présente une photo
+documentaire et indique sa date, son auteur, sa source et sa licence.
+Les six JPEG locaux, redimensionnés à 960 px maximum, totalisent moins de
+1 Mo. Les archives conservent les compositions pédagogiques de DaFont
+et les études originales de Photoshop et DeviantArt. Les œuvres du groupe
+restent à valider. Le MAXXI conserve le lien vers ses visuels officiels.
+
+Photoshop permet de régler l’opacité du calque sélectionné. Le changement
+est visible sur la toile et dans l’aperçu, et suit le document à l’export.
+Le globe accepte les flèches et les touches de zoom. Le vol animé et
+l’accès aux cinq fiches existantes sont conservés.
+
+Sous Chrome, ont été vérifiés les adresses reconnues et inconnues,
+l’agrandissement et le retour, le parcours Wikipédia, les onglets,
+la navigation en galerie, l’opacité par document, la rotation du globe
+après chargement de la texture, les six photos et la file de lecture à
+deux fichiers. Les essais WAV et WebM et les trois tests de fenêtres
+passent. La file a aussi été examinée à 700 × 560.
+[Apports des dépôts](08-audit-comparatif-applications.md#apports-des-dépôts-de-référence--4-décembre-2026)
+
+### Parcours de consultation et références complémentaires — 4 décembre 2026
+
+Depuis la connexion V1 dans Chrome, ouvrir IE7 puis l’article
+« Années 2000 ». Le saut du sommaire vers YouTube, la recherche IE7,
+l’agrandissement de la photo de l’iPod avec son crédit et le retour
+du focus après Échap ont été vérifiés.
+
+DaFont permet d’effacer le texte d’essai, eBay agrandit la vue active
+avec ses crédits et DeviantArt propose des déplacements entre les
+œuvres de la sélection filtrée. Photoshop conserve le zoom et la
+visibilité des annotations par document. Les annotations sont des
+repères visuels sur les études existantes et sont exclues du JPEG.
+Sur le globe local, le survol identifie un repère et un clic lance
+le déplacement animé vers la fiche. Les cinq lieux existants restent
+disponibles. La médiathèque reprend un bandeau sombre à reflets et
+reste consultable sans fichier audio ou vidéo.
+
+Vérifié dans Chrome avec un filtre Photographie, une image eBay
+sélectionnée par miniature, deux documents Photoshop, un clic réel
+sur le Gherkin et une fiche de la médiathèque sans média. Les essais
+d’onglets, de lecture WAV/WebM et les trois tests de fenêtres passent.
+
+Références consultées pour ces ajustements : [MonoBook](https://github.com/wikimedia/mediawiki-skins-MonoBook),
+[DaFont 2004](https://www.webdesignmuseum.org/all-websites/dafont-in-2004),
+[eBay 2005](https://www.webdesignmuseum.org/all-websites/ebay-in-2005),
+[DeviantArt 2006](https://www.webdesignmuseum.org/all-websites/deviantart-in-2006),
+[miniPaint](https://github.com/viliusle/miniPaint), [Globe.GL](https://github.com/vasturiano/globe.gl)
+et [WMPotify](https://github.com/Ingan121/WMPotify#screenshots).
+La V1 réutilise ses gestionnaires de fenêtres, de navigation et de lecture.
+Aucun code ni visuel de ces références n’a été importé.
+
+### Onglets d’Internet Explorer 7 — 4 décembre 2026
+
+Depuis le bureau, ouvrir IE7, visiter Wikipédia, puis cliquer sur **+**
+et ouvrir eBay. Dans Chrome, le retour à Wikipédia conserve la recherche,
+le zoom et le défilement. Les historiques et les filtres sont indépendants.
+Le Ctrl-clic ouvre un lien dans un nouvel onglet. Les favoris et
+commentaires DeviantArt se retrouvent dans un second onglet. La fermeture
+d’un onglet d’arrière-plan conserve l’onglet actif. À 700 × 560, le bouton
+**+** reste accessible avec onze onglets et les flèches du clavier
+permettent de changer d’onglet depuis la barre.
+
+### Modifications issues de l’audit — 4 décembre 2026
+
+La médiathèque associe catégories, vignettes typographiques et fiche
+latérale sur grand écran. La fiche prend la place du catalogue en fenêtre
+étroite. Dans DeviantArt, les œuvres précèdent la publication Photoshop,
+dont l’action apparaît lorsqu’un JPEG est prêt. L’origine Rewind XP des
+études est indiquée. La date et l’auteur des futures œuvres restent à
+renseigner avec la sélection du groupe.
+
+Photoshop sépare le titre des formes et permet d’annuler les déplacements
+par document depuis Édition ou Ctrl+Z (Cmd+Z sur Mac). Le document pilote
+historique reste à choisir. DaFont affiche des cartouches plus larges,
+sur trois colonnes en fenêtre standard et deux à 700 px. Wikipédia utilise
+une photo créditée de l’iPod original. Google Earth réserve l’analyse à la
+pleine fiche. eBay place le prix et l’année avant la galerie en fenêtre
+étroite. Les rangées d’IE7 sont resserrées.
+
+Sous Chrome, les huit interfaces ont été capturées à 1 280 × 850 et
+700 × 560. La recette couvre les destinations et l’historique IE7,
+la recherche dans Wikipédia, le filtre et le texte d’essai DaFont,
+le tri et la galerie eBay, la fiche et le recentrage Google Earth,
+l’annulation Photoshop par document et la publication dans DeviantArt.
+Un WAV et un WebM synthétiques ont servi à vérifier le décodage, la
+lecture, la pause, le volume, l’arrêt et la position après consultation
+d’une fiche. Les trois tests du gestionnaire de fenêtres passent.
+
+### Revue visuelle des applications — 3 décembre 2026
+
+Les huit interfaces ont été ouvertes sous Chrome à 1 280 × 850 et
+700 × 560, depuis le bureau ou le portail IE7. Les écarts encore visibles
+et les planches de comparaison figurent dans
+[l’audit comparatif](08-audit-comparatif-applications.md#comparaison-de-la-v1-actuelle--3-décembre-2026).
+La grille DeviantArt, les rangées d’annonces eBay et les panneaux Photoshop
+ont été observés dans la version actuelle. La revue porte sur le rendu
+des écrans et ne rejoue pas l’ensemble des interactions.
+
+### Photographies des lieux Google Earth — 3 décembre 2026
+
+Le carrousel ouvre sur une photographie pour le Walt Disney Concert Hall,
+le Gherkin, le Stade national de Pékin et le MoMA. Le stade dispose aussi
+d’un détail de sa structure. Les cinq JPEG sont servis localement. Chaque
+légende indique l’auteur, la source et la licence. La fiche du MAXXI
+affiche l’illustration du prototype et renvoie aux visuels officiels du musée.
+
+Dans Chrome à 1 280 px, ouvrir Google Earth depuis le bureau et sélectionner
+les cinq lieux. Les cinq JPEG, les liens de crédit, le passage à la vue du
+globe dans le carrousel et le lien du MAXXI ont été vérifiés. Les trois tests
+de `node --test v1/desktop/windows.test.mjs` passent.
+
+### Espace de travail Photoshop — 3 décembre 2026
+
+Depuis le bureau V1, ouvrir Photoshop. Le menu Fichier regroupe les exports
+et le rétablissement du document. La palette du prototype est reprise avec
+Déplacement comme outil actif. Les panneaux Navigateur et Calques sont
+resserrés autour de la toile.
+
+Dans Chrome à 1 280 px, le déplacement à la souris et au clavier, le zoom,
+la visibilité des calques, la conservation de la composition entre deux
+onglets, la génération du JPEG et l’apparition du bouton DeviantArt ont
+été vérifiés. À 390 px, les panneaux s’empilent et le menu Fichier reste
+accessible. Les trois tests de `node --test v1/desktop/windows.test.mjs` passent.
+
 ### Accueil eBay inspiré de 2003–2004
 
 Le bandeau bleu présente trois objets du catalogue. La recherche jaune,
@@ -289,6 +478,15 @@ vers `/`, `/desktop/`, `/desktop/apps/internet/internet.mjs` et
 `/assets/wallpaper.jpg` répondent en HTTP 200. Les trois tests de
 `node --test v1/desktop/windows.test.mjs` passent. La vérification
 couvre les réponses du serveur et les tests Node.
+
+### Prise en main — 20 novembre 2026
+
+Le prototype `legacy/Rewind_Xp_Prototype_v1.html` est suivi par Git. La V1
+dispose de son propre serveur et son registre relie IE7 à l’accueil local
+et à l’article « Années 2000 ». Google Earth reste un raccourci dans la V1.
+Les trois tests de `v1/desktop/windows.test.mjs` passent avec le binaire
+Node fourni par l’application ChatGPT sur ce poste. Le rendu et la navigation
+n’ont pas été rejoués lors de cette prise en main.
 
 ### Premier article Wikipédia — 19 novembre 2026
 

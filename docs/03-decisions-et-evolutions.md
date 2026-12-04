@@ -99,3 +99,21 @@ Player V1 et demande les V1 des applications restantes.
 ## Comment compléter ce journal
 
 Pour chaque nouvelle décision, ajouter : `DATE — STATUT — Objet : décision, raison, conséquences sur l'interface et la technique.` Ne transformer une idée en « VALIDÉ » qu'après une confirmation explicite.
+
+## 3 décembre 2026 — Espace de travail Photoshop
+
+- **VALIDÉ.** Reprendre la disposition du prototype dans la V1 pour retrouver un espace de travail plus abouti. Le changement concerne les menus, la palette et les panneaux. Le déplacement des calques, le zoom et la passerelle d’export vers DeviantArt restent intégrés à la V1.
+
+
+## 4 décembre 2026 — Suite de l’audit des applications
+
+- **VALIDÉ.** Appliquer les quatre lots de l’audit pour rapprocher les interfaces de leurs références et améliorer l’exploration des contenus. La médiathèque reprend les vignettes du prototype, DeviantArt donne la priorité aux œuvres, Photoshop gagne l’annulation des déplacements, et les catalogues et fiches s’adaptent à une fenêtre plus étroite. L’œuvre du document pilote Photoshop reste à choisir.
+
+
+- **VALIDÉ.** Permettre l’ouverture simultanée de plusieurs sites locaux dans IE7. Chaque onglet dispose de sa propre navigation. Les données de session de DeviantArt restent communes aux onglets.
+
+
+- **VALIDÉ.** Donner à DeviantArt une galerie visuellement plus proche des références 2006–2008 et l’alimenter avec de véritables images. Une sélection documentaire est intégrée à la V1 avec crédits et licences. La sélection du groupe reste à valider.
+
+
+- **VALIDÉ.** Compléter Photoshop avec des fonctions de calques et de navigation inspirées des références. Les deux affiches Blender sont utilisées comme études créditées dans la V1. La sélection définitive des œuvres du groupe reste à valider.

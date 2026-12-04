@@ -1,5 +1,85 @@
 # Audit comparatif des applications V1
 
+## Comparaison de la V1 actuelle — 3 décembre 2026
+
+Revue des huit interfaces thématiques et de navigation sous Chrome, depuis le bureau local. Les vues ont été capturées à **1 280 × 850** puis à **700 × 560**, en taille de fenêtre initiale et avec mouvement réduit. Les planches associent des captures historiques, les références du prototype Rewind XP et des vues de la V1. La comparaison porte sur les écrans ouverts et les commandes visibles. Elle ne constitue pas un test complet des interactions ni de la lecture audio et vidéo. Les accessoires XP ne disposent pas de planches historiques dédiées dans le corpus du projet. Le socle Windows XP est traité dans [l’audit du démarrage, de la connexion et du bureau](07-audit-visuel-v1.md).
+
+[IE7, Wikipédia et DaFont](references/audit-v1-2026-12-03/ie7-wikipedia-dafont.jpg) · [eBay et DeviantArt](references/audit-v1-2026-12-03/ebay-deviantart.jpg) · [Google Earth et Photoshop](references/audit-v1-2026-12-03/earth-photoshop.jpg) · [Lecteur Windows Media](references/audit-v1-2026-12-03/lecteur-windows-media.jpg) · [Vues à 700 × 560](references/audit-v1-2026-12-03/fenetre-etroite.jpg)
+
+### Internet Explorer 7
+
+- **Repères présents.** Précédente et Suivante arrondies, barre d’adresse, recherche à droite, onglet courant, Accueil et Outils. Le portail local présente quatre sites illustrés. Le volet d’historique est accessible depuis la barre.
+- **Écart visible.** Les captures de 2006 serrent davantage les rangées et réunissent favoris, onglets et commandes dans un bandeau dense d’icônes. Les libellés de recherche et d’affichage de la V1 occupent une rangée propre. L’onglet affiche la page courante. L’aperçu rapide et les onglets indépendants sont visibles dans les références historiques.
+- **Piste.** Rapprocher les proportions des barres et renforcer leurs séparations avant de décider si le parcours demande plusieurs onglets. [Références IE7](references/internet-explorer-7/README.md)
+
+### Wikipédia
+
+- **Repères présents.** Habillage MonoBook, emblème, navigation latérale, sommaire, infobox et onglets Article et Sources. Les renvois entre citations et références sont présents dans le code.
+- **Écart visible.** L’article MonoBook de 2007 serre davantage les lignes, comporte plus de liens dans la colonne et montre une photo légendée dans l’infobox. La V1 ouvre sur une grande table des matières et un millésime graphique dans l’infobox. À 700 px, la colonne et l’infobox réduisent sensiblement la largeur de l’introduction.
+- **Piste.** Placer dans l’infobox une image sourcée qui donne un aperçu du sujet et laisser davantage de largeur à l’introduction en petite fenêtre. [Article MonoBook et portails historiques](references/wikipedia/README.md)
+
+### DaFont
+
+- **Repères présents.** Bandeau noir, rail de thèmes bleu, cartouches de spécimens et catégorie active. Grille, liste, taille et texte d’essai sont disponibles. La fiche articule spécimen, informations et analyse.
+- **Écart visible.** Les pages Tech de 2001 réservent de larges cartouches au dessin des caractères sur trois colonnes. La V1 affiche cinq petits cartouches sur la première rangée à 1 280 px, le libellé Web Handwriting se coupe sur trois lignes et le sixième cartouche se retrouve seul. Les captures de 2004 rendent l’accès au téléchargement plus visible. La V1 propose le ZIP VT323 sur la fiche Pixel 8bit.
+- **Piste.** Élargir les spécimens et placer le téléchargement près du spécimen quand la distribution est autorisée. [DaFont 2001–2004](references/dafont/README.md)
+
+### Google Earth
+
+- **Repères présents.** Scène cartographique à droite, Recherche, Lieux et Calques à gauche, navigation regroupée sur la carte. La fiche compacte laisse voir le repère du stade dans les vues capturées. La pleine fiche agrandit la galerie et le texte. Les photos et leurs crédits sont visibles dans la V1.
+- **Écart visible.** Le guide de la série 4 montre une barre de menus et d’outils, des arborescences de lieux et calques, une boussole et des curseurs d’inclinaison et de zoom plus explicites, ainsi que des scènes rapprochées en relief. La V1 utilise un globe local texturé et une liste plate. À 700 px, la fiche compacte offre peu de surface au texte et à la photo simultanément.
+- **Piste.** Améliorer en priorité la lecture de la fiche compacte en petite fenêtre et la lisibilité de la commande de recentrage. Le relief et l’inclinaison changeraient le périmètre cartographique. [Google Earth 4 et guide de navigation](references/google-earth/README.md)
+
+### eBay
+
+- **Repères présents.** Logo, recherche jaune, catégories latérales et résultats en lignes. Le catalogue actuel ajoute un bandeau bleu avec trois objets. La fiche affiche le prix fictif, les caractéristiques et une galerie légendée à quatre vues.
+- **Écart visible.** L’accueil de 2003 multiplie les liens, les offres et les modules colorés. Les résultats d’époque distinguent enchères, prix et temps restant. La V1 privilégie dix objets, le tri par année et la lecture des caractéristiques. La fiche de 2005 montre la photo, le prix et les informations du vendeur ensemble, puis une description longue illustrée. Dans la V1, les miniatures et l’analyse commencent plus bas, sous la grande image.
+- **Piste.** Resserrer le bloc image, miniatures et prix en petite fenêtre. Garder les mentions fictives et la place des analyses. [Accueil, catégorie et fiches eBay](references/ebay/README.md)
+
+### Windows Media Player
+
+- **Repères présents.** Deux modes distincts, recherche et filtre, écran de lecture sombre et commandes basses. Les fiches s’ouvrent dans la médiathèque. La revue a observé l’état de lecture sans fichier chargé.
+- **Écart visible.** WMP 11 met en évidence des onglets de mode sombres, un gros bouton de lecture rond au centre du bandeau bas et une bibliothèque avec arbre latéral, colonnes et pochettes. La V1 présente six fiches en liste claire et des boutons de transport petits, à gauche. Le prototype Rewind XP utilisait déjà des pochettes, un rail et un aperçu à droite.
+- **Piste.** Reprendre la médiathèque illustrée du prototype et donner plus de poids au transport. Les écrans Extraction, Gravure et Synchronisation documentent WMP 11 et n’ont aucun rôle pédagogique arrêté. [Lecture et bibliothèque WMP 11](references/windows-media-player/README.md)
+
+### DeviantArt
+
+- **Repères présents.** Bandeau vert sombre, six vignettes dans une grille qui utilise la largeur, filtre et favoris. La fiche distingue le visuel, l’analyse et les commentaires. La galerie s’ouvre aussi à 700 px.
+- **Écart visible.** Les accueils 2008–2009 donnent la priorité à plusieurs rangées d’œuvres et à une navigation communautaire. La V1 place un bloc « Ma galerie » avant les œuvres. À 700 px, il laisse seulement le haut des premières vignettes visible avant défilement. Les études de démonstration et leurs métadonnées sommaires rendent la galerie plus homogène que les captures. La fiche historique sépare plus nettement auteur, date, informations de l’œuvre et réactions.
+- **Piste.** Remonter les œuvres dans l’écran et rapprocher la publication du moment où un JPEG est disponible. Donner une place claire à l’auteur, à la date et aux crédits avec la future sélection du groupe. [Galeries, fiche et commentaires DeviantArt](references/deviantart/README.md)
+
+### Photoshop CS2
+
+- **Repères présents.** Menu et options sur deux rangées, palette verticale sur deux colonnes, toile grise et panneaux Navigateur et Calques. La V1 retrouve plusieurs repères de la capture du prototype. Les yeux de visibilité, les miniatures et le zoom sont visibles.
+- **Écart visible.** CS2 répartit la colonne droite entre plusieurs palettes avec leurs propres onglets et bandeaux, notamment Couleur, Historique et Calques. La V1 montre deux panneaux et une seule famille d’outil active. La composition du prototype superposait des formes inclinées et des aplats ; dans la V1, la forme sombre masque une partie du titre dès l’ouverture. À 700 px, les onglets passent sur deux rangées et les noms de calques se replient.
+- **Piste.** Revoir la lisibilité de la composition par défaut et tester un document graphique historique en calques. Une annulation exploitable serait un premier usage pour le menu Édition. [Espace de travail et palettes de Photoshop CS2](references/photoshop-cs2/README.md)
+
+### Priorités proposées
+
+1. **Windows Media Player et DeviantArt.** Retrouver la médiathèque illustrée et rendre les œuvres visibles plus tôt dans la galerie.
+2. **Photoshop et DaFont.** Améliorer ce qu’on vient observer, avec une composition lisible à l’ouverture et des spécimens plus larges.
+3. **Google Earth, Wikipédia et eBay.** Améliorer les rapports entre image, texte et commandes dans les fiches à largeur réduite.
+4. **IE7.** Affiner la densité du cadre. La navigation multi-onglets reste un choix de parcours.
+
+## Apports des dépôts de référence — 4 décembre 2026
+
+| Référence examinée | Application dans Rewind XP |
+| --- | --- |
+| [web-xp · Internet Explorer](https://github.com/aduncandev/web-xp/blob/master/src/WinXP/apps/InternetExplorer/index.jsx) | L’adresse saisie et la navigation arrière/avant partagent le même point d’entrée. La V1 applique ce principe aux routes locales et conserve l’historique par onglet. |
+| [web-xp · Media Player](https://github.com/aduncandev/web-xp/blob/master/src/WinXP/apps/WindowsMediaPlayer/index.jsx) | Le média en cours est distinct de la bibliothèque et de la file. La V1 conserve cette séparation, avec une file de fichiers locaux sélectionnés par le visiteur. |
+| [MonoBook](https://github.com/wikimedia/mediawiki-skins-MonoBook/blob/master/skin.json) | L’habillage reste distinct du contenu de l’article. Les figures locales accueillent des légendes et des crédits lisibles, dont le visuel de l’iPhone dans l’article. |
+| [miniPaint · Palette des calques](https://github.com/viliusle/miniPaint/blob/master/src/js/core/gui/gui-layers.js) | Les réglages de visibilité et d’opacité sont associés au calque. La V1 ajoute l’opacité du calque sélectionné et garde un réglage indépendant pour chaque document. |
+| [Globe.GL · Caméra](https://github.com/vasturiano/globe.gl/blob/master/src/globe.js) | Le moteur local dispose déjà d’une transition vers le lieu sélectionné. Les commandes de rotation et de zoom sont désormais utilisables au clavier. |
+| [WMPotify · Bandeau du lecteur](https://github.com/Ingan121/WMPotify/blob/master/theme/src/ui/playerbar.scss) et [XP.css · Boutons](https://github.com/botoxparty/XP.css/blob/main/themes/XP/_buttons.scss) | Les références éclairent le contraste entre commandes actives et indisponibles, les reliefs et les reflets. L’habillage et les contrôles de la V1 restent en CSS local. |
+
+Les dépôts servent de références techniques ou graphiques. Les modules
+sont écrits dans la V1 avec les composants existants. Les seules nouvelles
+ressources importées sont les six photographies de la médiathèque, dont
+les fiches indiquent l’auteur, la page source et la licence. Les captures
+du Web Design Museum servent à la comparaison des fiches et catalogues.
+
+## Revue précédente — 2 décembre 2026
+
 **2 décembre 2026.** Les propositions ci-dessous sont à arbitrer. Les validations V1 déjà consignées continuent de s’appliquer.
 
 Comparaison des 45 références historiques et de dix vues de la V1 capturées sous Chrome à 1 280 × 850. La revue a ouvert les applications depuis le bureau, parcouru les sites dans IE7 et ouvert une fiche eBay, Google Earth et Windows Media Player. Elle s’appuie aussi sur le code pour inventorier les commandes et les limites. Aucun décodage de média réel ni parcours complet sur petit écran n’a été testé. [Index des images](references/README.md)

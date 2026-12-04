@@ -117,3 +117,28 @@
   .ge-local-sheet .ge-placemark-layout { grid-template-columns: minmax(0, 1fr); }
   .ge-compass { display: none; }
 }
+
+.ge-local-sheet:not(.ge-sheet-expanded) .ge-sheet-analysis { display: none; }
+.ge-local-sheet:not(.ge-sheet-expanded) .ge-sheet-research h4 { display: none; }
+.ge-local-sheet:not(.ge-sheet-expanded) .ge-placemark-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(86px, 32%);
+  gap: 8px;
+}
+.ge-local-sheet:not(.ge-sheet-expanded) img { max-height: 82px; }
+.ge-local-sheet:not(.ge-sheet-expanded) { max-height: 45%; }
+.ge-map-controls [data-tool="home"] { border-color: #527294; }
+
+.ge-scene canvas.ge-over-place { cursor: pointer; }
+
+.ge-hover-label {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  max-width: calc(100% - 72px);
+  margin: 0;
+  padding: 4px 7px;
+  border: 1px solid #91aac7;
+  color: #153554;
+  background: #f0f7ff;
+  pointer-events: none;
+}

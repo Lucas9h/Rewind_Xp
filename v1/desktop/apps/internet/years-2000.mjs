@@ -92,8 +92,10 @@ const illustrations = {
     </figure>`,
   iphone: `
     <figure class="rewind-wiki-figure">
-      <img src="/desktop/icons/Cellular%20Phone.png" alt="" width="48" height="48">
-      <figcaption>Icône de téléphone à touches du kit Windows XP. Sur un écran tactile, les commandes sont dessinées par le logiciel.</figcaption>
+      <button type="button" class="ie-image-zoom rewind-wiki-device" data-ie-image aria-label="Agrandir la photo de l’iPhone">
+        <img src="/assets/images/ebay/recherche/iphone-allume.webp" alt="iPhone de première génération avec l’écran allumé" loading="lazy">
+      </button>
+      <figcaption>iPhone de première génération, photographié sous iPhone OS 3.1.3. Les icônes de l’écran servent de commandes tactiles. <a href="https://commons.wikimedia.org/wiki/File:Apple_iPhone_2G_8GB_(16).jpg" target="_blank" rel="noopener noreferrer">Pavel Ševela</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></figcaption>
     </figure>`,
 };
 
@@ -126,13 +128,18 @@ export const years2000Article = `
       <article class="wiki-main-card">
         <h1 id="wiki-article" tabindex="-1">Années 2000</h1>
         <div class="wiki-subtitle">Adaptation de l’article « Années 2000 » de Wikipédia pour Rewind XP</div>
+        <div class="wiki-lead">
         <aside class="wiki-infobox" aria-label="Repères de la décennie">
           <div class="wiki-infobox-header">Années 2000</div>
-          <div class="wiki-infobox-symbol" aria-hidden="true"><span class="wiki-decade-mark">2000–2009</span></div>
+          <figure class="wiki-infobox-photo">
+            <button type="button" class="ie-image-zoom" data-ie-image aria-label="Agrandir la photo de l’iPod"><img src="/assets/images/ebay/recherche/ipod-principal.webp" alt="iPod de première génération, blanc avec molette" width="160" loading="lazy"></button>
+            <figcaption>iPod original (2001) · <a href="https://commons.wikimedia.org/wiki/File:Original_iPod_5G_(52066067732).jpg" target="_blank" rel="noopener noreferrer">Blake Patterson</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></figcaption>
+          </figure>
           <div class="wiki-info-row"><b>Période</b><span>2000–2009</span></div>
           <div class="wiki-info-row"><b>Thème</b><span>Culture graphique</span></div>
         </aside>
         <p class="wiki-intro">Les années 2000 couvrent la période de 2000 à 2009. Des conflits aux transformations du Web, cette décennie change à la fois le contexte mondial et les gestes du quotidien. Les rubriques ci-dessous donnent les repères historiques, puis des encadrés Rewind XP relient certains événements à la culture graphique.</p>
+        </div>
         <nav class="wiki-toc" id="wiki-sommaire" tabindex="-1" aria-label="Sommaire">
           <div class="wiki-toc-title">Sommaire</div>
           <ol>

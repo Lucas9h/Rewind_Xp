@@ -23,11 +23,13 @@ const routes = new Map([
   ['/desktop/apps/media/library.mjs', ['./desktop/apps/media/library.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/media/styles.css', ['./desktop/apps/media/styles.css', 'text/css; charset=utf-8']],
   ['/desktop/apps/photoshop/photoshop.mjs', ['./desktop/apps/photoshop/photoshop.mjs', 'text/javascript; charset=utf-8']],
+  ['/desktop/apps/photoshop/posters.mjs', ['./desktop/apps/photoshop/posters.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/photoshop/styles.css', ['./desktop/apps/photoshop/styles.css', 'text/css; charset=utf-8']],
   ['/desktop/apps/internet/internet.mjs', ['./desktop/apps/internet/internet.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/internet/dafont.mjs', ['./desktop/apps/internet/dafont.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/internet/ebay.mjs', ['./desktop/apps/internet/ebay.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/internet/ebay-objects.mjs', ['./desktop/apps/internet/ebay-objects.mjs', 'text/javascript; charset=utf-8']],
+  ['/desktop/apps/internet/deviantart-works.mjs', ['./desktop/apps/internet/deviantart-works.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/internet/deviantart.mjs', ['./desktop/apps/internet/deviantart.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/internet/years-2000.mjs', ['./desktop/apps/internet/years-2000.mjs', 'text/javascript; charset=utf-8']],
   ['/desktop/apps/internet/styles.css', ['./desktop/apps/internet/styles.css', 'text/css; charset=utf-8']],
@@ -45,8 +47,8 @@ for (const icon of await readdir(new URL(iconFolder, import.meta.url))) {
     routes.set('/desktop/icons/' + encodeURIComponent(icon), [iconFolder + icon, 'image/png']);
   }
 }
-const galleryImageTypes = new Map([['.png', 'image/png'], ['.webp', 'image/webp']]);
-for (const gallery of ['dafont', 'ebay', 'ebay/recherche']) {
+const galleryImageTypes = new Map([['.png', 'image/png'], ['.webp', 'image/webp'], ['.jpg', 'image/jpeg']]);
+for (const gallery of ['dafont', 'ebay', 'ebay/recherche', 'earth', 'media', 'deviantart', 'deviantart/thumbs', 'photoshop']) {
   const folder = `../public/assets/images/${gallery}/`;
   for (const image of await readdir(new URL(folder, import.meta.url))) {
     const type = galleryImageTypes.get(image.slice(image.lastIndexOf('.')));
