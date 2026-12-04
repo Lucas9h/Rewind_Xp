@@ -50,11 +50,21 @@ function referenceSection(id) {
 }
 const catalogLink = '<a href="rewind://dafont" data-ie-action="dafont">Catalogue de polices</a>';
 const archiveHeader = `
-  <header class="font-archive-header"><strong>DaFont</strong><span>Archives Rewind XP</span></header>
-  <nav class="font-archive-navigation" aria-label="Navigation DaFont">
-    <a href="rewind://accueil" data-ie-action="home">Accueil Rewind XP</a>
-    ${catalogLink}
-  </nav>`;
+  <header class="font-archive-header">
+    <a href="rewind://dafont" data-ie-action="dafont"><img src="/assets/images/ie7/dafont.gif" alt="DaFont — Catalogue" width="245" height="69"></a>
+  </header>
+  <div class="font-archive-band" aria-hidden="true"></div>`;
+
+const themes = [
+  ['', 'Tous'],
+  ['tech', 'Tech'],
+  ...fonts.map(([, , category]) => [category, category]),
+];
+const techCategories = new Set(['Techno', 'Pixel', 'Science-fiction']);
+
+function themeButtons() {
+  return themes.map(([key, label]) => `<button type="button" data-font-theme="${key}" aria-pressed="${key === ''}">${label}</button>`).join('');
+}
 
 function specimen(family, sample = specimenText) {
   return `<p class="font-specimen" data-font-sample="${sample}" style="font-family: '${family}', sans-serif">${sample}</p>`;
@@ -70,22 +80,25 @@ export const dafontPages = [
       <div class="font-catalog-layout">
         <aside class="font-themes" aria-labelledby="font-themes-title">
           <h2 id="font-themes-title">Thèmes</h2>
-          <button type="button" data-font-theme="" aria-pressed="true">Tous</button>
-          ${fonts.map(([, , category]) => `<button type="button" data-font-theme="${category}" aria-pressed="false">${category}</button>`).join('')}
+          <div class="font-theme-buttons">${themeButtons()}</div>
+          <nav class="font-partners" aria-labelledby="font-partners-title">
+            <h2 id="font-partners-title">Partenaires</h2>
+            <div class="font-partner-links">
+              <a href="rewind://wikipedia/annees-2000" data-ie-action="history"><img src="/assets/images/ie7/wikipedia.png" alt="Wikipédia" width="1058" height="1058"></a>
+              <a href="rewind://deviantart" data-ie-action="deviantart"><img src="/assets/images/ie7/deviantart.webp" alt="DeviantArt" width="310" height="146"></a>
+            </div>
+          </nav>
         </aside>
-        <div class="font-archive-body">
-          <h1 tabindex="-1">Catalogue de polices</h1>
-          <p>Spécimens provisoires du prototype.</p>
+        <div class="font-archive-body font-catalog-body">
+          <h1 class="font-catalog-heading" tabindex="-1">Catalogue de polices</h1>
           <div class="font-preview-controls">
-            <label>Texte d’essai <input type="text" data-font-preview maxlength="120" placeholder="Saisir un texte"></label>
+            <input type="text" data-font-preview maxlength="120" aria-label="Texte d’essai" placeholder="Saisir un texte">
             <button type="button" data-font-preview-reset disabled>Effacer</button>
-            <label>Taille <select data-font-size><option value="">Auto</option><option value="18">18 px</option><option value="24">24 px</option><option value="32">32 px</option><option value="42">42 px</option></select></label>
-            <label>Affichage
-              <select data-font-layout>
-                <option value="grid">Grille</option>
-                <option value="list">Liste</option>
-              </select>
-            </label>
+            <select data-font-size aria-label="Taille"><option value="">Auto</option><option value="18">18 px</option><option value="24">24 px</option><option value="32">32 px</option><option value="42">42 px</option></select>
+            <select data-font-layout aria-label="Affichage">
+              <option value="grid">Grille</option>
+              <option value="list">Liste</option>
+            </select>
           </div>
           <ul class="font-catalog">
             ${fonts.map(([id, name, category, family]) => `<li data-font-category="${category}">
@@ -95,6 +108,9 @@ export const dafontPages = [
               </a>
             </li>`).join('')}
           </ul>
+          <nav class="font-theme-index" aria-label="Index des thèmes">
+            ${themeButtons()}
+          </nav>
         </div>
       </div>
     </section>`,
@@ -106,6 +122,7 @@ export const dafontPages = [
     html: `<section class="font-archive" data-ie-page="dafont-${id}" hidden>
       ${archiveHeader}
       <div class="font-archive-body">
+        <p>${catalogLink}</p>
         <h1 tabindex="-1">${name}</h1>
         <dl class="font-metadata">
           <dt>Classification</dt><dd>${category}</dd>
@@ -162,10 +179,12 @@ export function bindDaFont(page, signal) {
     button.addEventListener('click', () => {
       const theme = button.dataset.fontTheme;
       for (const option of themeButtons) {
-        option.setAttribute('aria-pressed', String(option === button));
+        option.setAttribute('aria-pressed', String(option.dataset.fontTheme === theme));
       }
       for (const card of fontCards) {
-        card.hidden = Boolean(theme && card.dataset.fontCategory !== theme);
+        const { fontCategory } = card.dataset;
+        const matches = theme === 'tech' ? techCategories.has(fontCategory) : fontCategory === theme;
+        card.hidden = Boolean(theme && !matches);
       }
     }, { signal });
   }

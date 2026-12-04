@@ -2,6 +2,108 @@
 
 ## V1 — Socle de session
 
+### Accueil eBay d’après la capture fournie — 4 décembre 2026
+
+La capture présente une page blanche centrée, un logo multicolore, des
+onglets compacts et une recherche jaune sous la navigation. La colonne
+gauche est un répertoire de liens bleus soulignés. Les sélections associent
+petites photos et aplats colorés, les annonces en vedette ont un titre
+encadré de vert et un texte à empattements. Un bloc bleu nuit puis un
+pied de page à filet jaune ferment la page.
+
+La V1 applique ce vocabulaire aux dix objets du catalogue. La recherche
+utilise le jaune `#FFCE24`, les liens le bleu `#1829B7` et le bandeau
+d’accueil le bleu nuit `#152487`. Arial reste la police principale,
+avec Georgia pour la liste « À voir aussi ». La colonne rejoint le pied
+de page. Celui-ci regroupe deux rangées de navigation, la date de mise à
+jour et les mentions de l’archive. Global Sites
+présente douze destinations régionales simulées dans la colonne. Les
+blocs de la colonne ont un coin supérieur droit arrondi. Le répertoire est
+blanc et présente les catégories sous forme de liens serrés, dont des
+rubriques sans annonce dans l’archive.
+
+La navigation comprend quatre liens rapides et six boutons sur deux
+lignes. La rangée de boutons remplit la largeur, avec des largeurs
+proportionnées aux libellés. Browse, Site Map et Search rejoignent les
+annonces, catégories et la recherche. Smart Search déplie le filtre de
+catégorie sous la recherche. Le bandeau Welcome New Users et Live Help
+ouvrent de courts panneaux d’aide propres à l’archive. Les entrées de compte et de vente donnent
+des informations sur l’archive. Les fiches conservent leurs galeries et
+crédits.
+
+Vérifié dans Chrome depuis IE7. Filtrer Téléphonie puis rechercher Nokia,
+ouvrir la fiche et manipuler la galerie, les miniatures et l’agrandissement.
+Revenir avec Précédente pour retrouver le filtre et la recherche, puis
+tester le tri par année. En bas du catalogue, vérifier l’alignement de la
+colonne et du pied de page. Choisir France dans Global Sites affiche le
+pays choisi et conserve les annonces locales. Contrôles de disposition à
+1 280, 700, 390 et 320 px.
+
+### Catalogue DaFont d’après la capture de la rubrique Tech — 4 décembre 2026
+
+La capture montre le logo et un bandeau noir, une colonne des thèmes
+à gauche, quatre colonnes de spécimens bleus sur fond blanc, puis une
+pagination et un index des thèmes. Rewind XP reprend le logo déjà livré
+et cette organisation avec six études sur une page. Chaque cartouche
+associe un spécimen rectangulaire à un onglet biseauté portant uniquement
+le titre de la police. Le filtre Tech réunit Techno, Pixel et Science-fiction.
+La colonne et l’index se synchronisent. Le logo affleure le bord supérieur
+gauche. Sous lui, l’onglet Thèmes chevauche le bandeau noir sans texte.
+La colonne utilise la police VT323 et des boutons bleus en relief. La
+section Partenaires utilise les logos cliquables de Wikipédia et DeviantArt,
+qui ouvrent leurs pages Rewind XP. Les titres de la colonne sont en bleu
+foncé et la colonne rejoint le bas du catalogue. En fenêtre étroite,
+elle reste à gauche, avec les thèmes en colonne. L’onglet Thèmes se
+termine par un pli en biais et le filet sous Partenaires suit la même
+diagonale jusqu’au bord de la colonne. Les biseaux utilisent la même
+diagonale à 45° et les éléments partagent le même bord droit.
+Les libellés de la colonne et de l’index inférieur sont plus compacts.
+Les filtres de l’index sont encadrés de crochets. Le bleu électrique des
+spécimens (`#1B68FF`) contraste avec le bleu foncé de la colonne et des
+cartouches (`#0000A0`). Le bandeau supérieur utilise `#000000`. La barre
+d’essai affiche directement le champ, le bouton Effacer et les réglages.
+
+Vérifié dans Chrome depuis l’accueil d’IE7. Filtrer par Tech dans la
+colonne puis par Pixel dans l’index. Saisir un texte d’essai, passer à
+32 px et à la vue Liste. Ouvrir la fiche Pixel 8bit, identifier le lien
+de téléchargement de VT323 et les deux exemples, puis revenir avec
+Précédente. Le filtre, la vue et le texte sont conservés. Le bouton Effacer
+rétablit le spécimen. Vérification avec un texte long à 42 px. Chaque
+cartouche garde sa hauteur et le spécimen débordant se termine par une
+ellipse. La taille par défaut du titre et du spécimen s’adapte à la largeur
+du cartouche. Contrôles de disposition à 1 280, 700, 390 et 320 px.
+
+### Atelier graphique d’après la capture Photoshop — 4 décembre 2026
+
+Sur la capture de 1 336 × 1 016 px, la zone de travail commence vers
+y = 134 px. La palette d’outils fait environ 80 px de large et la colonne
+de droite 260 px. Le document carré fait environ 650 px de large et laisse
+une bande grise visible avant le Navigateur, Couleur, Historique et Calques.
+Les deux rangées supérieures séparent les menus des options.
+
+La V1 reprend le dégradé et le bleu de bordure des fenêtres XP pour
+la fenêtre intérieure et les palettes. La colonne d’outils occupe toute
+la hauteur à gauche, avec un outil par rangée. Les sept fichiers
+pédagogiques sont accessibles dans la rangée au-dessus du plan de travail,
+qui prend l’espace disponible au centre. Les palettes ont des dimensions
+fixes et un défilement interne. En fenêtre étroite, elles passent sous le
+plan de travail et la rangée de fichiers reste défilable.
+La palette Couleur donne les valeurs RVB du pixel cliqué avec la Pipette.
+Au clavier, Entrée relève le pixel central. Le Navigateur concentre
+l’aperçu et le zoom. L’en-tête du document affiche le fichier, le zoom et
+le calque sélectionné.
+
+Vérifié dans Chrome depuis le raccourci Photoshop du bureau V1. Ouvrir
+« Document graphique 01 », masquer puis réafficher « Formes principales »,
+régler son opacité à 35 %, réordonner le calque et le déplacer sur la toile.
+Passer au document suivant puis revenir pour constater que l’opacité reste
+propre à chaque fichier. Vérifications supplémentaires sur le prélèvement
+RVB, le zoom, les notes, l’annulation et le rétablissement du déplacement
+et la préparation de l’export Web. Disposition contrôlée à 1 280, 700 et
+390 px. Vérification du défilement indépendant en répétant la bascule de
+visibilité d’un calque jusqu’à remplir l’Historique. Les trois tests du
+gestionnaire de fenêtres passent.
+
 ### Photoshop, affiches et outils de calques — 4 décembre 2026
 
 Photoshop ouvre l’étude de l’affiche *Elephants Dream* (2006). L’affiche

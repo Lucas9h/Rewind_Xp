@@ -18,7 +18,12 @@ const originals = palettes.map((palette, index) => ({
   id: `document-0${index + 1}`, title: `Document graphique 0${index + 1}`, palette,
 }));
 const references = [...originals, ...posters];
-const tools = { move: 'Déplacement', hand: 'Main', zoom: 'Loupe' };
+const tools = {
+  move: { label: 'Déplacement', key: 'V', icon: '✥', hint: 'Glisser sur la toile pour déplacer un calque.' },
+  hand: { label: 'Main', key: 'H', icon: '✋︎', hint: 'Glisser pour déplacer la vue.' },
+  zoom: { label: 'Loupe', key: 'Z', icon: '', hint: 'Cliquer pour agrandir. Alt + clic pour réduire.' },
+  sample: { label: 'Pipette', key: 'I', icon: '', hint: 'Cliquer sur la toile pour relever une couleur. Entrée relève le centre.' },
+};
 const makeDocument = reference => {
   const hasPoster = Boolean(reference.year);
   const available = layers.filter(layer => layer.id !== 'poster' || hasPoster).map(layer => layer.id);
@@ -54,68 +59,90 @@ export function mountPhotoshop(win, signal, { saveWebExport, getWebExport, openD
           <button type="button" data-ps="redo" disabled>Rétablir <span>Ctrl+Maj+Z</span></button>
         </div>
       </details>
-      <span class="ps-menu-labels" aria-hidden="true"><span>Image</span><span>Calque</span><span>Sélection</span><span>Filtre</span><span>Affichage</span><span>Fenêtre</span><span>Aide</span></span>
+      <button type="button" class="ps-menu-button" data-ps="notes" aria-expanded="false" aria-controls="ps-notes">Notes de restauration</button>
     </header>
     <div class="ps-options">
-      <label>Outil <select data-ps="tool-select">${Object.entries(tools).map(([id, label]) => `<option value="${id}">${label}</option>`).join('')}</select></label>
-      <label><input type="checkbox" data-ps="grid"> Afficher la grille</label>
-      <label><input type="checkbox" data-ps="auto-select" checked> Sélection automatique</label>
-      <label>Zoom <select data-ps="zoom"><option value="">Ajusté</option><option value="50">50 %</option><option value="75">75 %</option><option value="100">100 %</option><option value="150">150 %</option><option value="200">200 %</option></select></label>
-      <button type="button" data-ps="notes" aria-expanded="false" aria-controls="ps-notes">Notes de restauration</button>
-    </div>
-    <div class="ps-documents" aria-label="Documents ouverts">
-      ${[...posters, ...originals].map(reference => `<button type="button" data-ps-document="${references.indexOf(reference)}" aria-pressed="false">${reference.title}${reference.year ? ' · ' + reference.year : '.psd'}</button>`).join('')}
+      <label class="ps-tool-select"><span class="ps-icon" data-icon="move" aria-hidden="true">✥</span><select data-ps="tool-select" aria-label="Outil actif">${Object.entries(tools).map(([id, { label }]) => `<option value="${id}">${label}</option>`).join('')}</select></label>
+      <label class="ps-auto-select"><input type="checkbox" data-ps="auto-select" checked> Sélection automatique</label>
+      <label><input type="checkbox" data-ps="grid"> Grille</label>
+      <label><input type="checkbox" data-ps="annotations"> Annotations</label>
     </div>
     <div class="ps-workspace">
-      <aside class="ps-tools" aria-label="Palette d’outils">
-        <div class="ps-palette-grip" aria-hidden="true"></div>
-        <div class="ps-tool-grid">
-          <button type="button" data-ps-tool="move" title="Déplacement (V)" aria-label="Déplacement">✥</button><span aria-hidden="true">⬚</span>
-          <span aria-hidden="true">⌁</span><span aria-hidden="true">✦</span>
-          <span aria-hidden="true">⌗</span><span aria-hidden="true">♢</span>
-          <span aria-hidden="true">♧</span><span aria-hidden="true">✎</span>
-          <span aria-hidden="true">◩</span><span aria-hidden="true">◒</span>
-          <span aria-hidden="true">◇</span><span aria-hidden="true">T</span>
-          <button type="button" data-ps-tool="hand" title="Main (H)" aria-label="Main">✋</button>
-          <button type="button" data-ps-tool="zoom" title="Loupe (Z)" aria-label="Loupe">⌕</button>
+      <aside class="ps-tools" aria-label="Outils">
+        <div class="ps-grip" aria-hidden="true"></div>
+        <div class="ps-tool-buttons">
+          ${Object.entries(tools).map(([id, { label, key, icon }]) => `<button type="button" data-ps-tool="${id}" title="${label} (${key})" aria-label="${label}" aria-keyshortcuts="${key}"><span class="ps-icon" data-icon="${id}" aria-hidden="true">${icon}</span></button>`).join('')}
         </div>
-        <div class="ps-colors" aria-hidden="true"></div>
       </aside>
-      <section class="ps-stage" aria-label="Plan de travail">
-        <div class="ps-paper"><p class="ps-document-meta"></p><canvas width="720" height="500" tabindex="0" aria-label="Plan de travail. Utilise les flèches pour déplacer le calque sélectionné." aria-describedby="ps-help"></canvas></div>
-      </section>
-      <aside class="ps-panel" aria-label="Navigateur et calques">
-        <h2>Navigateur</h2>
-        <div class="ps-preview">
-          <canvas class="ps-navigator" width="144" height="100" aria-label="Aperçu de la composition. Cliquer pour recentrer la toile." title="Recentrer la toile"></canvas>
-        </div>
-        <h2>Historique</h2>
-        <ol class="ps-history" aria-label="Dernières modifications"></ol>
-        <h2>Calques</h2>
-        <label class="ps-annotations"><input type="checkbox" data-ps="annotations"> Afficher les annotations</label>
-        <fieldset aria-label="Sélection et visibilité">
-          ${[...layers].reverse().map(layer => `<div class="ps-layer-row" data-ps-layer-row="${layer.id}">
-            <label><input type="checkbox" data-visible="${layer.id}" checked aria-label="Afficher le calque ${layer.name}"><span class="ps-eye" aria-hidden="true"></span></label>
-            <label>${layer.id === 'grid' ? '' : `<input type="radio" name="ps-layer" value="${layer.id}">`}<canvas class="ps-layer-chip ps-chip-${layer.id}" width="28" height="20" aria-hidden="true"></canvas> ${layer.name}</label>
-          </div>`).join('')}
-        </fieldset>
-        <label class="ps-opacity"><span>Opacité</span><input type="range" min="0" max="100" step="1" value="100" data-ps="opacity"><output>100 %</output></label>
-        <div class="ps-layer-actions">
-          <label><input type="checkbox" data-ps="lock"> Verrouiller</label>
-          <button type="button" data-ps="raise" aria-label="Monter le calque" title="Monter le calque">↑</button>
-          <button type="button" data-ps="lower" aria-label="Descendre le calque" title="Descendre le calque">↓</button>
-        </div>
-        <p id="ps-help">Déplacement agit sur le calque. Main défile dans la toile et Loupe agrandit ou réduit la vue.</p>
-        <section id="ps-notes" hidden>
-          <h2>Notes de restauration</h2>
-          <p><strong class="ps-notes-title"></strong><br>Années 2000 · Planche d’étude</p>
-          <p class="ps-notes-copy"></p>
-          <p class="ps-reference-credit" hidden><a target="_blank" rel="noopener noreferrer"></a> · <a target="_blank" rel="noopener noreferrer"></a></p>
-          <button type="button" data-ps="close-notes">Fermer les notes</button>
+      <div class="ps-document-area">
+        <nav class="ps-documents" aria-label="Fenêtres de document">
+          ${[...posters, ...originals].map(reference => {
+            const index = references.indexOf(reference);
+            const title = reference.year ? `${reference.title} · ${reference.year}` : `${reference.title}.psd`;
+            const label = reference.year ? title : `Graphique ${reference.id.slice(-2)}.psd`;
+            return `<button type="button" data-ps-document="${index}" aria-pressed="false" title="${title}">${label}</button>`;
+          }).join('')}
+        </nav>
+        <section class="ps-stage" aria-label="Plan de travail">
+          <div class="ps-paper"><p class="ps-document-meta"></p><canvas width="720" height="500" tabindex="0" aria-label="Toile. Les flèches déplacent le calque sélectionné avec l’outil Déplacement." aria-describedby="ps-help"></canvas></div>
+        </section>
+      </div>
+      <aside class="ps-panel" aria-label="Palettes">
+        <section class="ps-module ps-module-navigator">
+          <h2 id="ps-heading-navigator">Navigateur</h2>
+          <div class="ps-module-content" role="region" aria-labelledby="ps-heading-navigator" tabindex="0">
+            <div class="ps-preview">
+              <canvas class="ps-navigator" width="144" height="100" aria-label="Aperçu de la composition. Cliquer pour recentrer la toile." title="Recentrer la toile"></canvas>
+            </div>
+            <label class="ps-navigator-controls">Zoom <select data-ps="zoom"><option value="">Ajusté</option><option value="50">50 %</option><option value="75">75 %</option><option value="100">100 %</option><option value="150">150 %</option><option value="200">200 %</option></select></label>
+          </div>
+        </section>
+        <section class="ps-module ps-module-colour">
+          <h2 id="ps-heading-colour">Couleur prélevée</h2>
+          <div class="ps-module-content" role="region" aria-labelledby="ps-heading-colour" tabindex="0">
+            <div class="ps-colour">
+              <span class="ps-swatch" aria-hidden="true"></span>
+              <div class="ps-channels">
+                ${['Rouge', 'Vert', 'Bleu'].map(channel => `<div><span aria-hidden="true">${channel[0]}</span><meter min="0" max="255" value="0" aria-label="${channel}"></meter><output aria-label="${channel}">–</output></div>`).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="ps-module ps-module-history">
+          <h2 id="ps-heading-history">Historique</h2>
+          <div class="ps-module-content" role="region" aria-labelledby="ps-heading-history" tabindex="0">
+            <ol class="ps-history" aria-label="Dernières modifications"></ol>
+          </div>
+        </section>
+        <section class="ps-module ps-module-layers">
+          <h2 id="ps-heading-layers">Calques</h2>
+          <div class="ps-module-content" role="region" aria-labelledby="ps-heading-layers" tabindex="0">
+            <label class="ps-opacity"><span>Opacité</span><input type="range" min="0" max="100" step="1" value="100" data-ps="opacity"><output>100 %</output></label>
+            <div class="ps-layer-actions">
+              <label><input type="checkbox" data-ps="lock"> Verrouiller</label>
+              <button type="button" data-ps="raise" aria-label="Monter le calque" title="Monter le calque">↑</button>
+              <button type="button" data-ps="lower" aria-label="Descendre le calque" title="Descendre le calque">↓</button>
+            </div>
+            <fieldset aria-label="Sélection et visibilité">
+              ${[...layers].reverse().map(layer => `<div class="ps-layer-row" data-ps-layer-row="${layer.id}">
+                <label><input type="checkbox" data-visible="${layer.id}" checked aria-label="Afficher le calque ${layer.name}"><span class="ps-eye" aria-hidden="true"></span></label>
+                <label>${layer.id === 'grid' ? '' : `<input type="radio" name="ps-layer" value="${layer.id}">`}<canvas class="ps-layer-chip ps-chip-${layer.id}" width="28" height="20" aria-hidden="true"></canvas> ${layer.name}</label>
+              </div>`).join('')}
+            </fieldset>
+          </div>
+        </section>
+        <section id="ps-notes" class="ps-module ps-module-notes" hidden>
+          <h2 id="ps-heading-notes">Notes de restauration</h2>
+          <div class="ps-module-content" role="region" aria-labelledby="ps-heading-notes" tabindex="0">
+            <p><strong class="ps-notes-title"></strong><br>Années 2000 · Planche d’étude</p>
+            <p class="ps-notes-copy"></p>
+            <p class="ps-reference-credit" hidden><a target="_blank" rel="noopener noreferrer"></a> · <a target="_blank" rel="noopener noreferrer"></a></p>
+            <button type="button" data-ps="close-notes">Fermer les notes</button>
+          </div>
         </section>
       </aside>
     </div>
-    <p class="ps-status"><span class="ps-progress"></span><span class="ps-message" role="status"></span><button type="button" data-ps="deviantart" hidden>Ouvrir l’export dans DeviantArt</button></p>
+    <p class="ps-status"><span class="ps-progress"></span><span id="ps-help"></span><span class="ps-message" role="status"></span><button type="button" data-ps="deviantart" hidden>Ouvrir l’export dans DeviantArt</button></p>
   </div>`;
 
   const find = selector => content.querySelector(selector);
@@ -125,7 +152,7 @@ export function mountPhotoshop(win, signal, { saveWebExport, getWebExport, openD
   const toolSelect = find('[data-ps="tool-select"]');
   const toolButtons = [...content.querySelectorAll('[data-ps-tool]')];
   const navigator = find('.ps-navigator').getContext('2d');
-  const tabButtons = [...content.querySelectorAll('[data-ps-document]')];
+  const documentButtons = [...content.querySelectorAll('[data-ps-document]')];
   const visibleInputs = [...content.querySelectorAll('[data-visible]')];
   const layerInputs = [...content.querySelectorAll('input[name="ps-layer"]')];
   const grid = find('[data-ps="grid"]');
@@ -135,6 +162,11 @@ export function mountPhotoshop(win, signal, { saveWebExport, getWebExport, openD
   const zoom = find('[data-ps="zoom"]');
   const autoSelect = find('[data-ps="auto-select"]');
   const status = find('.ps-message');
+  const help = find('#ps-help');
+  const toolIcon = find('.ps-tool-select .ps-icon');
+  const documentMeta = find('.ps-document-meta');
+  const swatch = find('.ps-swatch');
+  const channels = [...content.querySelectorAll('.ps-channels meter')];
   const exportLink = find('[data-ps="deviantart"]');
   const fileButton = find('[data-ps="file"]');
   const fileMenu = find('.ps-file-menu');
@@ -353,6 +385,7 @@ export function mountPhotoshop(win, signal, { saveWebExport, getWebExport, openD
     raise.disabled = layer.locked || position === state.order.length - 1;
     lower.disabled = layer.locked || position === 0;
     for (const input of layerInputs) input.checked = input.value === id;
+    updateDocumentMeta();
   }
   function syncLayers() {
     const state = activeDocument();
@@ -371,11 +404,12 @@ export function mountPhotoshop(win, signal, { saveWebExport, getWebExport, openD
     const { undo, redo } = activeDocument();
     undoButton.disabled = !undo.length;
     redoButton.disabled = !redo.length;
-    historyList.replaceChildren(...['Ouverture', ...undo.map(entry => entry.label)].slice(-4).map(label => {
+    historyList.replaceChildren(...['Ouverture', ...undo.map(entry => entry.label)].map(label => {
       const row = document.createElement('li');
       row.textContent = label;
       return row;
     }));
+    historyList.parentElement.scrollTop = historyList.scrollHeight;
   }
   function record(label, before) {
     const state = activeDocument();
@@ -409,7 +443,10 @@ export function mountPhotoshop(win, signal, { saveWebExport, getWebExport, openD
     documentIndex = index;
     visited.add(index);
     syncHistory();
-    for (const button of tabButtons) button.setAttribute('aria-pressed', String(Number(button.dataset.psDocument) === index));
+    for (const button of documentButtons) {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.psDocument) === index));
+    }
+    showColour();
     syncLayers();
     grid.checked = activeDocument().guide;
     annotations.checked = activeDocument().annotations;
@@ -417,7 +454,6 @@ export function mountPhotoshop(win, signal, { saveWebExport, getWebExport, openD
     setZoom();
     stage.scrollTo(0, 0);
     const reference = references[index];
-    find('.ps-document-meta').textContent = `${reference.title} · RVB/8`;
     find('.ps-notes-title').textContent = reference.title;
     find('.ps-notes-copy').textContent = reference.observation ? `${reference.observation} L’affiche est une image aplatie. Le fond, les repères et le titre de la planche ont été ajoutés dans Rewind XP.` :
       'Masque les formes et les repères typographiques pour comparer leur rôle dans la composition. La grille d’affichage reste hors du JPEG.';
@@ -435,12 +471,20 @@ export function mountPhotoshop(win, signal, { saveWebExport, getWebExport, openD
     prepareLayers();
     draw();
   }
+  function updateDocumentMeta() {
+    const { selected, zoom: scale } = activeDocument();
+    const layer = layers.find(({ id }) => id === selected);
+    const title = references[documentIndex].title;
+    documentMeta.textContent = `${title} · ${scale ? scale + ' %' : 'Ajusté'} · ${layer.name} · RVB/8`;
+    documentMeta.title = documentMeta.textContent;
+  }
   function setZoom() {
     activeDocument().zoom = zoom.value;
+    updateDocumentMeta();
     find('.ps-paper').style.width = zoom.value ? `${canvas.width * Number(zoom.value) / 100}px` : '';
     updateViewport();
   }
-  for (const button of tabButtons) {
+  for (const button of documentButtons) {
     button.addEventListener('click', () => showDocument(Number(button.dataset.psDocument)), { signal });
   }
   for (const input of layerInputs) {
@@ -477,10 +521,26 @@ export function mountPhotoshop(win, signal, { saveWebExport, getWebExport, openD
     }, { signal });
   }
 
-  function hitLayer(event) {
+  function canvasPoint(event) {
     const bounds = canvas.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) * canvas.width / bounds.width;
-    const y = (event.clientY - bounds.top) * canvas.height / bounds.height;
+    return {
+      x: (event.clientX - bounds.left) * canvas.width / bounds.width,
+      y: (event.clientY - bounds.top) * canvas.height / bounds.height,
+    };
+  }
+  function showColour(rgb) {
+    swatch.style.setProperty('--ps-sampled-colour', rgb ? `rgb(${rgb.join(' ')})` : '');
+    channels.forEach((meter, index) => {
+      meter.value = rgb?.[index] ?? 0;
+      meter.nextElementSibling.value = rgb?.[index] ?? '–';
+    });
+  }
+  function sampleColour({ x, y }) {
+    const [red, green, blue] = ctx.getImageData(Math.floor(x), Math.floor(y), 1, 1).data;
+    showColour([red, green, blue]);
+  }
+  function hitLayer(event) {
+    const { x, y } = canvasPoint(event);
     return [...activeDocument().order].reverse().filter(id => id !== 'background').find(id => {
       const layer = activeDocument().layers[id];
       return layer.visible && layer.opacity > 0 && artworks[id].getImageData(Math.floor(x - layer.x), Math.floor(y - layer.y), 1, 1).data[3] > 0;
@@ -490,6 +550,10 @@ export function mountPhotoshop(win, signal, { saveWebExport, getWebExport, openD
   canvas.addEventListener('pointerdown', event => {
     if (event.button !== 0 || drag) return;
     finishOpacity();
+    if (tool === 'sample') {
+      sampleColour(canvasPoint(event));
+      return;
+    }
     if (tool === 'zoom') {
       stepZoom(event.altKey ? -1 : 1);
       return;
@@ -525,6 +589,11 @@ export function mountPhotoshop(win, signal, { saveWebExport, getWebExport, openD
   }, { signal });
   const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
   canvas.addEventListener('keydown', event => {
+    if (tool === 'sample' && event.key === 'Enter') {
+      event.preventDefault();
+      sampleColour({ x: canvas.width / 2, y: canvas.height / 2 });
+      return;
+    }
     const offset = arrows[event.key];
     if (!offset) return;
     event.preventDefault();
@@ -607,7 +676,11 @@ export function mountPhotoshop(win, signal, { saveWebExport, getWebExport, openD
   function selectTool(id) {
     endDrag();
     tool = id;
+    const { icon, hint } = tools[id];
     toolSelect.value = id;
+    toolIcon.dataset.icon = id;
+    toolIcon.textContent = icon;
+    help.textContent = hint;
     canvas.dataset.tool = id;
     autoSelect.disabled = id !== 'move';
     for (const button of toolButtons) button.setAttribute('aria-pressed', String(button.dataset.psTool === id));
@@ -647,8 +720,8 @@ export function mountPhotoshop(win, signal, { saveWebExport, getWebExport, openD
       event.preventDefault();
       traverseHistory(key === 'z' && !event.shiftKey);
     } else if (event.target === canvas && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      const shortcuts = { v: 'move', h: 'hand', z: 'zoom' };
-      if (shortcuts[key]) selectTool(shortcuts[key]);
+      const match = Object.keys(tools).find(id => tools[id].key.toLowerCase() === key);
+      if (match) selectTool(match);
     }
   }, { signal });
   notesButton.addEventListener('click', () => showNotes(notes.hidden), { signal });
