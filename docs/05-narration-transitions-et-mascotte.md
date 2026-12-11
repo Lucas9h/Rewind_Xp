@@ -9,7 +9,7 @@
 
 **VALIDÉ dans son principe :** l'interface Windows XP est le **médium de découverte**, et non un décor. L'utilisateur entre dans une époque en utilisant des outils et des conventions numériques qui lui sont associés. Chaque application sert un domaine culturel et donne accès à des recherches contextualisées.
 
-**À concevoir explicitement :** comment les différents thèmes forment une expérience continue plutôt que six sections indépendantes.
+**À concevoir explicitement :** comment les différents thèmes forment une expérience continue au-delà de la consultation de chaque application.
 
 ## 2. Parcours actuellement établi
 
@@ -34,7 +34,17 @@ Ces exemples illustrent le **principe**, pas une liste définitive de liens à i
 
 **À DÉFINIR :** nature des liens (internes à un site, entre sites dans IE7, entre fenêtres/applications), texte des appels à explorer, maintien de l'état de la page d'origine et retour arrière.
 
+**11 décembre 2026 — VALIDÉ.** La V1 retire la passerelle de publication
+Photoshop vers DeviantArt, à la suite du retrait du sujet arts et photographie.
+
 ## 4. Transitions et rythme
+
+**11 décembre 2026 — VALIDÉ.** Une actualisation reprend la session dans le
+même onglet au dernier écran enregistré. Au bureau, elle rouvre l’application
+active et, dans Photoshop, l’étude sélectionnée. Pour recommencer, utiliser
+**Redémarrer** depuis Démarrer, ou **Arrêter** puis rallumer le PC. Ces commandes
+réinitialisent la session et serviront aussi à recommencer le futur parcours.
+Les étapes narratives et leur sauvegarde restent à définir.
 
 Les transitions sont à envisager à plusieurs niveaux :
 

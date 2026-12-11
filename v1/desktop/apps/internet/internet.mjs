@@ -1,9 +1,8 @@
 import { years2000Article } from './years-2000.mjs';
 import { bindDaFont, dafontPages } from './dafont.mjs';
 import { bindEbay, ebayPages } from './ebay.mjs';
-import { bindDeviantArt, deviantArtPages } from './deviantart.mjs';
 
-const archivePages = [...dafontPages, ...ebayPages, ...deviantArtPages];
+const archivePages = [...dafontPages, ...ebayPages];
 
 const internetIcon = '/desktop/icons/Internet%20Explorer.png';
 
@@ -78,10 +77,6 @@ export function mountInternetExplorer(win, signal) {
               <span class="ie7-portal-preview ie7-preview-ebay"><img src="/assets/images/ie7/ebay.svg" alt="" width="1543" height="642"></span>
               <strong>eBay</strong><span>Objets de design</span>
             </a></li>
-            <li><a href="rewind://deviantart" data-ie-action="deviantart">
-              <span class="ie7-portal-preview ie7-preview-deviantart"><img src="/assets/images/ie7/deviantart.webp" alt="" width="310" height="146"></span>
-              <strong>DeviantArt</strong><span>Arts et photographie</span>
-            </a></li>
           </ul>
         </div>
         ${years2000Article}
@@ -123,10 +118,10 @@ export function mountInternetExplorer(win, signal) {
     ['accueil', 'home'], ['wikipedia.org', 'history'], ['fr.wikipedia.org', 'history'],
     ['fr.wikipedia.org/wiki/années_2000', 'history'],
     ['dafont.com', 'dafont'], ['dafont.com/fr', 'dafont'],
-    ['ebay.fr', 'ebay'], ['ebay.com', 'ebay'], ['deviantart.com', 'deviantart'],
+    ['ebay.fr', 'ebay'], ['ebay.com', 'ebay'],
   ]);
   for (const [url, key] of destinations) {
-    if (['home', 'history', 'dafont', 'ebay', 'deviantart'].includes(key)) {
+    if (['home', 'history', 'dafont', 'ebay'].includes(key)) {
       suggestions.append(new Option('', url));
     }
   }
@@ -191,14 +186,13 @@ export function mountInternetExplorer(win, signal) {
     ].map(({ key, title, address }) => [
       key, { element: page.querySelector(`[data-ie-page="${key}"]`), title, address },
     ]));
-    const searchable = [...page.querySelectorAll('h1, :is(h2, h3):not(:has(a)), .wiki-intro, .wiki-section > p, .ie7-portal-banner p, .ie7-archive-links a > :is(strong, span:last-child), .font-archive-body > p:not(.font-specimen), .market-description > p, .da-analysis > p')].map(element => ({
+    const searchable = [...page.querySelectorAll('h1, :is(h2, h3):not(:has(a)), .wiki-intro, .wiki-section > p, .ie7-portal-banner p, .ie7-archive-links a > :is(strong, span:last-child), .font-archive-body > p:not(.font-specimen), .market-description > p')].map(element => ({
       element,
       text: element.textContent,
     }));
 
     bindDaFont(page, tabSignal);
     bindEbay(page, tabSignal);
-    const syncDeviantArt = bindDeviantArt(page, tabSignal);
 
     const element = document.createElement('div');
     element.className = 'ie7-tab';
@@ -207,7 +201,7 @@ export function mountInternetExplorer(win, signal) {
       <span class="ie7-tab-label"></span>
     </button><button type="button" class="ie7-tab-close" title="Fermer l’onglet">×</button>`;
     const tab = {
-      page, resources, views, searchable, syncDeviantArt, element,
+      page, resources, views, searchable, element,
       select: element.querySelector('.ie7-tab-select'),
       close: element.querySelector('.ie7-tab-close'),
       label: element.querySelector('.ie7-tab-label'),
@@ -290,7 +284,6 @@ export function mountInternetExplorer(win, signal) {
       tab.view = view;
       view.element.hidden = false;
     }
-    if (entry.key.startsWith('deviantart')) tab.syncDeviantArt();
     address.value = view.address;
     tab.label.textContent = view.title;
     tab.select.title = view.title;
@@ -325,7 +318,7 @@ export function mountInternetExplorer(win, signal) {
     const tab = activeTab;
     const entry = tab.entries[tab.position];
     if (entry.key !== key) {
-      const scrollTop = ['dafont', 'ebay', 'deviantart'].includes(key)
+      const scrollTop = ['dafont', 'ebay'].includes(key)
         ? tab.entries.findLast(item => item.key === key)?.scrollTop ?? 0
         : 0;
       tab.entries.splice(++tab.position, tab.entries.length, { key, scrollTop });

@@ -33,8 +33,7 @@ sur `http://127.0.0.1:4173/`. Les corrections courantes concernent la V1.
 | Bureau | Google Earth, globe interactif, cinq lieux et fiches agrandissables | Validée |
 | Accueil IE7 | eBay, dix objets documentés dont quatre issus des recherches du groupe, avec filtres et galeries | V1 validée, contenu mis à jour |
 | Bureau | Windows Media Player, lecteur de fichiers locaux et six fiches | Validée |
-| Accueil IE7 | DeviantArt, six études, favoris et commentaires de session | Intégrée, à valider |
-| Bureau | Photoshop CS2, cinq documents à calques, aperçu, notes et export JPEG avec publication locale dans DeviantArt | Intégrée, à valider |
+| Bureau | Photoshop CS2, cinq études de graphisme du groupe, calques, notes d’analyse et export JPEG local | Intégrée, à valider |
 
 La validation indique un arbitrage du responsable. Les contrôles et les
 vérifications navigateur encore à faire figurent dans la roadmap.
@@ -50,10 +49,8 @@ vérifications navigateur encore à faire figurent dans la roadmap.
 | [v1/desktop/apps/](../v1/desktop/apps/) | Modules IE7 et ses sites, Google Earth, Windows Media Player et Photoshop CS2. |
 | [public/assets/](../public/assets/) | Icônes du kit, logo Windows XP, fond Bliss et police VT323 avec sa licence. Les URLs consommées par la V1 sont définies dans [son serveur local](../v1/serve.mjs). |
 
-Pour la reprise, ouvrir DeviantArt et Photoshop depuis leurs entrées
-habituelles. Dans DeviantArt, publier un commentaire, fermer puis rouvrir
-IE7 et vérifier qu’il disparaît à la fermeture de session. Dans Photoshop,
-déplacer et masquer des calques, changer de document puis exporter un JPEG.
+Pour la reprise, ouvrir Photoshop depuis le bureau, déplacer et masquer des
+calques, changer de document puis vérifier les deux exports JPEG locaux.
 Terminer la revue des contenus avec les recherches, visuels et crédits
 fournis par les groupes. Pour Windows Media Player, essayer un fichier
 audio et un fichier vidéo réels dans le navigateur.

@@ -9,7 +9,6 @@ const footer = catalog => `<footer class="market-footer">
     ${homeLink}
     ${dafontLink}
     <a href="rewind://wikipedia/annees-2000" data-ie-action="history">Les années 2000</a>
-    <a href="rewind://deviantart" data-ie-action="deviantart">Galerie DeviantArt</a>
   </nav>
   <p class="market-footer-date"><strong>Dernière mise à jour</strong> <time datetime="2026-12-04">4 décembre 2026</time></p>
   <nav class="market-footer-links" aria-label="Accès au catalogue">
@@ -26,7 +25,7 @@ const navigationInfo = {
   sell: ['Sell', 'Les annonces présentent des objets documentés par le groupe, à des prix fictifs.'],
   services: ['Services', 'Le catalogue propose une recherche, des catégories, un tri et des galeries de photos.'],
   help: ['Help', 'Choisissez une catégorie ou saisissez le nom d’un objet. Cliquez sur une annonce pour consulter sa fiche et ses sources.'],
-  community: ['Community', 'Retrouvez aussi les études du groupe dans la galerie de Rewind XP. <a href="rewind://deviantart" data-ie-action="deviantart">Ouvrir DeviantArt</a>'],
+  community: ['Community', `Explorez les autres archives pédagogiques depuis la page ${homeLink}.`],
   'buying-tips': ['buying tips', 'Ouvrez une annonce pour examiner les photos, le prix fictif et les sources de l’objet.'],
   'selling-tips': ['selling tips', 'Les fiches de l’archive montrent comment décrire un objet, ses matériaux et son état à l’aide de photos légendées.'],
   register: ['register now', 'Le catalogue et les galeries sont accessibles sans inscription.'],

@@ -4,7 +4,7 @@ import { mountInternetExplorer } from './apps/internet/internet.mjs';
 import { mountEarth } from './apps/earth/earth.mjs';
 import { mountMediaPlayer } from './apps/media/player.mjs';
 import { mountPhotoshop } from './apps/photoshop/photoshop.mjs';
-import { getPhotoshopExport, setPhotoshopExport } from './apps/internet/deviantart.mjs';
+import { readSession, saveSession } from '../session-state.mjs';
 
 (() => {
   'use strict';
@@ -20,6 +20,16 @@ import { getPhotoshopExport, setPhotoshopExport } from './apps/internet/devianta
   const contextMenu = $('#context-menu');
   const dialogLayer = $('#dialog-layer');
   const startButton = $('#start-button');
+  const savedSession = window.parent !== window ? readSession() : {};
+
+  function updateSession(changes) {
+    if (window.parent === window) return;
+    const state = readSession();
+    if (state.screen === 'desktop' && state.profile === savedSession.profile) {
+      saveSession({ ...state, ...changes });
+    }
+  }
+
   const apps = {
     computer: { title:'Poste de travail', icon:'This Computer',w:790,h:555, mount: renderExplorer },
     documents:{ title:'Mes documents', icon:'My Documents',w:775,h:535, mount: renderExplorer },
@@ -34,7 +44,15 @@ import { getPhotoshopExport, setPhotoshopExport } from './apps/internet/devianta
     paint: {title:'Sans titre - Paint',icon:'Paint',w:840,h:590, mount: renderPaint},
     calculator: {title:'Calculatrice',icon:'Calculator',w:287,h:340, mount: renderCalculator},
     mediaplayer:{title:'Lecteur Windows Media',icon:'Windows Media Player',w:890,h:625,mount:mountMediaPlayer},
-    photoshop:{title:'Adobe Photoshop CS2',icon:'Paint',w:1110,h:705,mount:mountPhotoshopWindow},
+    photoshop: {
+      title: 'Adobe Photoshop CS2', icon: 'Paint', w: 1110, h: 705,
+      mount(win, signal) {
+        mountPhotoshop(win, signal, {
+          initialDocument: window.parent !== window ? readSession().photoshopDocument : undefined,
+          onDocumentChange: photoshopDocument => updateSession({ photoshopDocument }),
+        });
+      },
+    },
     minesweeper:{title:'Démineur',icon:'Minesweeper',w:285,h:368, mount: renderMinesweeper},
     control:{title:'Panneau de configuration',icon:'Control Panel',w:770,h:535, mount: renderExplorer},
     run:{title:'Exécuter',icon:'Run',w:383,h:205, mount: renderRun},
@@ -150,6 +168,7 @@ import { getPhotoshopExport, setPhotoshopExport } from './apps/internet/devianta
     taskbarItems,
     iconMarkup,
     escapeHtml: esc,
+    onFocusChange: activeApp => updateSession({ activeApp }),
     onActivate() {
       hideStart();
       hideContext();
@@ -165,17 +184,6 @@ import { getPhotoshopExport, setPhotoshopExport } from './apps/internet/devianta
       return;
     }
     windows.open(id, app);
-  }
-
-  function mountPhotoshopWindow(win, signal) {
-    mountPhotoshop(win, signal, {
-      saveWebExport: setPhotoshopExport,
-      getWebExport: getPhotoshopExport,
-      openDeviantArt() {
-        openApp('internet');
-        windows.get('internet').navigate('deviantart');
-      },
-    });
   }
 
   function download(name, content, type) {
@@ -376,4 +384,7 @@ import { getPhotoshopExport, setPhotoshopExport } from './apps/internet/devianta
   const profile = new URLSearchParams(location.search).get('profil')?.trim().slice(0, 26);
   $('.start-username').textContent = profile || 'Invité';
   desktop.focus();
+  if (savedSession.screen === 'desktop' && typeof savedSession.activeApp === 'string') {
+    openApp(savedSession.activeApp);
+  }
 })();

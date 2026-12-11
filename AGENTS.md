@@ -57,7 +57,6 @@ Correspondances éditoriales :
 - **Google Earth** → architecture ; carte / lieux cliquables, fiches lisibles avec images intégrées ; attention aux régressions de rendu de la carte.
 - **eBay** → design et objets ; fiches de type annonces enrichies d'analyse culturelle.
 - **Windows Media Player** → cinéma, séries, musique ; lecteur et fiches explicatives indépendantes.
-- **DeviantArt** → arts et photographie ; galerie et fiches d'œuvres analysées, commentaires préexistants et commentaires visiteurs **temporaires, effacés à la réinitialisation**.
 
 Séparer autant que possible les **données de recherche** (œuvres, auteurs, dates, textes, sources, images) du **code des interfaces**. Aucun achat réel, aucune authentification réelle ni service historique externe n'est présumé nécessaire.
 

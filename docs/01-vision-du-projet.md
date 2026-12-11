@@ -71,7 +71,6 @@ Références fournies : captures d'écran de l'interface de connexion Windows XP
 | Architecture | Google Earth | Carte, lieux cliquables et fiches d'analyse |
 | Design / objets | eBay | Objets de design présentés dans une grammaire de petites annonces |
 | Cinéma, séries et musique | Windows Media Player | Lecteur et fiches explicatives indépendantes |
-| Arts & photographie | DeviantArt | Galerie communautaire d'œuvres, commentaires et analyses |
 
 L'application IE7 peut également servir de **cadre de navigation** vers des sites reconstitués. La relation exacte entre raccourcis du bureau et sites embarqués doit être stabilisée dans la structure technique ; ne pas créer des expériences doublonnées sans réflexion.
 

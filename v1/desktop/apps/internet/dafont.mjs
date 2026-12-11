@@ -85,7 +85,6 @@ export const dafontPages = [
             <h2 id="font-partners-title">Partenaires</h2>
             <div class="font-partner-links">
               <a href="rewind://wikipedia/annees-2000" data-ie-action="history"><img src="/assets/images/ie7/wikipedia.png" alt="Wikipédia" width="1058" height="1058"></a>
-              <a href="rewind://deviantart" data-ie-action="deviantart"><img src="/assets/images/ie7/deviantart.webp" alt="DeviantArt" width="310" height="146"></a>
             </div>
           </nav>
         </aside>

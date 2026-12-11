@@ -38,10 +38,11 @@ export function createWindowState() {
   };
 }
 
-export function createWindowManager({ layer, taskbarItems, iconMarkup, escapeHtml, onActivate }) {
+export function createWindowManager({ layer, taskbarItems, iconMarkup, escapeHtml, onActivate, onFocusChange }) {
   const state = createWindowState();
   const { windows } = state;
   let openedCount = 0;
+  let lastFocused = null;
 
   function fitPosition(el) {
     el.style.left = Math.max(0, Math.min(el.offsetLeft, layer.clientWidth - el.offsetWidth)) + 'px';
@@ -56,6 +57,10 @@ export function createWindowManager({ layer, taskbarItems, iconMarkup, escapeHtm
       win.el.classList.toggle('minimized', win.minimized);
       win.tab.classList.toggle('active', active);
       win.tab.classList.toggle('minimized', win.minimized);
+    }
+    if (lastFocused !== state.focused) {
+      lastFocused = state.focused;
+      onFocusChange?.(lastFocused);
     }
   }
 

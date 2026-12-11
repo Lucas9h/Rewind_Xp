@@ -1,6 +1,49 @@
 # 04 — État réel, vérifications et roadmap
 
+### Démarrage local — 11 décembre 2026
+
+La branche `main` locale correspond à `main` sur GitHub (`b6e01b4`).
+Après lancement avec `node v1/serve.mjs`, une requête GET via `curl`
+sur `http://127.0.0.1:4174/` a renvoyé HTTP 200.
+
 ## V1 — Socle de session
+
+### Toile Photoshop aux dimensions des visuels — 11 décembre 2026
+
+Chaque toile contient uniquement le visuel principal. Ses dimensions sont
+lues au chargement du JPEG et servent aussi à l’export. La grille reste une
+aide d’affichage. `sips` confirme les cinq tailles des fichiers, de 430 × 646
+à 676 × 507 px. Les modules et la feuille de style Photoshop répondent en
+HTTP 200 avec leur contenu local, et les trois tests de fenêtres passent.
+Le rendu interactif et les fichiers exportés restent à vérifier dans Chrome.
+
+### Études de graphisme dans Photoshop CS2 — 11 décembre 2026
+
+Les diapositives 30 à 40 du chapitre Graphisme fournissent les cinq études,
+leurs analyses, leurs crédits et leurs quinze visuels. Firefox 0.8 s’ouvre
+par défaut. Les notes donnent accès aux deux détails légendés par étude.
+Le visuel principal est un calque aplati intégré à une composition Rewind XP.
+
+Après relance de `node v1/serve.mjs`, les quinze JPEG, les modules Photoshop,
+la page de session et le bureau répondent en HTTP 200. Les trois tests Node
+du gestionnaire de fenêtres passent. Le contrôle interactif du rendu, des
+calques et des téléchargements reste à faire dans le navigateur.
+
+[Chapitre Graphisme du groupe](https://www.figma.com/slides/pjvv2S8lnBPgXyRvkfRoib?node-id=18-2851)
+
+### Retrait de DeviantArt — 11 décembre 2026
+
+La galerie et ses ressources ont été retirées de la V1. IE7 propose
+Wikipédia, DaFont et eBay. Dans Photoshop, les deux commandes d’export
+déclenchent un téléchargement JPEG local. Les entrées plus anciennes
+décrivent les versions antérieures.
+
+Après relance de `node v1/serve.mjs`, les requêtes GET vers `/`, `/desktop/`
+et les modules IE7, Photoshop, Google Earth et Windows Media Player répondent
+en HTTP 200. Les anciennes routes des modules, du logo et des images DeviantArt
+testées répondent en HTTP 404. Les trois tests de `node --test
+v1/desktop/windows.test.mjs` passent. La vérification interactive dans un
+navigateur reste à faire.
 
 ### Accueil eBay d’après la capture fournie — 4 décembre 2026
 
@@ -774,7 +817,6 @@ menu Démarrer, la barre des tâches et des exemples de fenêtres et dialogues L
 - [ ] Google Earth : carte opérationnelle, lieux, images et analyses.
 - [ ] eBay : fiches objets et contextualisation design.
 - [ ] Windows Media Player : lecteur et fiches indépendantes.
-- [ ] DeviantArt : œuvres, analyses et commentaires temporaires.
 - [ ] Intégration des recherches de groupes et validation des sources.
 
 ## Jalon 4 — Finalisation
@@ -873,5 +915,45 @@ JavaScript ni réponse HTTP d'erreur. Captures comparatives à constituer.
 5. Intégrer les contenus sourcés par application, en commençant par Histoire et
    Typographie. Rejouer les parcours après chaque lot et comparer les vues
    aux références. Réexaminer l'outillage une fois le socle stabilisé.
+
+### 11 décembre 2026 — Menus et options de Photoshop V1
+
+Vérifié dans Chrome en ouvrant Photoshop depuis le bureau local. Les neuf menus
+s’ouvrent un à la fois et Échap les ferme. La grille se commande depuis View et
+les notes depuis Window, avec retour du focus au menu après fermeture. La
+sélection des quatre outils change les options visibles. Les deux sélecteurs
+de zoom restent synchronisés, y compris avec le bouton d’agrandissement.
+Les trois tests de `node --test v1/desktop/windows.test.mjs` passent.
+
+Après ajout des commandes historiques, les neuf menus ont été revérifiés dans
+Chrome depuis le bureau local. Contrôles effectués sur les boutons désactivés,
+la grille, le zoom à 100 % et l’ajustement, l’affichage des quatre palettes,
+l’annulation et le rétablissement après un changement de visibilité, les notes
+et la synchronisation du zoom avec le Navigateur.
+
+La palette d’outils est ancrée au bord gauche du plan de travail. Dans Chrome,
+ses bords gauche, haut et bas coïncident avec ceux de la zone de travail, et
+les quatre outils restent sélectionnables.
+
+Les palettes de droite se répartissent la hauteur disponible. Vérifié dans
+Chrome à 1 440 px en ouvrant Photoshop depuis le bureau et en contrôlant
+l’alignement de la première et de la dernière palette avec la colonne.
+Les palettes adjacentes se touchent sans espace, avec une seule bordure entre
+elles. L’alignement de leurs bords a été vérifié dans Chrome.
+
+Les onglets de Photoshop se touchent sous la barre d’options sur toute la
+largeur entre les deux colonnes. À 620 px de largeur de fenêtre, Chrome
+affiche les titres longs avec des points de suspension et le dernier onglet
+reste accessible en faisant défiler la barre horizontalement.
+
+### 11 décembre 2026 — Reprise de session V1
+
+Vérifié dans Chrome sur le serveur local. Passer le démarrage, actualiser la
+connexion, ouvrir Photoshop en invité, choisir une autre étude et actualiser.
+Le bureau, Photoshop et l’étude sont restaurés. Ouvrir Google Earth puis IE7,
+fermer IE7 et actualiser pour retrouver Google Earth. Le redémarrage depuis
+Démarrer rejoue le démarrage et ouvre une nouvelle session. Un arrêt suivi
+d’une actualisation préserve l’écran éteint jusqu’à la remise sous tension.
+Les trois tests du gestionnaire de fenêtres passent.
 
 > Ne pas marquer les tâches terminées sur simple lecture du cahier des charges. Le statut ✅ requiert une vérification effective.

@@ -117,3 +117,39 @@ Pour chaque nouvelle décision, ajouter : `DATE — STATUT — Objet : décision
 
 
 - **VALIDÉ.** Compléter Photoshop avec des fonctions de calques et de navigation inspirées des références. Les deux affiches Blender sont utilisées comme études créditées dans la V1. La sélection définitive des œuvres du groupe reste à valider.
+
+## 11 décembre 2026 — Retrait de DeviantArt
+
+- **VALIDÉ.** Retirer DeviantArt de la V1, car aucun groupe ne traite le sujet
+  arts et photographie. L’accueil IE7 propose Wikipédia, DaFont et eBay.
+  Photoshop conserve l’export JPEG et la commande Enregistrer pour le Web
+  sous forme de téléchargements locaux. La version antérieure est disponible
+  dans Git au commit `b6e01b4`.
+
+## 11 décembre 2026 — Sources des études de graphisme
+
+- **VALIDÉ.** Fonder les documents Photoshop CS2 sur le chapitre Graphisme
+  de la présentation Figma mise à jour. Les cinq études du groupe remplacent
+  les documents de démonstration et reprennent leurs visuels et leurs crédits.
+
+- **VALIDÉ.** Afficher provisoirement le visuel principal seul, à ses
+  dimensions en pixels. Attendre les images découpées et les calques du
+  groupe pour reconstituer les compositions.
+
+## 11 décembre 2026 — Menus et options d’outil de Photoshop
+
+- **VALIDÉ.** Suivre la capture de référence pour organiser le haut de
+  l’interface en deux lignes. La barre de menus conserve l’ordre indiqué dans la
+  spécification et la barre d’options s’adapte à l’outil sélectionné.
+
+- **VALIDÉ.** Afficher les commandes historiques dans les neuf menus. Les
+  commandes qui demandent des fonctions absentes du module apparaissent
+  désactivées. Les opérations prises en charge s’exécutent depuis les menus.
+
+## 11 décembre 2026 — Reprise de session après actualisation
+
+- **VALIDÉ.** Reprendre au dernier écran enregistré pour éviter le démarrage
+  à chaque actualisation. Restaurer l’application active et l’étude ouverte
+  dans Photoshop. Utiliser les commandes Arrêter et Redémarrer de Démarrer
+  pour recommencer. Appliquer ce principe au futur parcours lorsque ses
+  étapes seront définies.

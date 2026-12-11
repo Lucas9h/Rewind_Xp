@@ -45,12 +45,11 @@ comparaison de versions et la navigation dans une discothèque numérique.
 
 - Le bouton **+** ouvre l’accueil dans un nouvel onglet. Un Ctrl/Cmd-clic
   ou un clic molette ouvre directement le lien local dans un nouvel onglet.
-  Chaque onglet conserve son historique, son zoom et sa position. Les
-  commentaires et les favoris DeviantArt sont communs à la session.
+  Chaque onglet conserve son historique, son zoom et sa position.
+
+- L’accueil donne accès à Wikipédia, DaFont et eBay.
 
 ### À PRÉCISER
-
-- Liste finale exacte des trois favoris : pistes évoquées **Wikipédia, DaFont, DeviantArt** ; à confirmer avant codage des raccourcis.
 - Déterminer les liens internes des sites reconstitués, l'historique, la barre d'adresse et les états de chargement.
 
 ### Vérification technique
@@ -127,21 +126,38 @@ comparaison de versions et la navigation dans une discothèque numérique.
 - Nature du média réellement lisible ou simulé selon les droits, assets disponibles et objectifs pédagogiques. Ne pas prévoir automatiquement des contenus protégés en lecture.
 - Placement des fiches, transitions et comportements des commandes du lecteur.
 
-## 6. DeviantArt — Arts et photographie
+## 6. Périmètre des sujets de groupe
 
-### VALIDÉ
+**VALIDÉ — 11 décembre 2026.** Aucun groupe ne traite le thème arts et
+photographie. La galerie DeviantArt et la passerelle de publication depuis
+Photoshop sont retirées de la V1. Photoshop enregistre ses JPEG localement.
 
-- Utiliser une **galerie communautaire** proche de DeviantArt, sans perdre de vue le cœur pédagogique : **les œuvres, leurs analyses, descriptions et informations**.
-- Chaque œuvre dispose d'une page détaillée avec éléments sociaux : **badges, commentaires de la communauté** et éventuellement repères communautaires pertinents.
-- Prévoir **des commentaires existants préremplis**, afin que les pages ne paraissent pas vides.
-- Les visiteurs peuvent **laisser leur propre commentaire**.
-- **Les commentaires visiteurs ne sont pas conservés durablement** après la réinitialisation de l'expérience ; pas de persistance de compte exigée.
-- Sélection **variée d'art contemporain et de photographie** ; œuvres exactes à recevoir/valider.
+## Photoshop CS2 — Graphisme
 
-### Points de vigilance
+Les cinq documents suivent le chapitre 03 de la présentation du groupe.
+Chaque toile contient un seul calque avec le visuel principal, à ses dimensions
+en pixels. Les notes rassemblent le contexte, l’analyse, l’importance, les
+détails légendés et les crédits. Les calques séparés seront intégrés après
+réception des fichiers du groupe.
 
-- Distinction claire entre les commentaires fictifs illustratifs et les informations documentaires vérifiées ; ne pas attribuer de fausses citations à des personnes réelles.
-- Les contributions temporaires ne doivent pas remplacer les commentaires de départ.
+[Chapitre Graphisme et sources](https://www.figma.com/slides/pjvv2S8lnBPgXyRvkfRoib?node-id=18-2851)
+
+### Menus et options d’outil
+
+1. La première ligne contient les menus déroulants dans cet ordre : File, Edit,
+   Image, Layer, Select, Filter, View, Window, Help.
+2. La deuxième ligne affiche les réglages de l’outil sélectionné. Les commandes
+   varient selon l’outil et peuvent prendre la forme de boutons de sélection
+   avec icône, de listes déroulantes ou de champs de saisie.
+
+Les menus reprennent les principales commandes de Photoshop CS2 en anglais.
+Les fonctions disponibles sont actives. Les autres commandes et familles de
+sous-menus sont affichées comme boutons désactivés. L’export JPEG direct et les
+notes d’analyse restent accessibles dans File et Window. Les réglages
+supplémentaires propres à chaque outil restent à définir.
+[Capture de référence](references/photoshop-cs2/Photoshop_Ref_Interface.jpg)
+[Relevé des raccourcis et commandes de Photoshop CS2 pour Windows (2005)](https://morris-photographics.com/photoshop/shortcuts/downloads/PSCS2_Keyboard_Shortcuts_PC.pdf)
+[Adobe Photoshop CS2 Classroom in a Book (2005)](https://sc.edu/study/colleges_schools/medicine/research/research_facilities/instrumentation_resource_facility/images_and_documents/aobe_photoshop_manual.pdf)
 
 ## 7. Gabarit de collecte des contenus pour les groupes (proposition)
 

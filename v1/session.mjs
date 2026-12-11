@@ -1,8 +1,10 @@
+import { readSession, saveSession } from './session-state.mjs';
+
 const screens = Object.fromEntries(
   ['boot', 'profiles', 'desktop', 'powered-off'].map(screen => [screen, document.getElementById(screen)]),
 );
 const allowedTransitions = {
-  boot: ['profiles'],
+  boot: ['profiles', 'desktop', 'powered-off'],
   profiles: ['desktop', 'powered-off'],
   desktop: ['profiles', 'powered-off', 'boot'],
   'powered-off': ['boot'],
@@ -38,21 +40,27 @@ function startBoot() {
 }
 
 function finishBoot() {
+  if (currentScreen !== 'boot') return;
   window.clearTimeout(bootTimer);
+  saveSession({ screen: 'profiles' });
   showScreen('profiles');
 }
 
 function restartSession() {
+  saveSession({ screen: 'boot' });
   showScreen('boot');
   document.getElementById('skip-boot').focus();
   startBoot();
 }
 
 document.getElementById('skip-boot').addEventListener('click', finishBoot);
-document.getElementById('power-off').addEventListener('click', () => showScreen('powered-off'));
+document.getElementById('power-off').addEventListener('click', () => {
+  saveSession({ screen: 'powered-off' });
+  showScreen('powered-off');
+});
 document.getElementById('power-on').addEventListener('click', restartSession);
-startBoot();
-function openDesktop(profile) {
+function openDesktop(profile, saved = {}) {
+  saveSession({ ...saved, screen: 'desktop', profile });
   desktopFrame.src = './desktop/?' + new URLSearchParams({ profil: profile });
   showScreen('desktop');
 }
@@ -79,6 +87,18 @@ window.addEventListener('rewind:session-command', event => {
   const destination = sessionDestinations.get(event.detail);
   if (currentScreen !== 'desktop' || !destination) return;
   if (destination === 'boot') restartSession();
-  else showScreen(destination);
+  else {
+    saveSession({ screen: destination });
+    showScreen(destination);
+  }
   desktopFrame.removeAttribute('src');
 });
+
+const saved = readSession();
+if (saved.screen === 'desktop' && typeof saved.profile === 'string' && saved.profile.trim()) {
+  openDesktop(saved.profile, saved);
+} else if (saved.screen === 'profiles' || saved.screen === 'powered-off') {
+  showScreen(saved.screen);
+} else {
+  startBoot();
+}
