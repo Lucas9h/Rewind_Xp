@@ -994,3 +994,53 @@ d’une actualisation préserve l’écran éteint jusqu’à la remise sous ten
 Les trois tests du gestionnaire de fenêtres passent.
 
 > Ne pas marquer les tâches terminées sur simple lecture du cahier des charges. Le statut ✅ requiert une vérification effective.
+
+### 17 décembre 2026 — Lecteur Windows Media 11
+
+V1 locale (port 4174), navigateur intégré : ouvrir le lecteur depuis le bureau.
+Comparaison avec les captures ActiveWin de 2006 : onglets violets, navigation
+latérale et commandes communes ; six fiches visibles à 882 px de largeur utile.
+Musique → recherche « daft » → Discovery → retour et effacement des filtres :
+six fiches retrouvées. Deux WAV PCM silencieux de 10 s générés en mémoire :
+lecture (temps en progression), muet, arrêt à zéro, sélection de la deuxième
+piste et retour à la première. File sous le lecteur à 338 px de largeur de test.
+Vidéo et sortie sonore audible non vérifiées. Tests d’état des fenêtres :
+`node --test v1/desktop/windows.test.mjs` (3/3).
+
+### 17 décembre 2026 — Deuxième passe WMP 11
+
+Comparaison des cinq vues ActiveWin (lecture, bibliothèque, extraction,
+gravure et synchronisation) à la V1 locale dans le navigateur intégré.
+À 882 × 593 px : six lignes, catégorie Musique → noter Discovery → Now Playing
+(note reprise, analyse à droite), File → vider la file, retour et Media Guide.
+WAV PCM de 10 s et MP4 H.264 généré par MediaRecorder à partir d’un canvas
+320 × 180 : pause audio à 0,87 s, vidéo visible et images décodées ; à 338 px
+le volet passe sous la vidéo sans débordement global. WebM de test refusé par
+le démultiplexeur du navigateur, y compris hors lecteur. Son audible et plein
+écran non vérifiés. Tests des fenêtres : 3/3. Les notes restent en mémoire
+jusqu’à la fermeture. Pas de durée unique attribuée aux séries.
+
+### 17 décembre 2026 — Médias fournis pour le lecteur
+
+Six originaux déplacés vers public/assets/media/audio et video sans réencodage
+(SHA-256 identiques avant/après). Nouvelle fiche Amélie, vignette extraite à
+0:24. Matrix Reloaded reste documentaire. Les durées de la colonne concernent
+les œuvres ; le compteur indique celle du fichier en cours.
+V1 sur 4174 : lancer la bande-annonce d’Amélie puis cinq fois Suivant.
+Temps en progression et fiche correspondante pour Amélie, Eternal Sunshine,
+Lost, The Wire, Discovery et Demon Days. Quatre MP4 décodés et deux MP3 lus ;
+positionnement à 1:00 sur Feel Good Inc. et sept vignettes chargées.
+Requête Range bytes=100-199 sur Lost : HTTP 206, 100 octets. Tests fenêtres
+3/3. Ni écoute intégrale ni vérification des droits de diffusion.
+
+### 17 décembre 2026 — Double-clic dans la médiathèque
+
+Navigateur intégré, port 4174 : six lignes sans Matrix ni bouton de lecture par ligne. Double-clic sur la colonne auteur de Lost (vidéo 1280 px) et sur la vignette Discovery (MP3) : compteur en progression. Clic sur Eternal Sunshine puis volet de détails : fiche correspondante.
+
+### 17 décembre 2026 — Pictogrammes de commandes
+
+Le kit XP contient 289 fichiers mais pas de jeu de transport WMP complet. SVG locaux redessinés, non officiels. Navigateur intégré : lecture de Discovery, contrôle visuel des deux barres de pause et des flèches, clic Pause confirmé par video.paused. IE7 : flèche verte Aller visible et cliquée sur l’accueil. Pistes de recherche, non intégrées : [Windows Icon Archive](https://limehawk.github.io/windows-icon-archive/), [B00merang](https://github.com/B00merang-Artwork/Windows-XP), [WMPotify](https://github.com/Ingan121/WMPotify).
+
+### 17 décembre 2026 — Visuels carrés fournis
+
+Six originaux déplacés sans réencodage (SHA-256 vérifiés). Serveur V1 : AVIF pour The Wire. Navigateur intégré : six images décodées et contrôlées dans le tableau (64 × 64, six lignes visibles sur 442 px), vignettes 120 × 120. Now Playing : Discovery carré au centre, dans la fiche et dans la barre de lecture. Les anciens crédits Commons ne concernent pas ces nouveaux visuels ; leur provenance reste à documenter.

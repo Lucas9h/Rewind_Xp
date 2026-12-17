@@ -1,33 +1,34 @@
-const images = {
-  eternal: ['Michel Gondry en 2008', 'Collaborationfoundation', 'Michel_gondry.jpg', 'by-sa/3.0'],
-  matrix: ['Lana et Lilly Wachowski au Fantastic Fest en 2012', 'Anna Hanks', 'Wachowskis,_Fantastic_Fest,_Cloud_Atlas.jpg', 'by/2.0'],
-  lost: ['Participants à la table ronde de Lost au Comic-Con de San Diego en 2009', 'Ewen Roberts', 'Josh,_Carlton,_Nestor_and_Dominic_Lost_Comic_Con_2009.jpg', 'by/2.0'],
-  wire: ['David Simon à la cérémonie des Peabody Awards en 2004', 'Peabody Awards', 'David_Simon,_May_2004_(2).jpg', 'by/2.0'],
-  discovery: ['Daft Punk sur scène à Coachella en 2006', 'Marcelo Teson', 'Daft_punk_at_coachella.jpg', 'by/2.0'],
-  'demon-days': ['Damon Albarn avec Gorillaz au BUE Festival en 2017', 'leonardo samrani', 'Gorillaz_-_Damon_Albarn_(43302476612).jpg', 'by/2.0'],
-};
-
-function photo(id) {
-  const [caption, credit, file, license] = images[id];
-  return {
-    src: `/assets/images/media/${id}.jpg`,
-    caption,
-    credit,
-    source: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}`,
-    license: license.replace('by-sa/', 'CC BY-SA ').replace('by/', 'CC BY '),
-    licenseUrl: `https://creativecommons.org/licenses/${license}/`,
-  };
+function photo(id, title, category) {
+  const extension = { amelie: 'webp', wire: 'avif' }[id] || 'jpg';
+  const type = category === 'Musique' ? 'Pochette' : 'Visuel';
+  return { src: `/assets/images/media/${id}-cover.${extension}`, caption: `${type} · ${title}` };
 }
 
+// Durées arrondies à la minute (sorties cinéma et albums standard).
+const durations = {
+  eternal: ['1 h 48', 'https://www.bbfc.co.uk/release/eternal-sunshine-of-the-spotless-mind-q29sbgvjdglvbjpwwc00otg2mjk'],
+  discovery: ['1 h 01', 'https://music.apple.com/us/album/discovery/697194953'],
+  'demon-days': ['50 min', 'https://music.apple.com/us/album/demon-days/850571319'],
+};
+
+const tracks = {
+  amelie: ['video/amelie-poulain-bande-annonce.mp4', 'Bande-annonce'],
+  eternal: ['video/eternal-sunshine-bande-annonce-vostf.mp4', 'Bande-annonce VOSTF'],
+  lost: ['video/lost-s01-bande-annonce-fr-naftal.mp4', 'Saison 1 · Montage français de Naftal'],
+  wire: ['video/the-wire-s01-bande-annonce.mp4', 'Bande-annonce · Saison 1'],
+  discovery: ['audio/daft-punk-harder-better-faster-stronger.mp3', 'Harder, Better, Faster, Stronger'],
+  'demon-days': ['audio/gorillaz-feel-good-inc.mp3', 'Feel Good Inc.'],
+};
+
 export const library = [
+  ['amelie', 'Le Fabuleux Destin d’Amélie Poulain', 'Jean-Pierre Jeunet', 2001, 'Cinéma',
+    'À Montmartre, Amélie intervient en secret dans la vie de ses voisins. Les gros plans sur les objets et les couleurs saturées donnent au quartier l’allure d’un décor de conte.',
+    'Repère les touches de rouge et de vert dans la bande-annonce. Comment guident-elles ton regard d’un plan à l’autre ?',
+    'Unifrance', 'https://www.unifrance.org/film/20864/le-fabuleux-destin-d-amelie-poulain'],
   ['eternal', 'Eternal Sunshine of the Spotless Mind', 'Michel Gondry', 2004, 'Cinéma',
     'Le récit passe d’un souvenir à un autre pendant l’effacement de la relation de Joel et Clementine. Les ruptures spatiales et temporelles donnent une forme visible à l’oubli.',
     'Repère ce qui disparaît dans le cadre et à quel moment le montage change d’espace. Ces coupures font éprouver au spectateur la perte de repères du personnage.',
     'AFI Catalog', 'https://catalog.afi.com/Catalog/MovieDetails/54370'],
-  ['matrix', 'The Matrix Reloaded', 'Lana et Lilly Wachowski', 2003, 'Cinéma',
-    'Le deuxième film prolonge l’imaginaire de la simulation par les interfaces, le traitement numérique des corps et la chorégraphie des combats.',
-    'Observe les passages où un corps semble défier la gravité. La mise en scène propose une manière de rendre visibles les règles d’un monde simulé.',
-    'Warner Bros.', 'https://www.warnerbros.com/movies/matrix-reloaded'],
   ['lost', 'Lost', 'J. J. Abrams, Damon Lindelof et Jeffrey Lieber', 2004, 'Séries',
     'La série alterne la vie sur l’île et les récits individuels des survivants. Sa diffusion s’étend progressivement à plusieurs supports, dont ABC.com, iTunes et les podcasts.',
     'Observe comment un objet ou un signe revient d’un épisode à l’autre. Sa répétition peut orienter l’attention et alimenter des interprétations entre les épisodes.',
@@ -45,5 +46,7 @@ export const library = [
     'Compare une pochette et un clip. La silhouette, les couleurs et les expressions permettent de reconnaître les personnages d’un support à l’autre.',
     'Gorillaz — discographie', 'https://gorillaz.com/?frontpage=true'],
 ].map(([id, title, creator, year, category, context, analysis, sourceLabel, source]) => ({
-  id, title, creator, year, category, context, analysis, sourceLabel, source, photo: photo(id),
+  id, title, creator, year, category, context, analysis, sourceLabel, source, photo: photo(id, title, category),
+  duration: durations[id]?.[0], durationSource: durations[id]?.[1],
+  track: tracks[id] && { src: '/assets/media/' + tracks[id][0], label: tracks[id][1] },
 }));

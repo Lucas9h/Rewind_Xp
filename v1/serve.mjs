@@ -1,4 +1,7 @@
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
+import { library } from './desktop/apps/media/library.mjs';
 import { createServer } from 'node:http';
 
 const host = '127.0.0.1';
@@ -45,7 +48,7 @@ for (const icon of await readdir(new URL(iconFolder, import.meta.url))) {
     routes.set('/desktop/icons/' + encodeURIComponent(icon), [iconFolder + icon, 'image/png']);
   }
 }
-const galleryImageTypes = new Map([['.png', 'image/png'], ['.webp', 'image/webp'], ['.jpg', 'image/jpeg']]);
+const galleryImageTypes = new Map([['.png', 'image/png'], ['.webp', 'image/webp'], ['.avif', 'image/avif'], ['.jpg', 'image/jpeg']]);
 for (const gallery of ['dafont', 'ebay', 'ebay/recherche', 'earth', 'media', 'photoshop']) {
   const folder = `../public/assets/images/${gallery}/`;
   for (const image of await readdir(new URL(folder, import.meta.url))) {
@@ -54,6 +57,29 @@ for (const gallery of ['dafont', 'ebay', 'ebay/recherche', 'earth', 'media', 'ph
       routes.set(`/assets/images/${gallery}/` + encodeURIComponent(image), [folder + image, type]);
     }
   }
+}
+
+for (const { track } of library) {
+  if (track) routes.set(track.src, ['../public' + track.src, track.src.endsWith('.mp3') ? 'audio/mpeg' : 'video/mp4']);
+}
+
+async function streamMedia(request, response, file, type) {
+  const { size } = await stat(file);
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range || '');
+  const headers = { 'Content-Type': type, 'Accept-Ranges': 'bytes' };
+  let start = 0, end = size - 1;
+  if (range) {
+    start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    if (range[1] && range[2]) end = Math.min(end, Number(range[2]));
+    if (start > end) {
+      response.writeHead(416, { 'Content-Range': 'bytes */' + size }).end();
+      return;
+    }
+    headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+  }
+  response.writeHead(range ? 206 : 200, { ...headers, 'Content-Length': end - start + 1 });
+  if (request.method === 'HEAD') return response.end();
+  await pipeline(createReadStream(file, { start, end }), response);
 }
 
 const server = createServer(async (request, response) => {
@@ -68,10 +94,15 @@ const server = createServer(async (request, response) => {
   }
   const [path, contentType] = route;
   try {
+    if (contentType === 'audio/mpeg' || contentType === 'video/mp4') {
+      await streamMedia(request, response, new URL(path, import.meta.url), contentType);
+      return;
+    }
     const contents = await readFile(new URL(path, import.meta.url));
     response.writeHead(200, { 'Content-Type': contentType, 'Content-Length': contents.length });
     response.end(request.method === 'HEAD' ? undefined : contents);
   } catch (error) {
+    if (response.headersSent || response.destroyed) return response.destroy();
     console.error(path, error.message);
     response.writeHead(error.code === 'ENOENT' ? 404 : 500).end();
   }

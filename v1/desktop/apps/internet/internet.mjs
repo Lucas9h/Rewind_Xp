@@ -20,7 +20,12 @@ export function mountInternetExplorer(win, signal) {
         <img src="${internetIcon}" alt="">
         <input type="text" aria-label="Adresse" value="rewind://accueil" list="rewind-ie-addresses" autocomplete="off" spellcheck="false">
         <datalist id="rewind-ie-addresses"></datalist>
-        <button type="submit" class="rewind-ie-go" aria-label="Aller à l’adresse" title="Aller à l’adresse">→</button>
+        <button type="submit" class="rewind-ie-go" aria-label="Aller à l’adresse" title="Aller à l’adresse">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:middle">
+            <path fill="#56ad28" stroke="#286813" stroke-linejoin="round" d="M1 6h7V2l7 6-7 6v-4H1z"/>
+            <path fill="none" stroke="#c7fa9d" d="M2 7h7V4l4 4"/>
+          </svg>
+        </button>
       </form>
       <form class="ie7-search" role="search" aria-label="Recherche dans la page">
         <input type="search" placeholder="Rechercher" aria-label="Rechercher dans la page">

@@ -1,7 +1,25 @@
 import { library } from './library.mjs';
 
 const icon = '/desktop/icons/Windows%20Media%20Player.png';
-const categories = ['Cinéma', 'Séries', 'Musique'];
+
+// Silhouettes redessinées d’après les captures WMP 11 sous XP (ActiveWin, 2006).
+const symbols = {
+  back: 'M3 8h9L8 4l3-3 9 9-9 9-3-3 4-4H3Z',
+  play: 'M5 2Q5 1 6 1.5L19 9Q20 10 19 11L6 18.5Q5 19 5 18Z',
+  pause: 'M4 2h4v16H4zM12 2h4v16h-4z',
+  stop: 'M3 3h14v14H3z',
+  next: 'M1 3l8 7-8 7zM9 3l8 7-8 7zM17 3h2v14h-2z',
+  repeat: 'M12 2a8 8 0 1 1-7 1l2 2.5a5 5 0 1 0 5-.4V8L7 3.5 12 0Z',
+  shuffle: 'M1 4h3c6 0 6 11 11 11v-3l5 4-5 4v-2C7 18 8 7 4 7H1zM1 15h3q2 0 3-2l2 3q-2 2-5 2H1zM10 6q2-4 5-4V0l5 4-5 4V5q-2 0-3 4Z',
+  full: 'M2 11l2.5 2.5 9-9L11 2h7v7l-2.5-2.5-9 9L9 18H2Z',
+  panel: 'M1 3h18v14H1zM3 5v10h9V5zM14 5v10h3V5z',
+  layout: 'M1 2h4v4H1zM7 3h12v2H7zM1 8h4v4H1zM7 9h12v2H7zM1 14h4v4H1zM7 15h12v2H7z',
+};
+
+function pictogram(key) {
+  const shape = { forward: 'back', previous: 'next', tree: 'panel' }[key] || key;
+  return `<svg class="wmp-symbol" viewBox="0 0 20 20" preserveAspectRatio="none" width="16" height="16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${symbols[shape]}"/></svg>`;
+}
 
 function formatTime(seconds) {
   const total = Math.floor(seconds || 0);
@@ -11,59 +29,82 @@ function formatTime(seconds) {
 export function mountMediaPlayer(win, signal) {
   const content = win.el.querySelector('.xp-window-content');
   const find = selector => content.querySelector(selector);
-  content.innerHTML = `<div class="wmp-player" data-mode="library">
+  const menus = {
+    File: [['open','Ouvrir des fichiers…'], ['clear','Vider la file de lecture']],
+    View: [['library','Médiathèque'], ['playback','Lecture en cours'], ['panel','Afficher / masquer le volet'], ['layout','Changer de présentation']],
+    Play: [['play','Lecture / Pause'], ['stop','Arrêter'], ['previous','Précédent'], ['next','Suivant'], ['shuffle','Lecture aléatoire'], ['repeat','Répéter la liste']],
+    Tools: [['mute','Muet'], ['visual','Afficher / masquer le visualiseur'], ['reset','Effacer mes notes']],
+    Help: [['guide','Guide média'], ['help','Utiliser le lecteur']],
+  };
+  const tabs = { playback:'Now Playing', library:'Médiathèque', cinema:'Cinéma', series:'Séries', music:'Musique', guide:'Media Guide' };
+  const filters = { cinema:'Cinéma', series:'Séries', music:'Musique' };
+  const btn = (key, label) => `<button data-action="${key}" aria-label="${label}" title="${label}">${key === 'open' ? label : pictogram(key)}</button>`;
+  const ratings = new Map();
+  const stars = work => `<span class="wmp-stars" data-id="${work.id}">${[1,2,3,4,5].map(n =>
+    `<button data-score="${n}" aria-label="Noter ${work.title} : ${n} sur 5" title="${n} / 5">☆</button>`).join('')}</span>`;
+  content.innerHTML = `<div class="wmp-player">
     <header class="wmp-header">
-      <img src="${icon}" alt="" width="24" height="24">
-      <strong>Lecteur Windows Media</strong>
-      <button type="button" class="wmp-open">Ouvrir des fichiers…</button>
+      ${Object.keys(menus).map(name=>`<button data-menu="${name}" aria-expanded="false">${name}</button>`).join('')}
       <input type="file" accept="audio/*,video/*" multiple hidden>
+      <div class="wmp-popup" hidden></div>
     </header>
     <nav class="wmp-modes" aria-label="Modes du lecteur">
-      <button type="button" data-wmp-mode="playback" aria-pressed="false">Lecture en cours</button>
-      <button type="button" data-wmp-mode="library" aria-pressed="true">Médiathèque</button>
+      ${btn('back','Précédent dans l’historique')}${btn('forward','Suivant dans l’historique')}
+      ${Object.entries(tabs).map(([key,name])=>`<button data-wmp-mode="${key}">${key==='guide'?'<img src="/desktop/icons/Windows%20Flag.png" alt="">':''}${name}</button>`).join('')}
     </nav>
     <div class="wmp-workspace">
-      <section class="wmp-playback" aria-label="Lecteur de fichiers locaux">
-        <div class="wmp-now-playing">
+      <section class="wmp-now-playing">
         <div class="wmp-screen">
           <video playsinline hidden aria-label="Média local"></video>
           <div class="wmp-placeholder">
-            <img src="${icon}" alt="" width="64" height="64">
-            <p class="wmp-screen-text">Ouvre un fichier audio ou vidéo pour le lire.</p>
+            <img alt=""><div><strong class="wmp-screen-text"></strong><p></p></div>
+            <canvas aria-hidden="true"></canvas>
           </div>
         </div>
-        <section class="wmp-queue" aria-label="File de lecture" hidden><h3>File de lecture</h3><ol></ol></section>
+        <aside class="wmp-queue"><div class="wmp-info"></div><h3>File de lecture</h3><ol></ol>
+          ${btn('open','Ouvrir des fichiers…')}
+        </aside>
+      </section>
+      <section class="wmp-library">
+        <div class="wmp-tools"><img src="/desktop/icons/My%20Music.png" alt="" width="17">
+          <button data-wmp-mode="library">Médiathèque</button> ▸ <span class="wmp-path"></span>
+          ${btn('tree','Volet de navigation')}${btn('layout','Tableau ou vignettes')}
+          <input type="search" class="wmp-find" placeholder="Rechercher" aria-label="Rechercher par titre ou auteur">
+          ${btn('panel','Afficher ou masquer la fiche')}
         </div>
-        <div class="wmp-controls">
-          <div class="wmp-timeline">
-            <input type="range" min="0" max="0" value="0" step="0.1" aria-label="Position de lecture" disabled>
-            <span class="wmp-time">0:00 / 0:00</span>
+        <div class="wmp-library-layout">
+          <nav class="wmp-categories">
+            ${Object.entries({playback:'Lecture en cours',library:'Toutes les fiches',...filters}).map(([key,name],i)=>`<button data-wmp-mode="${key}"><img width="16" height="16" alt="" src="/desktop/icons/${encodeURIComponent(['Windows Media Player','Music Folder','Windows Movie Maker','My Videos','My Music'][i])}.png">${name}</button>`).join('')}
+            ${btn('open','Ouvrir des fichiers…')}
+          </nav>
+          <div class="wmp-results">
+            <table><thead><tr>${['Album / œuvre','Titre','Durée','Ma note','Auteur','Année'].map((name,i)=>`<th>${i===0||i===2?name:`<button data-sort="${i}">${name}</button>`}</th>`).join('')}</tr></thead>
+            <tbody>${library.map(w=>`<tr data-id="${w.id}" title="Double-cliquer pour lire : ${w.track.label}">
+              <td><button data-work="${w.id}" aria-label="Lire : ${w.title}"><img src="${w.photo.src}" alt=""></button></td>
+              <td><button data-work="${w.id}">${w.title}</button><small>${w.category}</small></td>
+              <td>${w.duration || '—'}</td><td>${stars(w)}</td><td>${w.creator}</td><td>${w.year}</td>
+            </tr>`).join('')}</tbody></table>
+            <p class="wmp-empty" role="status" hidden>Aucune fiche trouvée.</p>
           </div>
-          <div class="wmp-transport">
-            <button type="button" data-media="previous" aria-label="Fichier précédent" title="Fichier précédent" disabled>‹</button>
-            <button type="button" data-media="play" aria-label="Lire" title="Lire" disabled>▶</button>
-            <button type="button" data-media="stop" aria-label="Arrêter" title="Arrêter" disabled>■</button>
-            <button type="button" data-media="next" aria-label="Fichier suivant" title="Fichier suivant" disabled>›</button>
-            <label>Volume <input type="range" min="0" max="1" value="1" step="0.05" data-media="volume" aria-label="Volume"></label>
-          </div>
-          <p class="wmp-status" role="status"></p>
+          <article class="wmp-sheet" hidden></article>
         </div>
       </section>
-      <section class="wmp-library" aria-labelledby="wmp-library-title">
-        <h2 id="wmp-library-title">Médiathèque</h2>
-        <label>Rechercher <input type="search" class="wmp-find" placeholder="Titre ou auteur"></label>
-        <div class="wmp-library-layout"><div class="wmp-categories">
-        <label>Catégorie <select class="wmp-category">
-          <option value="">Toutes</option>
-          ${categories.map(category => `<option>${category}</option>`).join('')}
-        </select></label>
-        </div><div class="wmp-results">
-        <p class="wmp-empty" role="status" hidden>Aucune fiche trouvée.</p>
-        <ul class="wmp-list">${library.map(work => `<li data-category="${work.category}" data-library-work="${work.id}">
-          <button type="button" data-work="${work.id}" aria-expanded="false"><img class="wmp-cover" src="${work.photo.src}" alt="" loading="lazy"><strong>${work.title}</strong><small>${work.category} · ${work.year}</small></button>
-        </li>`).join('')}</ul></div>
-        <article class="wmp-sheet" hidden></article></div>
-      </section>
+      <div class="wmp-controls">
+        <div class="wmp-timeline"><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Position de lecture" disabled></div>
+        <div class="wmp-current"><img alt=""><span class="wmp-status" role="status"></span><span class="wmp-time"></span></div>
+        <div class="wmp-transport">
+          ${btn('shuffle','Lecture aléatoire')}${btn('repeat','Répéter la liste')}
+            <button type="button" data-media="previous" aria-label="Fichier précédent" title="Fichier précédent" disabled>${pictogram('previous')}</button>
+            <button type="button" data-media="play" aria-label="Lire" title="Lire" disabled>${pictogram('play')}</button>
+            <button type="button" data-media="stop" aria-label="Arrêter" title="Arrêter" disabled>${pictogram('stop')}</button>
+            <button type="button" data-media="next" aria-label="Fichier suivant" title="Fichier suivant" disabled>${pictogram('next')}</button>
+            <button type="button" data-media="mute" aria-label="Muet" title="Muet" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 6h3l4-4v12l-4-4H1z"/><path stroke="currentColor" fill="none" d="M10 5q3 3 0 6m2-8q5 5 0 10"/></svg>
+            </button>
+            <label><input type="range" min="0" max="1" value="1" step="0.05" data-media="volume" aria-label="Volume"></label>
+          </div>
+        <div class="wmp-right">${btn('panel','Volet de détails')}${btn('full','Plein écran')}</div>
+      </div>
     </div>
   </div>`;
 
@@ -82,7 +123,7 @@ export function mountMediaPlayer(win, signal) {
   const timeline = find('.wmp-timeline input');
   const time = find('.wmp-time');
   const status = find('.wmp-status');
-  const category = find('.wmp-category');
+
   const searchLibrary = find('.wmp-find');
   const emptyLibrary = find('.wmp-empty');
   const sheet = find('.wmp-sheet');
@@ -90,31 +131,243 @@ export function mountMediaPlayer(win, signal) {
   const modes = [...content.querySelectorAll('[data-wmp-mode]')];
   let objectUrl;
   let filename;
-  let selectedButton;
-
-  function showMode(mode) {
+  let work = library.find(w => w.category === 'Musique') || library[0];
+  const info = find('.wmp-info');
+  const popup = find('.wmp-popup');
+  const action = key => find(`[data-action="${key}"]`);
+  const history = [];
+  let cursor = -1;
+  let sort = 0, direction = 1;
+  let shuffle = false, repeat = false;
+  function updateStars() {
+    for (const group of player.querySelectorAll('.wmp-stars')) {
+      const score = ratings.get(group.dataset.id) || 0;
+      for (const button of group.children) {
+        button.textContent = +button.dataset.score <= score ? '★' : '☆';
+        button.setAttribute('aria-pressed', String(+button.dataset.score === score));
+      }
+    }
+  }
+  function details(work) {
+    return `      <h3 tabindex="-1">${work.title}</h3>
+      <p>${work.creator} · ${work.year} · ${work.category}</p>
+      <figure class="wmp-sheet-photo">
+        <img src="${work.photo.src}" alt="${work.photo.caption}">
+        <figcaption>${work.photo.caption}${work.photo.source ? ` · <a href="${work.photo.source}" target="_blank" rel="noopener noreferrer">${work.photo.credit}</a>
+        · <a href="${work.photo.licenseUrl}" target="_blank" rel="noopener noreferrer">${work.photo.license}</a> · Image redimensionnée` : ''}</figcaption>
+      </figure>
+      ${work.duration ? `<p>Durée : <a href="${work.durationSource}" target="_blank" rel="noopener noreferrer">${work.duration}</a></p>` : ''}
+      <h4>Contexte</h4><p>${work.context}</p>
+      <h4>Piste d’analyse</h4><p>${work.analysis}</p>
+      <p><a href="${work.source}" target="_blank" rel="noopener noreferrer">${work.sourceLabel} ↗</a></p>`;
+  }
+  function refreshInfo() {
+    const current = queue[queueIndex]?.item || work;
+    const local = Boolean(objectUrl) && !queue[queueIndex]?.item;
+    const art = local ? icon : current.photo.src;
+    find('.wmp-placeholder img').src = find('.wmp-current img').src = art;
+    screenText.textContent = status.textContent = objectUrl ? filename : work.title;
+    status.title = status.textContent;
+    find('.wmp-placeholder p').textContent = local ? 'Fichier local' : current.creator + ' · ' + current.year;
+    info.innerHTML = local ? `<img src="${icon}" width="64" alt=""><p></p>` :
+      `${stars(current)}${details(current)}`;
+    if (local) info.querySelector('p').textContent = filename;
+    else updateStars();
+    queuePanel.scrollTop = 0;
+    sync();
+    draw();
+  }
+  const normalize = value => String(value).toLocaleLowerCase('fr').normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  function filterLibrary() {
+    const query = normalize(searchLibrary.value.trim());
+    const category = filters[player.dataset.mode];
+    let count = 0;
+    for (const row of find('tbody').rows) {
+      const w = library.find(item=>item.id===row.dataset.id);
+      row.hidden = Boolean(category && category !== w.category) || !normalize(w.title+' '+w.creator+' '+w.track.label).includes(query);
+      if (!row.hidden) count++;
+      row.classList.toggle('selected', w===work);
+      if (row.hidden && w===work) sheet.hidden = true;
+    }
+    emptyLibrary.hidden = count > 0;
+    find('.wmp-tools [data-action=panel]').disabled = !count && sheet.hidden;
+  }
+  function showMode(mode, record = true) {
+    if (record && history[cursor] !== mode) {
+      history.splice(++cursor, history.length, mode);
+    }
+    action('back').disabled = cursor <= 0;
+    action('forward').disabled = cursor >= history.length-1;
     player.dataset.mode = mode;
-    for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.wmpMode === mode));
+    for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.wmpMode===mode));
+    find('.wmp-path').textContent = filters[mode] || (mode==='guide'?'Guide média':'Toutes les fiches');
+    sheet.hidden = mode !== 'guide';
+    if (!sheet.hidden) { searchLibrary.value = ''; openSheet(work); }
+    filterLibrary();
+    draw();
   }
-  for (const button of modes) {
-    button.addEventListener('click', () => showMode(button.dataset.wmpMode), { signal });
+  function openSheet(item) {
+    work = item;
+    sheet.innerHTML = `<button class="wmp-sheet-close" data-action="panel">Retour à la médiathèque</button>${details(work)}`;
+    sheet.hidden = false;
+    sheet.scrollTop = 0;
+    if (!objectUrl) refreshInfo();
+    filterLibrary();
   }
+  function sortRows(index) {
+    direction = sort === index ? -direction : 1;
+    sort = index;
+    const body = find('tbody');
+    const value = row => index===3 ? String(ratings.get(row.dataset.id)||0) : row.cells[index].textContent;
+    body.append(...[...body.rows].sort((a,b)=>direction*value(a).localeCompare(value(b),'fr')));
+    for (const button of player.querySelectorAll('[data-sort]')) {
+      button.parentElement.setAttribute('aria-sort', +button.dataset.sort===index ? (direction===1?'ascending':'descending') : 'none');
+    }
+  }
+  function closeMenu() {
+    popup.hidden = true;
+    for (const b of player.querySelectorAll('[data-menu]')) b.setAttribute('aria-expanded','false');
+  }
+  function execute(key) {
+    if (tabs[key]) return showMode(key);
+    const control = find(`button[data-media="${key}"]`);
+    if (control) return control.click();
+    switch (key) {
+      case 'back': showMode(history[--cursor],false); break;
+      case 'forward': showMode(history[++cursor],false); break;
+      case 'open': input.click(); break;
+      case 'clear':
+        clearMedia(); queue = []; queueIndex = -1; queueList.replaceChildren();
+        media.hidden = true; placeholder.hidden = false; refreshInfo(); sync(); break;
+      case 'full':
+        if (document.fullscreenElement) document.exitFullscreen();
+        else player.requestFullscreen().catch(()=>{status.textContent='Plein écran indisponible';});
+        break;
+      case 'tree': player.classList.toggle('no-tree'); break;
+      case 'layout': player.classList.toggle('tiles'); break;
+      case 'panel':
+        if (player.dataset.mode==='playback') queuePanel.hidden = !queuePanel.hidden;
+        else if (!sheet.hidden) {
+          if (player.dataset.mode === 'guide') showMode('library');
+          sheet.hidden = true; filterLibrary();
+          find(`[data-work="${work.id}"]`).focus();
+        } else {
+          const row = find('tbody tr.selected:not([hidden])') || find('tbody tr:not([hidden])');
+          if (row) openSheet(library.find(w=>w.id===row.dataset.id));
+        }
+        break;
+      case 'shuffle': shuffle = !shuffle; sync(); break;
+      case 'repeat': repeat = !repeat; sync(); break;
+      case 'visual': canvas.hidden = !canvas.hidden; draw(); break;
+      case 'reset': ratings.clear(); updateStars(); break;
+      case 'help':
+        showMode('library');
+        sheet.hidden = false;
+        sheet.innerHTML = '<button data-action="panel">Fermer</button><h3>Utiliser le lecteur</h3><p>Double-cliquez sur une ligne ou appuyez sur Entrée pour lancer la lecture. Sélectionnez une ligne puis ouvrez le volet de détails pour lire son analyse. Now Playing présente la fiche sélectionnée quand aucun fichier local n’est chargé.</p><p>File → Ouvrir des fichiers… permet de lire vos fichiers audio et vidéo. Videz la file pour revenir aux fiches.</p><p>Les étoiles sont vos notes jusqu’à la fermeture du lecteur. Un tiret indique une durée inconnue.</p>';
+        break;
+    }
+  }
+  const rows = find('tbody');
+  function mediaRow(event) {
+    if (event.target.closest('.wmp-stars')) return null;
+    return event.target.closest('tr[data-id]');
+  }
+  rows.addEventListener('click', event => {
+    const row = mediaRow(event);
+    if (!row) return;
+    work = library.find(item => item.id === row.dataset.id);
+    if (event.detail === 0) {
+      // Activation clavier ou technologie d’assistance.
+      playLibrary(work.id);
+    } else if (!sheet.hidden) {
+      openSheet(work);
+    } else {
+      filterLibrary();
+      if (!objectUrl) refreshInfo();
+    }
+  }, { signal });
+  rows.addEventListener('dblclick', event => {
+    const row = mediaRow(event);
+    if (row) playLibrary(row.dataset.id);
+  }, { signal });
+
+  player.addEventListener('click', event => {
+    const b = event.target.closest('button');
+    if (!b) return;
+    const d = b.dataset;
+    const expanded = b.getAttribute('aria-expanded')==='true';
+    closeMenu();
+    if (d.menu && !expanded) {
+      popup.innerHTML = menus[d.menu].map(([key,label])=>{
+        const disabled = find(`button[data-media="${key}"]`)?.disabled || (key==='clear' && !queue.length);
+        return `<button data-command="${key}" ${disabled?'disabled':''}>${label}</button>`;
+      }).join('');
+      popup.style.left = Math.min(b.offsetLeft,Math.max(0,player.clientWidth-196))+'px';
+      popup.hidden = false;
+      b.setAttribute('aria-expanded','true');
+    } else if (d.wmpMode) showMode(d.wmpMode);
+    else if (d.command || d.action) execute(d.command || d.action);
+    else if (d.score) {
+      const id = b.parentElement.dataset.id;
+      ratings.set(id,ratings.get(id)===+d.score ? 0 : +d.score);
+      updateStars();
+    } else if (d.sort) sortRows(+d.sort);
+  }, {signal});
+  document.addEventListener('pointerdown', e=>{ if (!find('.wmp-header').contains(e.target)) closeMenu(); }, {signal});
+  player.addEventListener('keydown', e=>{
+    if (e.key==='Escape') { find('[data-menu][aria-expanded=true]')?.focus(); closeMenu(); }
+  }, {signal});
+  searchLibrary.addEventListener('input',filterLibrary,{signal});
+
+  const canvas = find('canvas');
+  const ctx = canvas.getContext('2d');
+  let audio, analyser, bins, frame;
+  function draw() {
+    cancelAnimationFrame(frame);
+    if (signal.aborted || canvas.hidden || player.dataset.mode!=='playback' || !media.hidden) return;
+    const width = canvas.width = canvas.clientWidth;
+    canvas.height = 145;
+    analyser?.getByteFrequencyData(bins);
+    for (let x=0,i=0; x<width; x+=18,i++) {
+      const levels = objectUrl ? Math.round((bins?.[i] || 0)/32) : 2+Math.round(1.7*Math.sin(i*1.6)+1.2*Math.cos(i*.5));
+      for(let j=0;j<Math.max(1,levels);j++) {
+        ctx.fillStyle = 'rgba(25,112,198,'+(.34+j*.09)+')';
+        ctx.fillRect(x,92-j*13,12,10);
+        ctx.strokeStyle='#2365a999'; ctx.strokeRect(x+.5,92.5-j*13,11,9);
+        if(j<3) {ctx.fillStyle='rgba(69,145,219,'+(.23-j*.07)+')';ctx.fillRect(x,107+j*13,12,10);}
+      }
+    }
+    if (!media.paused && !matchMedia('(prefers-reduced-motion: reduce)').matches) frame=requestAnimationFrame(draw);
+  }
+  const observer = new ResizeObserver(draw);
+  observer.observe(find('.wmp-screen'));
+  signal.addEventListener('abort',()=>{observer.disconnect();cancelAnimationFrame(frame);audio?.close();},{once:true});
+  media.addEventListener('playing',draw,{signal});
+  showMode('library');
+  refreshInfo();
 
   function sync() {
     const duration = Number.isFinite(media.duration) ? media.duration : 0;
     const isPlaying = !media.paused && !media.ended;
-    play.disabled = !objectUrl || Boolean(media.error);
+    play.disabled = objectUrl ? Boolean(media.error) : !work.track;
     stop.disabled = play.disabled || media.readyState === 0;
+    action('repeat').setAttribute('aria-pressed',repeat);
+    action('shuffle').setAttribute('aria-pressed',shuffle);
     previous.disabled = queueIndex < 1;
-    next.disabled = queueIndex < 0 || queueIndex >= queue.length - 1;
-    play.textContent = isPlaying ? 'Ⅱ' : '▶';
-    const action = isPlaying ? 'Mettre en pause' : 'Lire';
-    play.setAttribute('aria-label', action);
-    play.title = action;
+    next.disabled = queueIndex < 0 || (!repeat && !shuffle && queueIndex >= queue.length - 1) || queue.length < 2;
+    const symbol = isPlaying ? 'pause' : 'play';
+    if (play.dataset.symbol !== symbol) {
+      play.dataset.symbol = symbol;
+      play.innerHTML = pictogram(symbol);
+    }
+    const playLabel = isPlaying ? 'Mettre en pause' : 'Lire';
+    play.setAttribute('aria-label', playLabel);
+    play.title = playLabel;
     timeline.disabled = !duration;
     timeline.max = duration;
     timeline.value = media.currentTime;
-    time.textContent = `${formatTime(media.currentTime)} / ${formatTime(duration)}`;
+    timeline.style.setProperty('--played', (duration ? media.currentTime/duration*100 : 0)+'%');
+    time.textContent = !objectUrl ? (work.duration || "—") : `${formatTime(media.currentTime)} / ${formatTime(duration)}`;
   }
 
   function clearMedia() {
@@ -122,7 +375,7 @@ export function mountMediaPlayer(win, signal) {
     media.pause();
     media.removeAttribute('src');
     media.load();
-    URL.revokeObjectURL(objectUrl);
+    if (objectUrl.startsWith('blob:')) URL.revokeObjectURL(objectUrl);
     objectUrl = undefined;
   }
 
@@ -131,7 +384,7 @@ export function mountMediaPlayer(win, signal) {
     if (!file) return;
     clearMedia();
     queueIndex = index;
-    objectUrl = URL.createObjectURL(file);
+    objectUrl = file.item ? file.item.track.src : URL.createObjectURL(file);
     filename = file.name;
     placeholder.hidden = false;
     screenText.textContent = file.name;
@@ -140,16 +393,26 @@ export function mountMediaPlayer(win, signal) {
     [...queueList.querySelectorAll('button')].forEach((button, position) => {
       button.setAttribute('aria-current', position === index ? 'true' : 'false');
     });
-    status.textContent = filename;
+    refreshInfo();
     sync();
     if (autoplay) startPlayback();
   }
 
-  find('.wmp-open').addEventListener('click', () => input.click(), { signal });
   input.addEventListener('change', () => {
     if (!input.files.length) return;
-    queue = [...input.files];
+    setQueue([...input.files], 0, false);
     input.value = '';
+  }, { signal });
+
+  function playLibrary(id) {
+    const items = library.filter(item => item.track).map(item => ({
+      item, name: item.category === 'Musique' ? item.track.label : item.title,
+    }));
+    setQueue(items, items.findIndex(entry => entry.item.id === id), true);
+  }
+
+  function setQueue(items, index, autoplay) {
+    queue = items;
     queueList.replaceChildren(...queue.map((file, index) => {
       const row = document.createElement('li');
       const button = document.createElement('button');
@@ -159,27 +422,40 @@ export function mountMediaPlayer(win, signal) {
       row.append(button);
       return row;
     }));
-    queuePanel.hidden = queue.length < 2;
+    queuePanel.hidden = false;
     showMode('playback');
-    loadTrack(0);
-  }, { signal });
+    loadTrack(index, autoplay);
+  }
   queueList.addEventListener('click', event => {
     const button = event.target.closest('[data-track]');
     if (button && Number(button.dataset.track) !== queueIndex) loadTrack(Number(button.dataset.track), !media.paused);
   }, { signal });
   previous.addEventListener('click', () => loadTrack(queueIndex - 1, !media.paused), { signal });
-  next.addEventListener('click', () => loadTrack(queueIndex + 1, !media.paused), { signal });
-  media.addEventListener('ended', () => loadTrack(queueIndex + 1, true), { signal });
+  function nextIndex() {
+    if (shuffle && queue.length > 1) return (queueIndex + 1 + Math.floor(Math.random()*(queue.length-1))) % queue.length;
+    return repeat && queueIndex === queue.length-1 ? 0 : queueIndex+1;
+  }
+  next.addEventListener('click', () => loadTrack(nextIndex(), !media.paused), { signal });
+  media.addEventListener('ended', () => loadTrack(nextIndex(), true), { signal });
 
   async function startPlayback() {
     const requestedUrl = objectUrl;
     try {
-      await media.play();
+      if (!audio && globalThis.AudioContext) {
+        audio = new AudioContext();
+        analyser = audio.createAnalyser();
+        analyser.fftSize = 512;
+        bins = new Uint8Array(analyser.frequencyBinCount);
+        audio.createMediaElementSource(media).connect(analyser).connect(audio.destination);
+      }
+      if (audio?.state === 'suspended') await audio.resume();
+      if (requestedUrl === objectUrl && !signal.aborted) await media.play();
     } catch {
       if (!signal.aborted && objectUrl === requestedUrl) status.textContent = 'Lecture impossible pour ce fichier.';
     }
   }
   play.addEventListener('click', () => {
+    if (!objectUrl && work.track) return playLibrary(work.id);
     if (media.paused) startPlayback();
     else media.pause();
   }, { signal });
@@ -189,12 +465,25 @@ export function mountMediaPlayer(win, signal) {
     sync();
   }, { signal });
   timeline.addEventListener('input', () => { media.currentTime = Number(timeline.value); }, { signal });
-  find('[data-media="volume"]').addEventListener('input', event => { media.volume = Number(event.target.value); }, { signal });
+  const mute = find('[data-media="mute"]');
+  mute.addEventListener('click', () => { media.muted = !media.muted; }, { signal });
+  media.addEventListener('volumechange', () => {
+    mute.setAttribute('aria-pressed', String(media.muted));
+    mute.title = media.muted ? 'Rétablir le son' : 'Muet';
+  }, { signal });
+  find('[data-media="volume"]').addEventListener('input', event => {
+    media.volume = Number(event.target.value);
+    media.muted = false;
+  }, { signal });
 
   media.addEventListener('loadedmetadata', () => {
     const hasVideo = media.videoWidth > 0;
+    if (!objectUrl) return;
     media.hidden = !hasVideo;
     placeholder.hidden = hasVideo;
+    if (!queue[queueIndex]?.item && Number.isFinite(media.duration)) {
+      info.querySelector('p').textContent = filename + ' · ' + formatTime(media.duration);
+    }
   }, { signal });
   for (const event of ['loadedmetadata', 'durationchange', 'timeupdate', 'play', 'pause', 'ended']) {
     media.addEventListener(event, sync, { signal });
@@ -206,51 +495,4 @@ export function mountMediaPlayer(win, signal) {
   }, { signal });
   signal.addEventListener('abort', clearMedia, { once: true });
 
-  const normalize = value => value.toLocaleLowerCase('fr').normalize('NFD').replace(/\p{Diacritic}/gu, '');
-  function filterLibrary() {
-    const query = normalize(searchLibrary.value.trim());
-    let hasResults = false;
-    for (const row of content.querySelectorAll('[data-category]')) {
-      const work = library.find(item => item.id === row.dataset.libraryWork);
-      row.hidden = Boolean(category.value && row.dataset.category !== category.value)
-        || !normalize(`${work.title} ${work.creator}`).includes(query);
-      hasResults ||= !row.hidden;
-    }
-    emptyLibrary.hidden = hasResults;
-    if (selectedButton?.closest('li').hidden) closeSheet();
-  }
-  category.addEventListener('change', filterLibrary, { signal });
-  searchLibrary.addEventListener('input', filterLibrary, { signal });
-
-  find('.wmp-list').addEventListener('click', event => {
-    const button = event.target.closest('[data-work]');
-    if (!button) return;
-    const work = library.find(item => item.id === button.dataset.work);
-    selectedButton?.setAttribute('aria-expanded', 'false');
-    selectedButton = button;
-    button.setAttribute('aria-expanded', 'true');
-    sheet.innerHTML = `<button type="button" class="wmp-sheet-close">Retour à la médiathèque</button>
-      <h3 tabindex="-1">${work.title}</h3>
-      <p>${work.creator} · ${work.year} · ${work.category}</p>
-      <figure class="wmp-sheet-photo">
-        <img src="${work.photo.src}" alt="${work.photo.caption}">
-        <figcaption>${work.photo.caption} · <a href="${work.photo.source}" target="_blank" rel="noopener noreferrer">${work.photo.credit}</a>
-        · <a href="${work.photo.licenseUrl}" target="_blank" rel="noopener noreferrer">${work.photo.license}</a> · Image redimensionnée</figcaption>
-      </figure>
-      <h4>Contexte</h4><p>${work.context}</p>
-      <h4>Piste d’analyse</h4><p>${work.analysis}</p>
-      <p><a href="${work.source}" target="_blank" rel="noopener noreferrer">${work.sourceLabel} ↗</a></p>`;
-    sheet.hidden = false;
-    sheet.querySelector('h3').focus();
-  }, { signal });
-  function closeSheet(restoreFocus = false) {
-    sheet.hidden = true;
-    selectedButton.setAttribute('aria-expanded', 'false');
-    if (!restoreFocus) return;
-    if (selectedButton.closest('li').hidden) category.focus();
-    else selectedButton.focus();
-  }
-  sheet.addEventListener('click', event => {
-    if (event.target.closest('.wmp-sheet-close')) closeSheet(true);
-  }, { signal });
 }
