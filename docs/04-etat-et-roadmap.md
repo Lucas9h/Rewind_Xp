@@ -1,5 +1,42 @@
 # 04 — État réel, vérifications et roadmap
 
+### Installation des skills locaux — 17 décembre 2026
+
+Cinq skills présents dans `.agents/skills` : explain-interface, build-design,
+better-accessibility, rewind-experience et rewind-browser-check. Validation
+structurelle réussie pour chacun avec le script `quick_validate.py` du skill
+système skill-creator et PyYAML installé dans un dossier temporaire, hors des
+dépendances applicatives. Les ressources des trois skills importés et leur
+licence MIT sont conservées. Cette validation ne constitue pas un essai de
+leurs comportements sur un chantier réel.
+
+Le fichier `.codex/config.toml` est syntaxiquement valide et configure
+l'exclusion locale de design-taste-frontend et image-to-code. Leur disparition
+du catalogue après rechargement reste à vérifier. Aucun plugin installé ou
+supprimé, aucun fichier applicatif modifié. Voir [l'inventaire](../.agents/OUTILS.md).
+
+### Analyse pour le choix des outils — 17 décembre 2026
+
+Inspection du dépôt au commit `692dfa3`, de la documentation de conception,
+des modules de session et de fenêtres, et de la planche comparative
+Google Earth / Photoshop du 3 décembre. La V1 utilise des modules JavaScript
+natifs et un serveur Node local. Les données de plusieurs applications sont
+déjà séparées de leur interface. La planche est une référence historique,
+pas une capture du rendu actuel.
+
+Vérification reproductible : `node --test v1/desktop/windows.test.mjs` :
+**3 tests réussis sur 3** (focus, réduction et libération des ressources).
+Ces tests ne valident pas les parcours navigateur, le rendu des applications
+ni les exports Photoshop. Aucun nouveau contrôle interactif effectué lors
+de cette analyse. Les PDF des briefs n'ont pas pu être réextraits dans
+l'environnement Python disponible (module `pypdf` absent).
+
+Pistes **PROPOSÉES**, sans installation ni décision de conception : renforcer
+les parcours de non-régression dans le navigateur, formaliser la comparaison
+aux captures historiques et préparer un protocole de test de découverte
+culturelle. Les recommandations de plugins et skills ne changent ni la stack,
+ni les arbitrages narratifs, ni le retrait de DeviantArt validé le 11 décembre.
+
 ### Démarrage local — 11 décembre 2026
 
 La branche `main` locale correspond à `main` sur GitHub (`b6e01b4`).

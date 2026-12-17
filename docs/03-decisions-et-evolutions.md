@@ -1,5 +1,18 @@
 # 03 — Journal des décisions et des évolutions
 
+## 17 décembre 2026 — Sélection des skills du projet
+
+- **VALIDÉ.** Le responsable autorise le tri des outils et l'installation des
+  compléments jugés nécessaires. Installer localement explain-interface,
+  build-design et better-accessibility, adaptés aux références historiques,
+  et ajouter rewind-experience et rewind-browser-check pour les parcours
+  pédagogiques et les vérifications navigateur.
+- Configurer l'exclusion locale de design-taste-frontend et image-to-code,
+  dont les prescriptions entrent en conflit avec le projet. Préserver les
+  installations personnelles et les plugins partagés. Aucun changement de
+  stack ni arbitrage de scénario n'est impliqué. Inventaire dans
+  [la sélection des outils](../.agents/OUTILS.md).
+
 **Synthèse établie le 18/11/2026 à partir des échanges de conception.**  
 Objectif : empêcher les retours en arrière involontaires et expliquer *pourquoi* certains choix ont été faits.
 

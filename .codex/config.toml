@@ -1,0 +1,8 @@
+# Sélection locale Rewind XP. Aucun réglage personnel n'est modifié.
+[[skills.config]]
+name = "design-taste-frontend"
+enabled = false
+
+[[skills.config]]
+name = "image-to-code"
+enabled = false
