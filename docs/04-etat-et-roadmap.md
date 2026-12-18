@@ -1044,3 +1044,109 @@ Le kit XP contient 289 fichiers mais pas de jeu de transport WMP complet. SVG lo
 ### 17 décembre 2026 — Visuels carrés fournis
 
 Six originaux déplacés sans réencodage (SHA-256 vérifiés). Serveur V1 : AVIF pour The Wire. Navigateur intégré : six images décodées et contrôlées dans le tableau (64 × 64, six lignes visibles sur 442 px), vignettes 120 × 120. Now Playing : Discovery carré au centre, dans la fiche et dans la barre de lecture. Les anciens crédits Commons ne concernent pas ces nouveaux visuels ; leur provenance reste à documenter.
+
+### 18 décembre 2026 — Volet et notation du lecteur Windows Media
+
+Vérifié dans Chrome à 890, 740 et 620 px de largeur de fenêtre. Ouvrir
+Media Guide conserve le volet de navigation visible et sa commande permet
+toujours de le masquer et de le réafficher. Dans la médiathèque, une note
+de 3 sur 5 remplit trois étoiles en gris. Un second clic sur la même note
+rétablit les cinq contours.
+
+Le bandeau de lecture occupe toute la largeur intérieure, avec des courbes
+latérales autour des commandes. La navigation, la médiathèque et la barre de
+progression partagent le même retrait. Dans Chrome, vérifier ces alignements
+et l’accès à Lecture et au volume en redimensionnant la fenêtre à 890, 740,
+620 et 410 px.
+Le tracé du bandeau court désormais d’un bord à l’autre, avec un contour
+ouvert qui évite les deux raccords verticaux. Les contrôles d’alignement et
+d’accès aux commandes ont été rejoués dans Chrome aux mêmes largeurs.
+La durée reste entière quand le titre est tronqué. Vérifié dans Chrome avec
+« Harder, Better, Faster, Stronger » et « 0:00 / 3:42 » aux quatre largeurs
+ci-dessus. Les marges latérales et les côtés du bandeau partagent la même
+teinte sombre.
+Les marges et le bandeau utilisent le même dégradé violet, plus clair en haut.
+Dans Chrome, aux quatre largeurs ci-dessus, les commandes compactes restent
+accessibles et la durée ne chevauche pas les commandes avec un titre long.
+Le fond du lecteur se prolonge derrière le bandeau transparent, avec un seul
+dégradé pour toute la surface. Dans Chrome, à 410, 620, 740 et 890 px, la barre
+des commandes tient entièrement dans la partie plate entre les courbes.
+Le contour courbe est désormais centré sur les commandes et suit leur largeur.
+À ces quatre largeurs, Chrome confirme que le tracé s’arrête avant les marges
+et que la durée et les commandes restent accessibles.
+Les raccords du contour ont été adoucis. Les contrôles de centrage,
+d’alignement et d’accès aux commandes passent aux quatre largeurs testées.
+Le tracé a été élargi de 12 px. Son centrage et l’accès aux commandes ont été
+revérifiés dans Chrome de 410 à 890 px.
+D’après la capture fournie, le bloc de commandes occupe environ 44 % de la
+largeur du lecteur en fenêtre standard et le contour mesure 56 px de haut.
+Les proportions et l’accès aux commandes ont été contrôlés dans Chrome,
+avec la variante compacte à 410 px.
+Lecture/Pause est centré indépendamment des deux groupes de commandes.
+Chrome confirme le centrage, l’ordre des boutons et la place du titre et
+de la durée de 410 à 890 px. La lecture effective n’a pas été retestée.
+La capsule présente un relief ombré et les icônes sont réparties dans leurs
+deux groupes. Le centrage et l’accès aux commandes ont été revérifiés dans
+Chrome de 410 à 890 px.
+Le bandeau reprend le reflet mauve, le fond presque noir et le liseré violet
+de la capture fournie. Les contrôles de disposition et d’accès aux commandes
+passent toujours dans Chrome de 410 à 890 px.
+Après ajustement des couleurs du lecteur, la capture Chrome à 890 px montre
+le reflet mauve, la transition vers le noir et le dégradé bleu du bouton
+Lecture. Le centrage et l’accès aux commandes ont été revérifiés de 410 à 890 px.
+Dans Chrome à 410, 620, 740 et 890 px, les sept icônes de lecture sont
+centrées horizontalement dans leurs boutons et alignées sur l’axe médian
+de la capsule, à moins d’un demi-pixel près.
+Aux quatre largeurs, le séparateur est à égale distance des icônes Répéter
+et Arrêt, avec un écart mesuré inférieur à 0,1 px dans Chrome.
+Les boutons Précédent et Suivant ont des icônes de 20 × 12 px et 9 px de
+marge interne de chaque côté en fenêtre standard. Centrage revérifié dans
+Chrome à 410, 620, 740 et 890 px.
+Précédent et Suivant rejoignent le disque Lecture/Pause. Raccord contrôlé
+sur capture à 890 px et centrage vérifié aux quatre largeurs dans Chrome.
+Le trait bleu suit le volume du lecteur. Vérifié dans Chrome à 0, 50 et
+100 % en comparant la largeur du trait et le volume du média.
+Le contour est élargi de 8 px par côté en fenêtre standard et de 6 px en
+mode compact. Centrage vérifié dans Chrome de 410 à 890 px et espacement
+contrôlé sur la capture à 890 px.
+Les pistes de temps et de volume mesurent 4 px et le trait bleu du volume
+2 px. Contrôle dans Chrome du rendu et du réglage à 0, 50 et 100 %.
+À mi-hauteur, l’écart entre les courbes et la capsule a doublé à 620, 740 et
+890 px (Chrome, tolérance de 1 px). À 410 px, le tracé compact garde une
+marge positive de chaque côté.
+
+### 18 décembre 2026 — Boutons des fenêtres
+
+Dans Chrome, ouvrir le lecteur Windows Media, survoler et presser Agrandir,
+restaurer, réduire, rouvrir depuis la barre des tâches et fermer. Les effets
+de luminosité et les transitions de fenêtre ont été vérifiés. Les trois tests
+de `node --test v1/desktop/windows.test.mjs` passent.
+Les titres passent en graisse normale à 12 px et les icônes du kit XP à
+15 px avec une ombre légère. Rendu contrôlé sur capture Chrome du lecteur
+Windows Media. Les trois tests du gestionnaire de fenêtres passent.
+
+### 18 décembre 2026 — Compteur du lecteur
+
+Dans Chrome, lancer le cinquième média, déplacer le curseur à 65 secondes
+puis arrêter. Le bandeau affiche uniquement le temps écoulé, de 0:00 à
+0:01 en lecture puis 1:05 et enfin 0:00.
+Le titre du bandeau se tronque plus tôt en disposition horizontale. Dans
+Chrome à 740 et 890 px, avec le titre d’Amélie et le compteur à 0:04, il
+reste au moins 10 px avant la courbe à mi-hauteur.
+Depuis Media Guide, lancer le cinquième média puis passer au suivant. Dans
+Chrome, la fiche reste visible sans la file de lecture. La lecture, le passage
+à 1:05 et l’arrêt fonctionnent.
+Dans Chrome, la fiche du Guide commence par le titre de l’œuvre. Le retour
+à la liste via l’onglet Médiathèque a été vérifié.
+Les six fiches du Guide présentent un contexte et une analyse. Dans Chrome,
+sélectionner chaque ligne et vérifier le titre et les deux rubriques. La fiche
+Amélie renvoie à l’analyse du groupe sur Figma (diapositives 56 et 57).
+Dans Chrome, sélectionner successivement les six œuvres du Media Guide.
+Chaque fiche affiche Contexte, Analyse et Importance culturelle, dans cet
+ordre. La rubrique d’Amélie reprend la diapositive 57 du groupe.
+Durée cinéma d’Amélie vérifiée dans Chrome. La colonne Durée et le lien
+vers la fiche UGC du Guide affichent 2 h 03.
+
+**18 décembre 2026 — VALIDÉ par le responsable du projet.** Le chantier
+d’interface et de fonctionnement du lecteur Windows Media est terminé pour
+la V1. Les révisions à venir portent sur les médias et les contenus éditoriaux.

@@ -120,11 +120,10 @@ comparaison de versions et la navigation dans une discothèque numérique.
 - Privilégier une présentation **lecteur + fiches explicatives indépendantes** pour préserver la lisibilité des analyses.
 - Reprendre l'esthétique et les contrôles de l'application d'époque d'après les captures fournies.
 
-### À DÉFINIR
-
-- Œuvres sélectionnées et organisation entre cinéma, séries et musique.
-- Nature du média réellement lisible ou simulé selon les droits, assets disponibles et objectifs pédagogiques. Ne pas prévoir automatiquement des contenus protégés en lecture.
-- Placement des fiches, transitions et comportements des commandes du lecteur.
+**18 décembre 2026 — VALIDÉ.** La version actuelle du lecteur fait référence
+pour l’interface, la navigation, les commandes de lecture et les fiches du
+Media Guide. Les prochaines modifications prévues concernent uniquement les
+contenus de la médiathèque et des fiches.
 
 ## 6. Périmètre des sujets de groupe
 

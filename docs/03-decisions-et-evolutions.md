@@ -166,3 +166,9 @@ Pour chaque nouvelle décision, ajouter : `DATE — STATUT — Objet : décision
   dans Photoshop. Utiliser les commandes Arrêter et Redémarrer de Démarrer
   pour recommencer. Appliquer ce principe au futur parcours lorsque ses
   étapes seront définies.
+
+## 18 décembre 2026 — Validation du lecteur Windows Media
+
+- **VALIDÉ.** Le responsable du projet juge l’application aboutie après les
+  ajustements de l’interface et des commandes. Conserver cette version comme
+  référence pour la V1. Seuls les contenus restent à faire évoluer.

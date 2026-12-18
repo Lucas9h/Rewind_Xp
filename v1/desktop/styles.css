@@ -80,13 +80,95 @@ html,body{height:100%;overflow:hidden}body{background:#194799;-webkit-font-smoot
 .xp-titlebar{height:29px;min-height:29px;display:flex;align-items:center;padding:2px 3px 2px 4px;gap:5px;background:var(--xp-window-title-background);border-radius:5px 5px 0 0;position:relative;color:#fff;touch-action:none;user-select:none;cursor:move}
 .xp-titlebar:after{position:absolute;content:"";height:1px;left:5px;right:5px;top:1px;background:linear-gradient(to right,#adccff,transparent)}
 .xp-window.maximized .xp-titlebar{border-radius:0}
-.window-icon{height:16px;width:16px;object-fit:contain;flex:none}.window-title{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:bold;color:white;text-shadow:1px 1px 1px #153f8f}
+.window-icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px #10376180);
+}
+.window-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: 400 12px/16px Tahoma, Arial, sans-serif;
+  color: white;
+  text-shadow: 1px 1px 1px #153f8f;
+}
 .window-controls{display:flex;align-items:center;gap:2px;margin-right:2px;flex:none}
-.window-control{width:21px;height:21px;border-radius:4px;display:grid;place-items:center;color:white;border:1px solid white;box-shadow:inset 1px 1px 2px rgba(255,255,255,.6),inset -2px -2px 3px rgba(0,34,123,.65);background:linear-gradient(135deg,#6ba0fb,#1f69d5 35%,#1854c5 100%);padding:0;position:relative;font:bold 14px Tahoma;text-shadow:1px 1px #0c3d9a}
-.window-control:hover{filter:brightness(1.18)}.window-control.close{background:linear-gradient(135deg,#f8a188 0%,#e96c4b 40%,#e34924 100%);box-shadow:inset 1px 1px 2px #ffc2a5,inset -2px -2px 3px #b22a0b;font:bold 18px Arial}
-.window-control.min::after{content:"";position:absolute;bottom:5px;left:5px;width:9px;border-bottom:3px solid white;filter:drop-shadow(1px 1px 0 #1f4ab6)}
-.window-control.max::after{content:"";width:10px;height:9px;border:2px solid white;border-top-width:3px;filter:drop-shadow(1px 1px 0 #1d3ca0)}
-.window-control.restore::after{content:"";width:9px;height:8px;border:2px solid white;box-shadow:2px -2px 0 -1px #1456cb,3px -3px 0 0 #fff}
+.window-control {
+  --control-light: #93c9fa;
+  --control-base: #386db5;
+  --control-edge: #204e92;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border: 1px solid var(--control-edge);
+  border-radius: 4px;
+  color: white;
+  background: linear-gradient(var(--control-light), var(--control-base) 58%, var(--control-edge));
+  box-shadow: inset 0 0 0 1px #ffffff65, inset 0 1px 3px #ffffff80, 0 1px 1px #092f6766;
+}
+.window-control.close {
+  --control-light: #ffb795;
+  --control-base: #e56038;
+  --control-edge: #a83117;
+  font-size: 0;
+}
+.window-control::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  filter: drop-shadow(0 1px 1px #102f5155);
+}
+.window-control.min::after {
+  left: 4px;
+  bottom: 4px;
+  width: 8px;
+  height: 3px;
+  background: currentColor;
+}
+.window-control.max::after {
+  width: 11px;
+  height: 11px;
+  border: 1px solid currentColor;
+  border-top-width: 3px;
+}
+.window-control.restore::before,
+.window-control.restore::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  left: 4px;
+  bottom: 4px;
+  border: 1px solid currentColor;
+  border-top-width: 2px;
+  background: var(--control-base);
+}
+.window-control.restore::before { left: 7px; bottom: 7px; }
+.window-control.close::after {
+  width: 12px;
+  height: 12px;
+  background:
+    linear-gradient(45deg, transparent 43%, currentColor 45% 55%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, currentColor 45% 55%, transparent 57%);
+}
+.xp-window.inactive .window-control:not(:hover) { opacity: .65; }
+.window-control:hover {
+  filter: brightness(1.16);
+  box-shadow: inset 0 0 3px #fff, 0 0 3px #bde8ff;
+}
+.window-control:active {
+  filter: brightness(.9);
+  box-shadow: inset 1px 2px 3px #0006, 0 1px #ffffff55;
+}
+.window-control:active::after { translate: 1px 1px; }
 .xp-window-content{background:white;min-height:0;flex:1;overflow:hidden;position:relative;display:flex;flex-direction:column}
 .xp-statusbar{height:23px;min-height:23px;border-top:1px solid #aaa;background:#ece9d8;color:#333;display:flex;align-items:center;padding:0 5px;gap:15px;font-size:11px}
 .xp-statusbar span+span{border-left:1px solid #b5b0a0;padding-left:7px}

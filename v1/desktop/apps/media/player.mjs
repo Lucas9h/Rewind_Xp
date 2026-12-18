@@ -40,8 +40,9 @@ export function mountMediaPlayer(win, signal) {
   const filters = { cinema:'Cinéma', series:'Séries', music:'Musique' };
   const btn = (key, label) => `<button data-action="${key}" aria-label="${label}" title="${label}">${key === 'open' ? label : pictogram(key)}</button>`;
   const ratings = new Map();
+  const starIcon = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 10 5.7 14.6 6.3 11.3 9.5 12.1 14.1 8 11.9 3.9 14.1 4.7 9.5 1.4 6.3 6 5.7Z"/></svg>';
   const stars = work => `<span class="wmp-stars" data-id="${work.id}">${[1,2,3,4,5].map(n =>
-    `<button data-score="${n}" aria-label="Noter ${work.title} : ${n} sur 5" title="${n} / 5">☆</button>`).join('')}</span>`;
+    `<button type="button" data-score="${n}" aria-pressed="false" aria-label="Noter ${work.title} : ${n} sur 5" title="${n} / 5">${starIcon}</button>`).join('')}</span>`;
   content.innerHTML = `<div class="wmp-player">
     <header class="wmp-header">
       ${Object.keys(menus).map(name=>`<button data-menu="${name}" aria-expanded="false">${name}</button>`).join('')}
@@ -61,7 +62,8 @@ export function mountMediaPlayer(win, signal) {
             <canvas aria-hidden="true"></canvas>
           </div>
         </div>
-        <aside class="wmp-queue"><div class="wmp-info"></div><h3>File de lecture</h3><ol></ol>
+        <aside class="wmp-queue"><div class="wmp-info"></div>
+          <section class="wmp-track-list" hidden><h3>File de lecture</h3><ol></ol></section>
           ${btn('open','Ouvrir des fichiers…')}
         </aside>
       </section>
@@ -93,16 +95,24 @@ export function mountMediaPlayer(win, signal) {
         <div class="wmp-timeline"><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Position de lecture" disabled></div>
         <div class="wmp-current"><img alt=""><span class="wmp-status" role="status"></span><span class="wmp-time"></span></div>
         <div class="wmp-transport">
-          ${btn('shuffle','Lecture aléatoire')}${btn('repeat','Répéter la liste')}
-            <button type="button" data-media="previous" aria-label="Fichier précédent" title="Fichier précédent" disabled>${pictogram('previous')}</button>
-            <button type="button" data-media="play" aria-label="Lire" title="Lire" disabled>${pictogram('play')}</button>
+          <svg class="wmp-control-curve" viewBox="0 0 360 52" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 3C28 3 28 49 47 49H313C332 49 332 3 358 3"/>
+          </svg>
+          <div class="wmp-transport-side wmp-transport-before">
+            ${btn('shuffle','Lecture aléatoire')}${btn('repeat','Répéter la liste')}
+            <span class="wmp-control-divider" aria-hidden="true"></span>
             <button type="button" data-media="stop" aria-label="Arrêter" title="Arrêter" disabled>${pictogram('stop')}</button>
+            <button type="button" data-media="previous" aria-label="Fichier précédent" title="Fichier précédent" disabled>${pictogram('previous')}</button>
+          </div>
+          <button type="button" data-media="play" aria-label="Lire" title="Lire" disabled>${pictogram('play')}</button>
+          <div class="wmp-transport-side">
             <button type="button" data-media="next" aria-label="Fichier suivant" title="Fichier suivant" disabled>${pictogram('next')}</button>
             <button type="button" data-media="mute" aria-label="Muet" title="Muet" aria-pressed="false">
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 6h3l4-4v12l-4-4H1z"/><path stroke="currentColor" fill="none" d="M10 5q3 3 0 6m2-8q5 5 0 10"/></svg>
             </button>
             <label><input type="range" min="0" max="1" value="1" step="0.05" data-media="volume" aria-label="Volume"></label>
           </div>
+        </div>
         <div class="wmp-right">${btn('panel','Volet de détails')}${btn('full','Plein écran')}</div>
       </div>
     </div>
@@ -143,7 +153,7 @@ export function mountMediaPlayer(win, signal) {
     for (const group of player.querySelectorAll('.wmp-stars')) {
       const score = ratings.get(group.dataset.id) || 0;
       for (const button of group.children) {
-        button.textContent = +button.dataset.score <= score ? '★' : '☆';
+        button.toggleAttribute('data-filled', +button.dataset.score <= score);
         button.setAttribute('aria-pressed', String(+button.dataset.score === score));
       }
     }
@@ -158,7 +168,9 @@ export function mountMediaPlayer(win, signal) {
       </figure>
       ${work.duration ? `<p>Durée : <a href="${work.durationSource}" target="_blank" rel="noopener noreferrer">${work.duration}</a></p>` : ''}
       <h4>Contexte</h4><p>${work.context}</p>
-      <h4>Piste d’analyse</h4><p>${work.analysis}</p>
+      <h4>Analyse</h4><p>${work.analysis}</p>
+      <h4>Importance culturelle</h4><p>${work.culturalImportance}</p>
+      ${work.groupAnalysis ? `<p><a href="${work.groupAnalysis}" target="_blank" rel="noopener noreferrer">Analyse du groupe · Figma, diapos 56 et 57</a></p>` : ''}
       <p><a href="${work.source}" target="_blank" rel="noopener noreferrer">${work.sourceLabel} ↗</a></p>`;
   }
   function refreshInfo() {
@@ -208,7 +220,7 @@ export function mountMediaPlayer(win, signal) {
   }
   function openSheet(item) {
     work = item;
-    sheet.innerHTML = `<button class="wmp-sheet-close" data-action="panel">Retour à la médiathèque</button>${details(work)}`;
+    sheet.innerHTML = details(work);
     sheet.hidden = false;
     sheet.scrollTop = 0;
     if (!objectUrl) refreshInfo();
@@ -238,6 +250,7 @@ export function mountMediaPlayer(win, signal) {
       case 'open': input.click(); break;
       case 'clear':
         clearMedia(); queue = []; queueIndex = -1; queueList.replaceChildren();
+        find('.wmp-track-list').hidden = true;
         media.hidden = true; placeholder.hidden = false; refreshInfo(); sync(); break;
       case 'full':
         if (document.fullscreenElement) document.exitFullscreen();
@@ -367,7 +380,7 @@ export function mountMediaPlayer(win, signal) {
     timeline.max = duration;
     timeline.value = media.currentTime;
     timeline.style.setProperty('--played', (duration ? media.currentTime/duration*100 : 0)+'%');
-    time.textContent = !objectUrl ? (work.duration || "—") : `${formatTime(media.currentTime)} / ${formatTime(duration)}`;
+    time.textContent = formatTime(media.currentTime);
   }
 
   function clearMedia() {
@@ -413,6 +426,7 @@ export function mountMediaPlayer(win, signal) {
 
   function setQueue(items, index, autoplay) {
     queue = items;
+    find('.wmp-track-list').hidden = player.dataset.mode === 'guide' && Boolean(items[index]?.item);
     queueList.replaceChildren(...queue.map((file, index) => {
       const row = document.createElement('li');
       const button = document.createElement('button');
@@ -471,8 +485,10 @@ export function mountMediaPlayer(win, signal) {
     mute.setAttribute('aria-pressed', String(media.muted));
     mute.title = media.muted ? 'Rétablir le son' : 'Muet';
   }, { signal });
-  find('[data-media="volume"]').addEventListener('input', event => {
-    media.volume = Number(event.target.value);
+  const volume = find('[data-media="volume"]');
+  volume.addEventListener('input', () => {
+    media.volume = volume.valueAsNumber;
+    volume.style.setProperty('--volume', `${volume.valueAsNumber * 100}%`);
     media.muted = false;
   }, { signal });
 
