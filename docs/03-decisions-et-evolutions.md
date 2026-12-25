@@ -196,3 +196,13 @@ Conserver le cadre XP partagé et les aménagements de navigation du projet.
 Le délai et la présentation précise restent ajustables.
 
 **25 décembre 2026 — VALIDÉ.** Afficher le lancement de Photoshop sur le bureau avant de créer sa fenêtre et son bouton de barre des tâches afin de laisser le bureau visible.
+
+## 25 décembre 2026 — Pointeurs Windows XP
+
+**VALIDÉ.** Harmoniser les curseurs du bureau et des applications avec Windows XP, notamment pendant le démarrage de Photoshop et le redimensionnement des fenêtres. Conserver un repli natif pour les curseurs spécialisés sans équivalent fourni.
+
+**25 décembre 2026 — VALIDÉ.** Permettre le zoom et le déplacement du plan de travail Photoshop pour examiner les études sans modifier les calques.
+
+**25 décembre 2026 — VALIDÉ.** Remplacer les trois palettes supérieures de Photoshop par un onglet Informations afin de rendre le contenu du chapitre Graphisme du groupe directement accessible à côté de chaque visuel. Conserver Layers en dessous.
+
+**25 décembre 2026 — VALIDÉ.** Le responsable valide le design actuel de Photoshop pour la V1 après intégration de la palette Informations. Conserver cette interface comme référence jusqu’à nouvelle décision. Le contenu et l’expérience restent à valider séparément.

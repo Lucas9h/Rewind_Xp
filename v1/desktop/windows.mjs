@@ -97,6 +97,41 @@ export function createWindowManager({ layer, taskbarItems, iconMarkup, escapeHtm
     focus(win.id);
   }
 
+  function attachResizeHandles(win) {
+    const { el, resources } = win;
+    for (const edge of ['n', 's', 'e', 'w', 'nw', 'ne', 'se', 'sw']) {
+      const handle = document.createElement('div');
+      handle.className = 'xp-resize';
+      handle.dataset.edge = edge;
+      handle.setAttribute('aria-hidden', 'true');
+      el.append(handle);
+      handle.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || !event.isPrimary || win.maximized) return;
+        event.preventDefault();
+        handle.setPointerCapture(event.pointerId);
+        const x = el.offsetLeft, y = el.offsetTop;
+        const w = el.offsetWidth, h = el.offsetHeight;
+        function resize(pointer) {
+          if (pointer.pointerId !== event.pointerId || win.maximized) return;
+          const dx = pointer.clientX - event.clientX, dy = pointer.clientY - event.clientY;
+          if (edge.includes('e')) el.style.width = Math.max(0, Math.min(layer.clientWidth - x, w + dx)) + 'px';
+          if (edge.includes('s')) el.style.height = Math.max(0, Math.min(layer.clientHeight - y, h + dy)) + 'px';
+          // Laisser le CSS appliquer les tailles minimales avant de repositionner.
+          if (edge.includes('w')) {
+            el.style.width = Math.max(0, Math.min(w + x, w - dx)) + 'px';
+            el.style.left = x + w - el.offsetWidth + 'px';
+          }
+          if (edge.includes('n')) {
+            el.style.height = Math.max(0, Math.min(h + y, h - dy)) + 'px';
+            el.style.top = y + h - el.offsetHeight + 'px';
+          }
+        }
+        handle.addEventListener('pointermove', resize);
+        handle.addEventListener('lostpointercapture', () => handle.removeEventListener('pointermove', resize), {once: true});
+      }, {signal: resources.signal});
+    }
+  }
+
   function open(id, app) {
     if (windows.has(id)) {
       focus(id);
@@ -123,6 +158,7 @@ export function createWindowManager({ layer, taskbarItems, iconMarkup, escapeHtm
     const resources = new AbortController();
     const win = { id, el, tab, resources, minimized: false, maximized: false };
     windows.set(id, win);
+    attachResizeHandles(win);
     layer.appendChild(el);
     taskbarItems.appendChild(tab);
     fitPosition(el);

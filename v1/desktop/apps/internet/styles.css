@@ -99,7 +99,7 @@
 .rewind-ie-history { flex: 0 0 min(170px, 30%); min-width: 0; overflow: auto; padding: 8px; border-right: 1px solid #aebed6; background: #f0f4fa; }
 .rewind-ie-history[hidden] { display: none; }
 .rewind-ie-history ol { margin: 6px 0; padding: 0; list-style: none; }
-.rewind-ie-history button { width: 100%; padding: 4px; background: transparent; border: 0; color: #173a72; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.rewind-ie-history button { width: 100%; padding: 4px; background: transparent; border: 0; color: #173a72; text-align: left; overflow-wrap: anywhere; cursor: var(--cursor-pointer); }
 .rewind-ie-history button:hover, .rewind-ie-history button[aria-current] { background: #d3e4fc; }
 
 .market-archive {
@@ -149,7 +149,7 @@
   color: var(--market-link);
   font: inherit;
   text-decoration: underline;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .market-tabs { display: flex; gap: 2px; }
 .market-tabs :is(a, button) {
@@ -164,7 +164,7 @@
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .market-tabs :is(a, button):hover, .market-tabs [aria-expanded="true"] { background: var(--market-pale); }
 .market-navigation-info {
@@ -200,7 +200,7 @@
   font: bold 12px/1.25 Arial, sans-serif;
   text-decoration: underline;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .market-side-box :is(a, button):hover, .market-side-box [aria-pressed="true"] { background: var(--market-pale); }
 
@@ -248,7 +248,7 @@
 .market-search input { flex: 1; width: 100%; }
 .market-search select { max-width: 100%; }
 .market-search :is(input, select, button), .market-results-bar select { min-width: 0; min-height: 23px; font: inherit; }
-.market-search button { padding-inline: 8px; font-size: 12px; cursor: pointer; }
+.market-search button { padding-inline: 8px; font-size: 12px; cursor: var(--cursor-pointer); }
 .market-smart-search { grid-column: 1; justify-self: end; max-width: 100%; }
 .market-smart-search summary {
   list-style: none;
@@ -256,7 +256,7 @@
   font-size: 11px;
   text-align: right;
   text-decoration: underline;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .market-smart-search summary::-webkit-details-marker { display: none; }
 .market-smart-search label { margin-top: 4px; font-size: 12px; }
@@ -285,7 +285,7 @@
   background: #d7e9ff;
   color: #15215b;
   font: bold 10px/1.05 Arial, sans-serif;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .market-live-help { display: flex; align-items: center; gap: 5px; }
 .market-live-help > button {
@@ -295,7 +295,7 @@
   background: linear-gradient(#fff9d6, #ffe48e);
   color: #272014;
   font: bold 12px/1 Arial, sans-serif;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .market-live-help > button::before {
   display: inline-grid;
@@ -316,7 +316,7 @@
   font: 9px/1.2 Arial, sans-serif;
   text-align: left;
   text-decoration: underline;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .market-new-users .market-navigation-info { flex: 1 0 100%; }
 
@@ -363,7 +363,7 @@
   color: var(--market-link);
   font: inherit;
   text-decoration: underline;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .market-footer-date { margin: 18px 0; }
 .market-footer-notice { max-width: 480px; margin: 12px auto 0; line-height: 1.25; }
@@ -414,9 +414,9 @@
 .market-gallery figure { margin: 0; }
 .market-gallery figcaption { margin-top: 5px; color: #4a5264; font-size: 11px; }
 .market-gallery-controls { display: flex; justify-content: center; align-items: center; gap: 8px; padding-top: 6px; }
-.market-gallery-controls button { min-width: 28px; min-height: 26px; cursor: pointer; }
+.market-gallery-controls button { min-width: 28px; min-height: 26px; cursor: var(--cursor-pointer); }
 .market-gallery-thumbnails { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
-.market-gallery-thumbnails button { width: 58px; min-width: 0; border: 1px solid #aeb8cc; padding: 2px; background: white; cursor: pointer; }
+.market-gallery-thumbnails button { width: 58px; min-width: 0; border: 1px solid #aeb8cc; padding: 2px; background: white; cursor: var(--cursor-pointer); }
 .market-gallery-thumbnails button[aria-pressed="true"] { border-color: #244a9a; box-shadow: 0 0 0 1px #244a9a; }
 .market-description h2 { margin-top: 12px; border: 1px solid var(--market-rule); }
 .market-description p { margin: 8px 7px; }
@@ -534,7 +534,7 @@
   font: 17px/1 var(--font-console);
   letter-spacing: .035em;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .font-themes button[data-font-theme="Science-fiction"] {
@@ -619,7 +619,7 @@
   font: bold 10px/1.3 Arial, sans-serif;
   text-decoration: underline;
   text-transform: uppercase;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .font-theme-index button::before { content: "[" / ""; margin-inline-end: 3px; }
 .font-theme-index button::after { content: "]" / ""; margin-inline-start: 3px; }
@@ -841,7 +841,7 @@
 .cg-bookmark p{padding:0 13px;margin:6px 0 13px;font:11px/1.5 Arial;color:#566c83;flex:1}
 .cg-bookmark-category{padding:0 13px 12px;font:bold 9px Arial;letter-spacing:1px;color:#8da0b4}
 .cg-bookmark-actions{display:flex;gap:1px;background:#d6e3f1;border-top:1px solid #d6e3f1}
-.cg-bookmark-actions button{height:30px;border:0;background:linear-gradient(#f8fbff,#e8f1fc);color:#1b5b9b;font:bold 10px Arial;cursor:pointer}
+.cg-bookmark-actions button{height:30px;border:0;background:linear-gradient(#f8fbff,#e8f1fc);color:#1b5b9b;font:bold 10px Arial;cursor:var(--cursor-pointer)}
 .cg-bookmark-actions button:first-child{display:flex;align-items:center;justify-content:space-between;flex:1;padding:0 12px}.cg-bookmark-actions button:last-child{width:32px;font-size:18px}
 .cg-bookmark-actions button:hover{background:#d2e8ff}
 .cg-footer{display:flex;gap:12px;justify-content:space-between;padding:13px 28px;border-top:1px solid #dbe4ef;color:#8399ad;font:9px Arial;letter-spacing:1px}
@@ -849,7 +849,7 @@
 
 /* Historic MonoBook layout */
 .wiki-monobook{--wiki-link:#002bb8;display:flex;min-height:100%;background:#f6f6f6;color:#000;font:12px/1.55 Arial,Helvetica,sans-serif;position:relative}
-.wiki-monobook a{color:var(--wiki-link);text-decoration:none;cursor:pointer}
+.wiki-monobook a{color:var(--wiki-link);text-decoration:none;cursor:var(--cursor-pointer)}
 .wiki-monobook a:hover{text-decoration:underline}
 .wiki-monobook a:visited{color:#5a3696}
 .wiki-sidebar{width:154px;flex:none;padding:0 7px 15px 5px;align-self:stretch;overflow:visible}
@@ -1244,7 +1244,7 @@
 }
 
 .rewind-wiki-figure summary {
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   color: var(--wiki-link);
 }
 
@@ -1361,7 +1361,7 @@
   border: 1px solid transparent;
   background: transparent;
   color: inherit;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .ie7-tab .ie7-tab-close { flex: none; margin: 0; padding: 0 2px; color: #355273; }
 .ie7-tab .ie7-tab-close:hover { background: #d7e6f8; border-color: #9ab5d2; }
@@ -1372,7 +1372,7 @@
   flex: none;
   align-self: end;
   margin-inline: 3px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .ie-image-zoom {
@@ -1414,7 +1414,7 @@
   align-self: stretch;
   color: #214f79;
   background: linear-gradient(#fff, #dce9f7);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .rewind-ie-go:hover { background: #c3d9ef; }
 .rewind-wiki-device { width: min(100%, 220px); }

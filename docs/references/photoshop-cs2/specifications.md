@@ -22,3 +22,7 @@ Depuis tools/visual, lancer npm run compare puis npm run viewer. La capture
 attend la fin du lancement. Avec la V1 sur 4174, node smoke.mjs contrôle aussi
 le démarrage. Les anciennes mesures à 1 270 × 918 correspondent à une autre
 référence et ne sont pas directement comparables.
+
+Pour la palette Layers, privilégier la [capture 08](adobe-photoshop-6-0-08.png)
+à partir de (810, 478). L’onglet Channels de la capture 07 reste accessible.
+Les pictogrammes de palette utilisent la capture 08 à sa taille native.

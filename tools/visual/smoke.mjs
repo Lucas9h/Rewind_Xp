@@ -41,6 +41,8 @@ try {
     await app.locator('.ps-selection').waitFor();
     await page.keyboard.press('Escape');
     await app.locator('.ps-selection').waitFor({state:'hidden'});
+    await app.locator('.ps-layer-settings').waitFor();
+    await click('[data-view="channels"]');
     await app.locator('.ps-separations').waitFor();
     await click('[data-view="layers"]');
     for (const tool of ['zoom','sample','hand','move']) {
@@ -50,16 +52,34 @@ try {
       if (tool === 'sample') await click('[data-ps="sample-centre"]');
     }
     await click('[data-ps-document="1"]');
+    const opacity = app.locator('[data-ps="opacity"]');
+    assert.equal(await opacity.isDisabled(), true);
+    await click('.ps-padlock');
+    await click('[data-ps="opacity-toggle"]');
+    await opacity.press('ArrowLeft');
+    assert.equal(await opacity.inputValue(), '99');
+    await opacity.press('ArrowRight');
+    await opacity.press('Escape');
+    assert.equal(await opacity.isVisible(), false);
+    await click('[data-ps="position-lock"]');
+    await click('[data-ps="position-lock"]');
     await click('[data-ps="lock"]');
+    assert.equal(await opacity.isDisabled(), true);
+    await click('.ps-layer-menu summary');
+    await click('[data-ps="toggle-layer"]');
+    assert.equal(await app.locator('[data-visible]').isChecked(), false);
+    await click('[data-visible]');
+    assert.equal(await app.locator('[data-visible]').isChecked(), true);
+    await command('Window', 'palette-history');
     await click('.ps-module-history button[aria-expanded="true"]');
     assert.equal(await app.locator('#ps-body-history').isVisible(), false);
     await click('.ps-module-history button[aria-expanded="false"]');
     await click('.ps-module-history .ps-palette-controls button:last-child');
     await command('Window', 'palette-history');
     await app.locator('#ps-body-history').waitFor();
-    await command('Window', 'notes');
+    await command('Window', 'palette-notes');
     await app.locator('#ps-notes').waitFor();
-    await click('[data-ps="close-notes"]');
+    assert.equal(await app.locator('.ps-module-layers').isVisible(), true);
     const dimensions = await app.locator('.ps-paper canvas').evaluate(c => [c.width,c.height]);
     for (const id of ['export','web-export']) {
       const [download] = await Promise.all([page.waitForEvent('download'),command('File',id)]);

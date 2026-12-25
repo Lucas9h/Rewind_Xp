@@ -5,7 +5,7 @@
 }
 
 [hidden] { display: none !important; }
-button { color: inherit; font: inherit; cursor: pointer; }
+button { color: inherit; font: inherit; cursor: var(--cursor-pointer); }
 button:focus-visible { outline: 3px solid var(--color-focus-dark); outline-offset: 4px; }
 h1:focus { outline: none; }
 

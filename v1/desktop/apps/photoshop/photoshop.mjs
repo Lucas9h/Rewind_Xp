@@ -36,8 +36,9 @@ function renderToolbox() {
   }).join('');
 }
 
+const zoomSteps = [5, 10, 12.5, 25, 33.3, 50, 66.7, 75, 100, 150, 200, 300, 400, 600, 800, 1200, 1600];
 const zoomOptions = '<option value="">Ajusté</option>' +
-  [50, 75, 100, 150, 200].map(value => `<option value="${value}">${value} %</option>`).join('');
+  zoomSteps.map(value => `<option value="${value}">${value} %</option>`).join('');
 const menus = {
   File: [
     'New…', 'Open…', 'Browse…', 'Open As…', 'Open Recent', null,
@@ -88,12 +89,12 @@ const menus = {
   ],
   Window: [
     'Arrange', 'Workspace', null, 'Actions', 'Animation', 'Brushes', 'Channels', 'Character',
-    ['Color', 'palette-colour', 'aria-pressed="true"'], 'Histogram',
-    ['History', 'palette-history', 'aria-pressed="true"'], 'Info', 'Layer Comps',
+    ['Color', 'palette-colour', 'aria-pressed="false"'], 'Histogram',
+    ['History', 'palette-history', 'aria-pressed="false"'], 'Info', 'Layer Comps',
     ['Layers', 'palette-layers', 'aria-pressed="true"'],
-    ['Navigator', 'palette-navigator', 'aria-pressed="true"'],
+    ['Navigator', 'palette-navigator', 'aria-pressed="false"'],
     'Options', 'Paragraph', 'Paths', 'Styles', 'Swatches', 'Tool Presets', 'Tools',
-    null, ['Notes d’analyse', 'notes', 'aria-expanded="false" aria-controls="ps-notes"'],
+    null, ['Informations', 'palette-notes', 'aria-pressed="true" aria-controls="ps-notes"'],
   ],
   Help: [
     'Photoshop Help…', 'Welcome Screen…', 'About Photoshop…', 'About Plug-In',
@@ -116,7 +117,7 @@ const makeDocument = () => {
     )),
     order: available,
     selected: 'poster',
-    guide: false, zoom: '', undo: [], redo: [],
+    guide: false, zoom: '', pan: { x: 0, y: 0 }, undo: [], redo: [],
   };
 };
 const documents = references.map(makeDocument);
@@ -167,7 +168,7 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
         <button type="button" data-ps="zoom-in" aria-label="Agrandir le zoom" title="Agrandir le zoom">+</button>
         <label>Zoom <select data-ps="tool-zoom">${zoomOptions}</select></label>
       </div>
-      <button type="button" data-ps-options="hand" data-ps="reset-pan" hidden>Revenir à l’origine</button>
+      <button type="button" data-ps-options="hand" data-ps="reset-pan" hidden>Recentrer</button>
       <button type="button" data-ps-options="sample" data-ps="sample-centre" hidden>Prélever au centre</button>
     </div>
     <div class="ps-workspace">
@@ -188,12 +189,31 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
             return `<button type="button" data-ps-document="${index}" aria-pressed="false" title="${title}">${reference.title}</button>`;
           }).join('')}
         </nav>
-        <section class="ps-stage" aria-label="Plan de travail">
+        <section class="ps-stage" aria-label="Plan de travail" title="Molette : zoom · Espace + glisser : déplacer la vue">
           <div class="ps-paper"><div class="ps-image"><span class="ps-selection" hidden></span><canvas width="1" height="1" tabindex="0" aria-label="Toile. Les flèches déplacent le calque sélectionné avec l’outil Déplacement." aria-describedby="ps-help"></canvas></div></div>
         </section>
       </div>
       <aside class="ps-panel" aria-label="Palettes">
-        <section class="ps-module ps-module-navigator">
+        <section id="ps-notes" class="ps-module ps-module-notes">
+          <h2 id="ps-heading-notes"><span>Informations</span></h2>
+          <div class="ps-module-content" role="region" aria-labelledby="ps-heading-notes" tabindex="0">
+            <p class="ps-notes-title"></p>
+            <p class="ps-notes-identification"></p>
+            <h3>Contexte</h3>
+            <p class="ps-notes-context"></p>
+            <h3>Analyse graphique</h3>
+            <p class="ps-notes-copy"></p>
+            <h3>Importance culturelle</h3>
+            <p class="ps-notes-importance"></p>
+            <div class="ps-notes-details"></div>
+            <h3>Crédits</h3>
+            <p class="ps-reference-caption"></p>
+            <p class="ps-reference-rights"></p>
+            <p><a class="ps-reference-source" target="_blank" rel="noopener noreferrer">Voir la fiche sur Figma</a><br>
+              <a href="https://www.figma.com/slides/pjvv2S8lnBPgXyRvkfRoib?node-id=18-3993" target="_blank" rel="noopener noreferrer">Sources et crédits du chapitre</a></p>
+          </div>
+        </section>
+        <section class="ps-module ps-module-navigator" hidden>
           <h2 id="ps-heading-navigator"><span>Navigateur</span><small>Info</small></h2>
           <div class="ps-module-content" role="region" aria-labelledby="ps-heading-navigator" tabindex="0">
             <div class="ps-preview">
@@ -202,7 +222,7 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
             <label class="ps-navigator-controls">Zoom <select data-ps="zoom">${zoomOptions}</select></label>
           </div>
         </section>
-        <section class="ps-module ps-module-colour">
+        <section class="ps-module ps-module-colour" hidden>
           <h2 id="ps-heading-colour"><span>Couleur</span><small>Nuancier</small><small>Styles</small></h2>
           <div class="ps-module-content" role="region" aria-labelledby="ps-heading-colour" tabindex="0">
             <div class="ps-colour">
@@ -213,63 +233,72 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
             </div>
           </div>
         </section>
-        <section class="ps-module ps-module-history">
+        <section class="ps-module ps-module-history" hidden>
           <h2 id="ps-heading-history"><span>Historique</span><small>Actions</small></h2>
           <div class="ps-module-content" role="region" aria-labelledby="ps-heading-history" tabindex="0">
             <ol class="ps-history" aria-label="Dernières modifications"></ol>
           </div>
         </section>
         <section class="ps-module ps-module-layers">
-          <h2 id="ps-heading-layers"><button type="button" data-view="layers" aria-pressed="false">Calques</button><button type="button" data-view="channels" aria-pressed="true">Couches</button><small>Tracés</small></h2>
+          <h2 id="ps-heading-layers">
+            <button type="button" data-view="layers" aria-pressed="true">Layers</button><button type="button" data-view="channels" aria-pressed="false">Channels</button><button type="button" disabled title="Tracés indisponibles">Paths</button>
+          </h2>
+          <details class="ps-layer-menu">
+            <summary title="Options de la palette" aria-label="Options de la palette"></summary>
+            <div class="ps-menu-dropdown">
+              <button type="button" data-ps="toggle-layer">Masquer le calque</button>
+              <button type="button" data-ps="toggle-lock">Déverrouiller</button>
+              <hr>
+              <button type="button" data-ps="raise">Monter le calque</button>
+              <button type="button" data-ps="lower">Descendre le calque</button>
+            </div>
+          </details>
           <div class="ps-module-content" role="region" aria-labelledby="ps-heading-layers" tabindex="0">
-            <div class="ps-separations">
+            <div class="ps-separations" hidden>
               ${['RVB','Rouge','Vert','Bleu'].map(name => `<div><canvas width="32" height="32" aria-hidden="true"></canvas>${name}</div>`).join('')}
             </div>
-            <div class="ps-layer-settings" hidden>
-            <label class="ps-opacity"><span>Opacité</span><input type="range" min="0" max="100" step="1" value="100" data-ps="opacity"><output>100 %</output></label>
-            <div class="ps-layer-actions">
-              <label><input type="checkbox" data-ps="lock"> Verrouiller</label>
-              <button type="button" data-ps="raise" aria-label="Monter le calque" title="Monter le calque">↑</button>
-              <button type="button" data-ps="lower" aria-label="Descendre le calque" title="Descendre le calque">↓</button>
+            <div class="ps-layer-settings">
+              <div class="ps-blending">
+                <select disabled aria-label="Mode de fusion"><option>Normal</option></select>
+                <div class="ps-opacity">
+                  <span>Opacity:</span>
+                  <button type="button" data-ps="opacity-toggle" aria-label="Régler l’opacité" aria-expanded="false"><output>100 %</output></button>
+                  <input hidden aria-label="Opacité du calque" type="range" min="0" max="100" step="1" value="100" data-ps="opacity">
+                </div>
+              </div>
+              <div class="ps-layer-actions">Lock:
+                <label title="Pixels transparents · indisponible"><input type="checkbox" aria-label="Pixels transparents" disabled checked></label>
+                <label title="Pixels de l’image · indisponible"><input type="checkbox" aria-label="Pixels de l’image" disabled></label>
+                <label title="Verrouiller la position"><input type="checkbox" data-ps="position-lock" aria-label="Verrouiller la position"></label>
+                <label title="Tout verrouiller ou déverrouiller"><input type="checkbox" data-ps="lock" aria-label="Verrouillage complet"></label>
+              </div>
+              <fieldset aria-label="Sélection et visibilité">
+                ${[...layers].reverse().map(layer => `<div class="ps-layer-row" data-ps-layer-row="${layer.id}">
+                  <label><input type="checkbox" data-visible="${layer.id}" checked aria-label="Afficher le calque ${layer.name}"><span class="ps-eye" aria-hidden="true"></span></label>
+                  <span class="ps-brush" aria-hidden="true"></span>
+                  <label><input type="radio" name="ps-layer" value="${layer.id}"><canvas class="ps-layer-chip" width="32" height="26" aria-hidden="true"></canvas><span class="ps-layer-name">${layer.name}</span></label>
+                  <button type="button" class="ps-padlock" aria-label="Déverrouiller le calque" title="Déverrouiller le calque"></button>
+                </div>`).join('')}
+              </fieldset>
+              <div class="ps-layer-footer">
+                ${['Effets', 'Masque', 'Groupe', 'Réglage', 'Nouveau calque', 'Corbeille'].map((name, i) =>
+                  `<button type="button" disabled aria-label="${name}" title="${name} · indisponible" style="--sprite-x:-${833 + i * 28}px"></button>`).join('')}
+              </div>
             </div>
-            <fieldset aria-label="Sélection et visibilité">
-              ${[...layers].reverse().map(layer => `<div class="ps-layer-row" data-ps-layer-row="${layer.id}">
-                <label><input type="checkbox" data-visible="${layer.id}" checked aria-label="Afficher le calque ${layer.name}"><span class="ps-eye" aria-hidden="true"></span></label>
-                <label><input type="radio" name="ps-layer" value="${layer.id}"><canvas class="ps-layer-chip ps-chip-${layer.id}" width="40" height="38" aria-hidden="true"></canvas> ${layer.name}</label>
-              </div>`).join('')}
-            </fieldset>
-            </div>
-          </div>
-        </section>
-        <section id="ps-notes" class="ps-module ps-module-notes" hidden>
-          <h2 id="ps-heading-notes"><span>Notes d’analyse</span></h2>
-          <div class="ps-module-content" role="region" aria-labelledby="ps-heading-notes" tabindex="0">
-            <p><strong class="ps-notes-title"></strong><br>Années 2000 · Planche d’étude</p>
-            <p class="ps-notes-identification"></p>
-            <h3>Contexte</h3>
-            <p class="ps-notes-context"></p>
-            <h3>Analyse graphique</h3>
-            <p class="ps-notes-copy"></p>
-            <h3>Importance</h3>
-            <p class="ps-notes-importance"></p>
-            <div class="ps-notes-details"></div>
-            <h3>Crédits</h3>
-            <p class="ps-reference-caption"></p>
-            <p class="ps-reference-rights"></p>
-            <p><a class="ps-reference-source" target="_blank" rel="noopener noreferrer">Planche dans la présentation du groupe</a><br>
-              <a href="https://www.figma.com/slides/pjvv2S8lnBPgXyRvkfRoib?node-id=18-3993" target="_blank" rel="noopener noreferrer">Sources et crédits du chapitre</a></p>
-            <button type="button" data-ps="close-notes">Fermer les notes</button>
           </div>
         </section>
       </aside>
     </div>
-    <p class="ps-status"><span class="ps-scale"></span><span class="ps-progress"></span><span id="ps-help"></span><span class="ps-message" role="status"></span></p>
+    <p class="ps-status"><button type="button" class="ps-scale" title="Ajuster et recentrer la vue" aria-label="Ajuster et recentrer la vue"></button><span class="ps-progress"></span><span id="ps-help"></span><span class="ps-message" role="status"></span></p>
   </div>`;
 
   const find = selector => content.querySelector(selector);
   const canvas = find('.ps-paper canvas');
   const ctx = canvas.getContext('2d');
   const stage = find('.ps-stage');
+  const paper = find('.ps-paper');
+  let spaceHeld = false;
+  let panDrag;
   const toolSelect = find('[data-ps="tool-select"]');
   const toolButtons = [...content.querySelectorAll('[data-ps-tool]')];
   const navigator = find('.ps-navigator').getContext('2d');
@@ -278,6 +307,11 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
   const layerInputs = [...content.querySelectorAll('input[name="ps-layer"]')];
   const grid = find('[data-ps="grid"]');
   const opacity = find('[data-ps="opacity"]');
+  const opacityToggle = find('[data-ps="opacity-toggle"]');
+  const layerMenu = find('.ps-layer-menu');
+  const toggleLock = find('[data-ps="toggle-lock"]');
+  const toggleLayer = find('[data-ps="toggle-layer"]');
+  const positionLock = find('[data-ps="position-lock"]');
   const opacityValue = find('.ps-opacity output');
   const zoom = find('[data-ps="zoom"]');
   const toolZoom = find('[data-ps="tool-zoom"]');
@@ -289,7 +323,7 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
   const documentMeta = win.el.querySelector('.window-title');
 
   const channels = [...content.querySelectorAll('.ps-channels meter')];
-  const menuElements = [...content.querySelectorAll('.ps-menu')];
+  const menuElements = [...content.querySelectorAll('.ps-menu, .ps-layer-menu')];
   const undoButtons = [find('[data-ps="undo"]'), find('[data-ps="step-backward"]')];
   const redoButton = find('[data-ps="redo"]');
   const historyList = find('.ps-history');
@@ -299,7 +333,6 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
   const raise = find('[data-ps="raise"]');
   const lower = find('[data-ps="lower"]');
   const exportButtons = [find('[data-ps="export"]'), find('[data-ps="web-export"]')];
-  const notesButton = find('[data-ps="notes"]');
   const notes = find('#ps-notes');
   const activeDocument = () => documents[documentIndex];
   const artworks = Object.fromEntries(layers.map(({ id }) => {
@@ -341,10 +374,10 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
     navigator.canvas.width = Math.max(1, Math.round(canvas.width * previewScale));
     navigator.canvas.height = Math.max(1, Math.round(canvas.height * previewScale));
     navigator.canvas.style.setProperty('--ps-preview-width', `${navigator.canvas.width * 2 / 3}px`);
-    find('.ps-paper').style.setProperty('--ps-image-ratio', ratio);
+    paper.style.setProperty('--ps-image-ratio', ratio);
     const dimensions = loaded ? `${canvas.width} × ${canvas.height} px · ` : '';
     find('.ps-progress').textContent = `${dimensions}${visited.size} / ${documents.length} documents consultés`;
-    setZoom();
+    renderView();
 
     const visual = artworks.poster;
     visual.canvas.width = canvas.width;
@@ -396,19 +429,42 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
     viewportOutline.style.width = `${mini.width * (right - left)}px`;
     viewportOutline.style.height = `${mini.height * (bottom - top)}px`;
   }
-  stage.addEventListener('scroll', updateViewport, { signal });
-  const resize = new ResizeObserver(updateViewport);
+  // Chaque document garde sa vue, indépendamment des coordonnées des calques.
+  function panTo(x, y) {
+    if (!stage.clientWidth || !stage.clientHeight) return;
+    const limitX = (stage.clientWidth + paper.offsetWidth) / 2 - Math.min(42, paper.offsetWidth / 2);
+    const limitY = (stage.clientHeight + paper.offsetHeight) / 2 - Math.min(42, paper.offsetHeight / 2);
+    const pan = activeDocument().pan;
+    pan.x = Math.min(limitX, Math.max(-limitX, x));
+    pan.y = Math.min(limitY, Math.max(-limitY, y));
+    paper.style.translate = `${pan.x}px ${pan.y}px`;
+    updateViewport();
+  }
+  function positionPaper() {
+    const {x, y} = activeDocument().pan;
+    panTo(x, y);
+  }
+  const resize = new ResizeObserver(positionPaper);
   resize.observe(stage);
   resize.observe(canvas);
+  resize.observe(navigator.canvas);
   signal.addEventListener('abort', () => resize.disconnect(), { once: true });
-  navigator.canvas.addEventListener('click', event => {
+  function navigate(event) {
     const box = navigator.canvas.getBoundingClientRect();
     const rect = canvas.getBoundingClientRect();
-    const view = stage.getBoundingClientRect();
-    stage.scrollBy(
-      rect.left - view.left + rect.width * (event.clientX - box.left) / box.width - stage.clientWidth / 2,
-      rect.top - view.top + rect.height * (event.clientY - box.top) / box.height - stage.clientHeight / 2,
+    const fraction = value => Math.min(1, Math.max(0, value));
+    panTo(
+      (.5 - fraction((event.clientX - box.left) / box.width)) * rect.width,
+      (.5 - fraction((event.clientY - box.top) / box.height)) * rect.height
     );
+  }
+  navigator.canvas.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    navigator.canvas.setPointerCapture(event.pointerId);
+    navigate(event);
+  }, { signal });
+  navigator.canvas.addEventListener('pointermove', event => {
+    if (navigator.canvas.hasPointerCapture(event.pointerId)) navigate(event);
   }, { signal });
 
   const separations = find('.ps-separations');
@@ -434,6 +490,7 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
       for (const item of views) item.setAttribute('aria-pressed', String(item === tab));
       separations.hidden = tab.dataset.view !== 'channels';
       find('.ps-layer-settings').hidden = !separations.hidden;
+      showOpacity(false);
       drawChannels();
     }, { signal });
   }
@@ -466,7 +523,18 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
     opacity.value = Math.round(layer.opacity * 100);
     opacityValue.value = `${opacity.value} %`;
     lock.checked = layer.locked;
-    opacity.disabled = layer.locked;
+    positionLock.disabled = layer.locked;
+    find('.ps-layer-actions input').checked = layer.locked;
+    positionLock.checked = layer.locked || !!layer.positionLocked;
+    opacity.disabled = opacityToggle.disabled = layer.locked;
+    toggleLock.textContent = layer.locked ? 'Déverrouiller' : 'Verrouiller';
+    toggleLayer.textContent = layer.visible ? 'Masquer le calque' : 'Afficher le calque';
+    for (const row of layerRows) {
+      const current = state.layers[row.dataset.psLayerRow];
+      row.querySelector('.ps-padlock').hidden = !current?.locked;
+      row.querySelector('.ps-layer-name').textContent = current?.locked ? 'Background' : 'Image';
+    }
+    showOpacity(false);
     raise.disabled = layer.locked || position === state.order.length - 1;
     lower.disabled = layer.locked || position === 0;
     for (const input of layerInputs) input.checked = input.value === id;
@@ -536,9 +604,9 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
     showColour([0, 0, 0]);
     syncLayers();
     grid.setAttribute('aria-pressed', String(activeDocument().guide));
-    zoom.value = activeDocument().zoom;
 
     const reference = references[index];
+    notes.querySelector('.ps-module-content').scrollTop = 0;
     find('.ps-notes-title').textContent = reference.title;
     find('.ps-notes-identification').textContent = reference.identification;
     find('.ps-notes-context').textContent = reference.context;
@@ -560,7 +628,6 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
     }));
     status.textContent = '';
     prepareLayers();
-    stage.scrollTo(0, 0);
     draw();
   }
   function updateDocumentMeta() {
@@ -570,14 +637,50 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
     documentMeta.textContent = `Adobe Photoshop - [${title} @ ${scale ? scale + ' %' : 'Ajusté'} (${layer.name}, RVB)]`;
     documentMeta.title = documentMeta.textContent;
   }
-  function setZoom() {
-    find('.ps-scale').textContent = zoom.value ? zoom.value + ' %' : 'Ajusté';
-    activeDocument().zoom = zoom.value;
-    toolZoom.value = zoom.value;
+  function renderView() {
+    const value = activeDocument().zoom;
+    const label = value ? value + ' %' : 'Ajusté';
+    find('.ps-scale').textContent = label;
+    for (const select of [zoom, toolZoom]) {
+      select.querySelector('[data-custom]')?.remove();
+      if (value && !zoomSteps.includes(Number(value))) {
+        const option = new Option(label, value);
+        option.dataset.custom = '';
+        select.add(option, [...select.options].find(item => Number(item.value) > Number(value)) ?? null);
+      }
+      select.value = value;
+    }
     updateDocumentMeta();
-    find('.ps-paper').style.width = zoom.value ? `${canvas.width * Number(zoom.value) / 100 + 10}px` : '';
-    updateViewport();
+    paper.style.width = value ? `${canvas.width * Number(value) / 100 + 10}px` : '';
+    positionPaper();
   }
+  function setZoom(value, pointer) {
+    const state = activeDocument();
+    const before = canvas.getBoundingClientRect();
+    const view = stage.getBoundingClientRect();
+    const x = pointer?.clientX ?? view.left + view.width / 2;
+    const y = pointer?.clientY ?? view.top + view.height / 2;
+    state.zoom = String(value);
+    if (!value) state.pan = {x: 0, y: 0};
+    renderView();
+    if (!value || !before.width || !before.height) return;
+    // Garder le même pixel du document sous le pointeur, y compris au dézoom.
+    const after = canvas.getBoundingClientRect();
+    panTo(state.pan.x + x - after.left - (x - before.left) * after.width / before.width,
+          state.pan.y + y - after.top - (y - before.top) * after.height / before.height);
+  }
+  function currentZoom() {
+    return canvas.getBoundingClientRect().width * 100 / canvas.width;
+  }
+  stage.addEventListener('wheel', event => {
+    event.preventDefault();
+    if (!event.deltaY || drag || panDrag || canvas.width <= 1) return;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? stage.clientHeight : 1;
+    const delta = Math.max(-180, Math.min(180, event.deltaY * unit));
+    const next = currentZoom() * Math.exp(-delta * (event.ctrlKey ? .009 : .002));
+    setZoom(Math.max(zoomSteps[0], Math.min(zoomSteps.at(-1), Math.round(next * 100) / 100)), event);
+  }, { passive: false, signal });
+  find('.ps-scale').addEventListener('click', () => setZoom(''), { signal });
   for (const button of documentButtons) {
     button.addEventListener('click', () => showDocument(Number(button.dataset.psDocument)), { signal });
   }
@@ -594,16 +697,30 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
     draw();
     closeMenu(grid.closest('.ps-menu'), true);
   }, { signal });
-  zoom.addEventListener('change', setZoom, { signal });
-  toolZoom.addEventListener('change', () => {
-    zoom.value = toolZoom.value;
-    setZoom();
-  }, { signal });
+  for (const select of [zoom, toolZoom]) {
+    select.addEventListener('change', () => setZoom(select.value), { signal });
+  }
   find('[data-ps="zoom-out"]').addEventListener('click', () => stepZoom(-1), { signal });
   find('[data-ps="zoom-in"]').addEventListener('click', () => stepZoom(1), { signal });
-  find('[data-ps="reset-pan"]').addEventListener('click', () => stage.scrollTo(0, 0), { signal });
+  find('[data-ps="reset-pan"]').addEventListener('click', () => panTo(0, 0), { signal });
   find('[data-ps="sample-centre"]').addEventListener('click', () => {
     sampleColour({ x: canvas.width / 2, y: canvas.height / 2 });
+  }, { signal });
+  function showOpacity(open) {
+    opacity.hidden = !open;
+    opacityToggle.setAttribute('aria-expanded', String(open));
+    if (open) opacity.focus();
+  }
+  opacityToggle.addEventListener('click', () => showOpacity(opacity.hidden), { signal });
+  opacity.addEventListener('keydown', event => {
+    if (event.key === 'Escape' || event.key === 'Enter') {
+      event.stopPropagation();
+      showOpacity(false);
+      opacityToggle.focus();
+    }
+  }, { signal });
+  opacity.addEventListener('blur', event => {
+    if (event.relatedTarget !== opacityToggle) showOpacity(false);
   }, { signal });
   opacity.addEventListener('input', () => {
     const state = activeDocument();
@@ -620,6 +737,7 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
       const before = snapshot();
       activeDocument().layers[checkbox.dataset.visible].visible = checkbox.checked;
       record('Visibilité', before);
+      toggleLayer.textContent = checkbox.checked ? 'Masquer le calque' : 'Afficher le calque';
       draw();
     }, { signal });
   }
@@ -680,8 +798,43 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
     heightField.value = Math.round(h) + ' px';
   }
 
+  function holdSpace(held) {
+    spaceHeld = held;
+    stage.classList.toggle('ps-space', held);
+  }
+  document.addEventListener('keydown', event => {
+    if (event.code !== 'Space' || event.altKey || event.ctrlKey || event.metaKey ||
+        win.el.matches('.inactive, .minimized') || !win.el.matches(':hover, :focus-within') ||
+        event.target.closest('input, textarea, select, summary, [contenteditable]') ||
+        (event.target.closest('button') && !stage.matches(':hover'))) return;
+    event.preventDefault();
+    holdSpace(true);
+  }, { signal });
+  document.addEventListener('keyup', event => {
+    if (event.code === 'Space') holdSpace(false);
+  }, { signal });
+  window.addEventListener('blur', () => holdSpace(false), { signal });
+  stage.addEventListener('pointerdown', event => {
+    if (panDrag || drag || (event.button !== 1 && (event.button !== 0 ||
+        (!spaceHeld && tool !== 'hand' && event.target === canvas)))) return;
+    event.preventDefault();
+    event.stopPropagation();
+    canvas.focus({preventScroll: true});
+    stage.setPointerCapture(event.pointerId);
+    const {x, y} = activeDocument().pan;
+    panDrag = {id: event.pointerId, x: x - event.clientX, y: y - event.clientY};
+    stage.classList.add('ps-panning');
+  }, { capture: true, signal });
+  stage.addEventListener('pointermove', event => {
+    if (panDrag?.id === event.pointerId) panTo(panDrag.x + event.clientX, panDrag.y + event.clientY);
+  }, { signal });
+  stage.addEventListener('lostpointercapture', event => {
+    if (panDrag?.id !== event.pointerId) return;
+    panDrag = undefined;
+    stage.classList.remove('ps-panning');
+  }, { signal });
   canvas.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || drag) return;
+    if (event.button !== 0 || drag || panDrag) return;
     finishOpacity();
     if (tool === 'marquee') {
       clearSelection();
@@ -695,12 +848,7 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
       return;
     }
     if (tool === 'zoom') {
-      stepZoom(event.altKey ? -1 : 1);
-      return;
-    }
-    if (tool === 'hand') {
-      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop };
-      canvas.setPointerCapture(event.pointerId);
+      stepZoom(event.altKey ? -1 : 1, event);
       return;
     }
     if (autoSelect.checked) {
@@ -709,17 +857,13 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
     }
     const state = activeDocument();
     const layer = state.layers[state.selected];
-    if (!layer.visible || layer.locked) return;
+    if (!layer.visible || layer.locked || layer.positionLocked) return;
     drag = { id: event.pointerId, layer, before: snapshot(), x: event.clientX, y: event.clientY, left: layer.x, top: layer.y };
     canvas.setPointerCapture(event.pointerId);
   }, { signal });
   canvas.addEventListener('pointermove', event => {
     if (drag?.id !== event.pointerId) return;
     if (drag.start) return measureSelection(event);
-    if (!drag.layer) {
-      stage.scrollTo(drag.left + drag.x - event.clientX, drag.top + drag.y - event.clientY);
-      return;
-    }
     const bounds = canvas.getBoundingClientRect();
     drag.layer.x = drag.left + (event.clientX - drag.x) * canvas.width / bounds.width;
     drag.layer.y = drag.top + (event.clientY - drag.y) * canvas.height / bounds.height;
@@ -739,13 +883,14 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
     if (!offset) return;
     event.preventDefault();
     if (tool === 'hand') {
-      stage.scrollBy(offset[0] * 24, offset[1] * 24);
+      const {x, y} = activeDocument().pan;
+      panTo(x - offset[0] * 24, y - offset[1] * 24);
       return;
     }
     if (tool !== 'move') return;
     const state = activeDocument();
     const layer = state.layers[state.selected];
-    if (!layer.visible || layer.locked) return;
+    if (!layer.visible || layer.locked || layer.positionLocked) return;
     const step = event.shiftKey ? 10 : 1;
     endDrag();
     finishOpacity();
@@ -758,14 +903,6 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
   function closeMenu(menu, restoreFocus = false) {
     menu.open = false;
     if (restoreFocus) menu.querySelector('summary').focus();
-  }
-  function showNotes(open) {
-    notes.hidden = !open;
-    notesButton.setAttribute('aria-expanded', String(open));
-    if (open) {
-      notes.scrollIntoView({ block: 'nearest' });
-      find('[data-ps="close-notes"]').focus();
-    } else notesButton.closest('.ps-menu').querySelector('summary').focus();
   }
   function traverseHistory(backward) {
     endDrag();
@@ -788,6 +925,26 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
       closeMenu(button.closest('.ps-menu'), true);
     }, { signal });
   }
+  positionLock.addEventListener('change', () => {
+    endDrag();
+    record('Position', snapshot());
+    const state = activeDocument();
+    state.layers[state.selected].positionLocked = positionLock.checked;
+  }, { signal });
+  for (const row of layerRows) {
+    row.querySelector('.ps-padlock').addEventListener('click', () => {
+      selectLayer(row.dataset.psLayerRow);
+      lock.click();
+      lock.focus();
+    }, { signal });
+  }
+  toggleLock.addEventListener('click', () => lock.click(), { signal });
+  toggleLayer.addEventListener('click', () => {
+    visibleInputs.find(input => input.dataset.visible === activeDocument().selected)?.click();
+  }, { signal });
+  layerMenu.addEventListener('click', event => {
+    if (event.target.closest('button')) closeMenu(layerMenu, true);
+  }, { signal });
   lock.addEventListener('change', () => {
     endDrag();
     finishOpacity();
@@ -818,20 +975,18 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
     tool = id;
     const { hint } = tools[id];
     toolSelect.value = id;
+    toolSelect.title = tools[id].label + ' (' + tools[id].key + ')';
     toolIcon.style.cssText = find(`[data-ps-tool="${id}"] .ps-glyph`).style.cssText;
     help.textContent = hint;
     canvas.dataset.tool = id;
     for (const options of toolOptions) options.hidden = options.dataset.psOptions !== id;
     for (const button of toolButtons) button.setAttribute('aria-pressed', String(button.dataset.psTool === id));
   }
-  function stepZoom(direction) {
-    const options = [...zoom.options].slice(1).map(option => Number(option.value));
-    const current = zoom.value ? Number(zoom.value) : canvas.clientWidth * 100 / canvas.width;
-    const next = direction > 0 ? options.find(value => value > current + 1)
-      : options.findLast(value => value < current - 1);
-    if (next === undefined) return;
-    zoom.value = String(next);
-    setZoom();
+  function stepZoom(direction, pointer) {
+    const current = currentZoom();
+    const next = direction > 0 ? zoomSteps.find(value => value > current + .05)
+      : zoomSteps.findLast(value => value < current - .05);
+    if (next !== undefined) setZoom(next, pointer);
   }
   for (const button of toolButtons) button.addEventListener('click', () => selectTool(button.dataset.psTool), { signal });
   toolSelect.addEventListener('change', () => selectTool(toolSelect.value), { signal });
@@ -840,8 +995,8 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
   const viewCommands = {
     'view-zoom-in': () => stepZoom(1),
     'view-zoom-out': () => stepZoom(-1),
-    'fit-screen': () => { zoom.value = ''; setZoom(); },
-    'actual-pixels': () => { zoom.value = '100'; setZoom(); },
+    'fit-screen': () => setZoom(''),
+    'actual-pixels': () => setZoom(100),
   };
   for (const [command, run] of Object.entries(viewCommands)) {
     const button = find(`[data-ps="${command}"]`);
@@ -850,7 +1005,16 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
       closeMenu(button.closest('.ps-menu'), true);
     }, { signal });
   }
-  for (const name of ['colour', 'history', 'layers', 'navigator']) {
+  // Une seule palette au-dessus des calques. Window permet de retrouver les outils.
+  const upperPalettes = ['notes', 'colour', 'history', 'navigator'];
+  function showUpperPalette(active) {
+    for (const id of upperPalettes) {
+      find(`.ps-module-${id}`).hidden = id !== active;
+      find(`[data-ps="palette-${id}"]`).setAttribute('aria-pressed', String(id === active));
+    }
+    updateViewport();
+  }
+  for (const name of [...upperPalettes, 'layers']) {
     const button = find(`[data-ps="palette-${name}"]`);
     const palette = find(`.ps-module-${name}`);
     const heading = palette.querySelector('h2');
@@ -864,6 +1028,11 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
     heading.before(controls);
     const [collapse, close] = controls.children;
     function expand(open) {
+      if (name === 'layers') {
+        layerMenu.open = false;
+        layerMenu.hidden = !open;
+        showOpacity(false);
+      }
       body.hidden = !open;
       collapse.setAttribute('aria-expanded', String(open));
       collapse.title = (open ? 'Réduire' : 'Développer') + ' · ' + label;
@@ -873,8 +1042,12 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
     }
     collapse.addEventListener('click', () => expand(body.hidden), { signal });
     function togglePalette() {
-      palette.hidden = !palette.hidden;
-      button.setAttribute('aria-pressed', String(!palette.hidden));
+      if (name === 'layers') {
+        palette.hidden = !palette.hidden;
+        button.setAttribute('aria-pressed', String(!palette.hidden));
+      } else {
+        showUpperPalette(palette.hidden ? name : name === 'notes' ? null : 'notes');
+      }
       expand(true);
     }
     close.addEventListener('click', togglePalette, { signal });
@@ -916,12 +1089,6 @@ export function mountPhotoshop(win, signal, { initialDocument, onDocumentChange 
       if (match) selectTool(match);
     }
   }, { signal });
-  notesButton.addEventListener('click', () => {
-    closeMenu(notesButton.closest('.ps-menu'));
-    showNotes(notes.hidden);
-  }, { signal });
-  find('[data-ps="close-notes"]').addEventListener('click', () => showNotes(false), { signal });
-
   find('[data-ps="reset"]').addEventListener('click', () => {
     endDrag();
     finishOpacity();

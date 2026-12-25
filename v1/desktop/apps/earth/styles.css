@@ -38,7 +38,7 @@
 .ge-intro-text{display:block}
 .ge-meta-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 
-.ge-shell button { cursor: pointer; }
+.ge-shell button { cursor: var(--cursor-pointer); }
 .ge-sidebar { width: clamp(115px, 30%, 228px); }
 .ge-local-layers { height: auto; }
 .ge-load-status {
@@ -128,7 +128,7 @@
 .ge-local-sheet:not(.ge-sheet-expanded) { max-height: 45%; }
 .ge-map-controls [data-tool="home"] { border-color: #527294; }
 
-.ge-scene canvas.ge-over-place { cursor: pointer; }
+.ge-scene canvas.ge-over-place { cursor: var(--cursor-pointer); }
 
 .ge-hover-label {
   position: absolute;

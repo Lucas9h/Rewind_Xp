@@ -13,7 +13,7 @@ Les sites accessibles depuis Internet Explorer ont leur propre ligne pour pouvoi
 | Google Earth | 60 % | En cours | ✅ Validé | Vérifier les analyses architecturales, les images et les légendes des cinq lieux. |
 | eBay | 70 % | En cours | ✅ Validé | Confirmer la sélection des dix objets et rapprocher les fiches des recherches du groupe. |
 | Windows Media Player | 100 % ✅ Validé | En cours | ✅ Validé | Relire les six analyses et compléter les crédits des visuels. |
-| Adobe Photoshop | 50 % | En cours | À valider | Revoir les cinq études, les calques, le changement de document et les exports JPEG. |
+| Adobe Photoshop | 100 % ✅ Validé | En cours | À valider | Revoir les cinq études, les calques, le changement de document et les exports JPEG. |
 
 ### Comment valider une ligne
 
@@ -26,7 +26,7 @@ Les sites accessibles depuis Internet Explorer ont leur propre ligne pour pouvoi
 Lors de chaque validation explicite, mettre à jour la cellule, la prochaine revue et la date, puis consigner la décision dans le [journal](03-decisions-et-evolutions.md).
 Si une modification remet en cause une validation, rouvrir uniquement le critère concerné.
 
-Les estimations de design du 25 décembre remplacent les évaluations graphiques antérieures. Seul le design du lecteur est validé à 100 %. Les statuts du contenu et de l’expérience restent inchangés.
+Les estimations de design du 25 décembre remplacent les évaluations graphiques antérieures. Les designs de Windows Media Player et d’Adobe Photoshop sont validés à 100 % pour la V1. Les statuts du contenu et de l’expérience restent inchangés.
 
 ## Phase 2 — Finitions de l’expérience globale
 

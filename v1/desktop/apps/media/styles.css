@@ -96,8 +96,8 @@
 }
 
 .wmp-player :is(button,input) { font: inherit; }
-.wmp-player button { cursor: pointer; border: 1px solid transparent; background: transparent; color: inherit; }
-.wmp-player button:disabled { cursor: default; color: #98919f; }
+.wmp-player button { cursor: var(--cursor-pointer); border: 1px solid transparent; background: transparent; color: inherit; }
+.wmp-player button:disabled { cursor: var(--cursor-default); color: #98919f; }
 .wmp-header { background: #e2d5e7; }
 .wmp-header button { padding: 2px 8px; }
 .wmp-header button:hover, .wmp-categories button:hover { background: #d7eaff; border-color: #9ab9de; }
@@ -364,7 +364,7 @@
     grid-template-rows: minmax(0,1fr) minmax(54px,34%);
   }
 }
-.wmp-results tbody tr { cursor: pointer; user-select: none; }
+.wmp-results tbody tr { cursor: var(--cursor-pointer); user-select: none; }
 
 .wmp-symbol {
   vertical-align: middle;

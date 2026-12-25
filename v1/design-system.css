@@ -1,4 +1,10 @@
 :root {
+  --cursor-default: url("/assets/cursors/arrow.png") 10 10, default;
+  --cursor-pointer: url("/assets/cursors/link.png") 10 10, pointer;
+  --cursor-move: url("/assets/cursors/move.png") 10 10, move;
+  --cursor-crosshair: url("/assets/cursors/crosshair.png") 10 10, crosshair;
+  --cursor-wait: url("/assets/cursors/wait.png") 10 10, wait;
+  cursor: var(--cursor-default);
   --font-system: Tahoma, Verdana, sans-serif;
   --font-console: VT323, "Lucida Console", monospace;
   --color-screen-black: #000;
@@ -14,3 +20,10 @@ body { margin: 0; }
   from { opacity: 0.55; }
   to { opacity: 1; }
 }
+
+:where(button, select, input, textarea, summary) { cursor: var(--cursor-default); }
+:where(a[href], summary, input[type="button"], input[type="submit"]) { cursor: var(--cursor-pointer); }
+:where(textarea, input:not([type]), input:is([type="text"], [type="search"], [type="url"], [type="email"], [type="password"]), [contenteditable="true"]) {
+  cursor: url("/assets/cursors/text.png") 10 10, text;
+}
+:where(button, input, select, textarea):disabled { cursor: var(--cursor-default); }

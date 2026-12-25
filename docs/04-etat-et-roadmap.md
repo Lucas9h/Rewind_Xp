@@ -1202,3 +1202,53 @@ et les trois tests du comparateur passent. La validation graphique reste ouverte
 **25 décembre 2026 — Lancement différé.** Dans tools/visual, node smoke.mjs confirme à 1 270, 700 et 500 px que la fenêtre et le bouton Photoshop sont absents pendant le lancement, puis que l’application fonctionne. À 1 270 px, Échap annule le lancement et une restauration ne le rejoue pas. Les trois tests des fenêtres passent.
 
 **25 décembre 2026 — Raccourci Photoshop.** Dans Chrome sur /desktop/, contrôle visuel de l’icône Photoshop 6.0 de 48 × 48 px. Le double-clic affiche le lancement puis la fenêtre.
+
+### 25 décembre 2026 — Curseurs et redimensionnement
+
+Avec la V1 sur 4174, lancer `node cursors.mjs` puis `node smoke.mjs` depuis tools/visual.
+Chrome vérifie le décodage des 13 ressources, les états CSS du sablier et son
+repli fixe, l’usage des curseurs, les huit directions de redimensionnement
+et le retrait des poignées après agrandissement. Les scénarios Photoshop
+passent à 1 270, 700 et 500 px. Les trois tests windows.test.mjs passent.
+La vérification porte sur les styles calculés et les interactions, sans
+capture du pointeur physique du système. Aucun essai tactile ou Safari.
+
+### 25 décembre 2026 — Palette Layers
+
+La [capture 08](references/photoshop-cs2/adobe-photoshop-6-0-08.png) précise
+les détails de la palette Layers, ouverte par défaut. Les pictogrammes sont
+lus dans cette capture par la route layers.png. La miniature est celle de
+l’étude. Paths, le mode de fusion et les six commandes du bas restent désactivés.
+
+Depuis tools/visual, npm run compare puis node smoke.mjs avec le serveur V1.
+Chrome à 1 270, 700 et 500 px confirme la bascule Layers / Channels,
+le déverrouillage, l’opacité, le verrouillage de position, la visibilité
+par le menu et l’œil, et les deux exports. Les six tests unitaires passent.
+
+### 25 décembre 2026 — Navigation sur la toile
+
+Depuis tools/visual, avec la V1 sur 4174, node photoshop-view.mjs vérifie
+dans Chrome le zoom à la molette sous le pointeur, les déplacements avec
+Espace, bouton central et Main, le passage entre onglets, le recentrage,
+le zoom à 400 % et l’identité des pixels du canevas après manipulation.
+Node smoke.mjs passe aux trois largeurs, avec les deux exports JPEG.
+
+### 25 décembre 2026 — Hauteur des palettes Photoshop
+
+À 890 × 640, les palettes totalisaient 551 px pour 501 px disponibles.
+Après adaptation des hauteurs, la colonne reste fixe. Depuis tools/visual
+avec la V1 sur 4174, node palettes.mjs vérifie quatre formats de 700 × 560
+à 1 270 × 954, le défilement à la molette et les notes indépendantes.
+Les essais smoke.mjs et photoshop-view.mjs passent également.
+
+**25 décembre 2026 — Sélecteur d’outil Photoshop.** Dans Chrome à 500, 890 et 1 270 px, vérifier que le sélecteur fermé affiche le pictogramme Déplacement et une flèche sans texte tronqué. Avec le focus sur la liste, la touche M sélectionne Main.
+
+### 25 décembre 2026 — Fiches Graphisme intégrées dans Photoshop
+
+Les cinq présentations et analyses des diapositives 30 à 39 du
+[chapitre Graphisme](https://www.figma.com/slides/pjvv2S8lnBPgXyRvkfRoib?node-id=18-2913)
+correspondent aux titres, identifications, contextes, analyses, textes d’importance
+et légendes de references.mjs. Avec la V1 sur 4174, lancer depuis tools/visual
+node palettes.mjs pour vérifier les cinq fiches, leurs liens, le retour en haut
+et la position de Layers sur quatre formats. Les essais smoke.mjs et
+photoshop-view.mjs passent également, dont les anciennes palettes via Window.

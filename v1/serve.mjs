@@ -8,6 +8,7 @@ const host = '127.0.0.1';
 const port = Number(process.env.PORT ?? 4174);
 const iconFolder = '../public/assets/icons/Windows_XP - Icons_Kit/';
 const routes = new Map([
+  ['/desktop/apps/photoshop/layers.png', ['../docs/references/photoshop-cs2/adobe-photoshop-6-0-08.png', 'image/png']],
   ['/desktop/icons/Photoshop6.png', ['../docs/references/photoshop-cs2/6fc49646-f115-4614-a2ca-47f459db9506.png', 'image/png']],
   ['/desktop/apps/photoshop/icons.png', ['../docs/references/photoshop-cs2/adobe-photoshop-6-0-07.png', 'image/png']],
   ['/desktop/apps/photoshop/launch.png', ['../docs/references/photoshop-cs2/adobe-photoshop-6-0-01.png', 'image/png']],
@@ -46,6 +47,12 @@ const routes = new Map([
   ['/assets/user.png', [iconFolder + 'User Account.png', 'image/png']],
   ['/assets/wallpaper.jpg', ['../public/assets/wallpapers/Windows_XP - Wallpaper_hd.jpg', 'image/jpeg']],
 ]);
+for (const name of await readdir(new URL('../public/assets/cursors/', import.meta.url))) {
+  if (!/^[a-z0-9-]+\.(png|svg)$/.test(name)) continue;
+  routes.set('/assets/cursors/' + name, ['../public/assets/cursors/' + name,
+    name.endsWith('.svg') ? 'image/svg+xml' : 'image/png']);
+}
+
 for (const icon of await readdir(new URL(iconFolder, import.meta.url))) {
   if (icon.endsWith('.png')) {
     routes.set('/desktop/icons/' + encodeURIComponent(icon), [iconFolder + icon, 'image/png']);

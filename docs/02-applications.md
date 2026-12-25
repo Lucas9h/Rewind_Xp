@@ -189,3 +189,26 @@ Données communes à demander pour chaque sujet :
 - Parcours réversible : il doit être possible de revenir au bureau, à l'accueil des sites et aux listes de contenus.
 - Tests de non-régression du bureau et des applications après tout changement.
 - Vérification de la lisibilité des textes, des images et de leurs légendes à la résolution cible, à déterminer.
+
+## Curseurs du système
+
+La session et le bureau partagent les [curseurs classiques](../public/assets/cursors/README.md).
+Les fenêtres restaurées offrent huit directions de redimensionnement avec une souris.
+Le lancement Photoshop affiche le sablier, fixe en mode mouvement réduit.
+
+### Photoshop — Navigation sur le plan de travail
+
+La molette zoome sous le pointeur de 5 à 1 600 %. Glisser avec l’outil Main,
+Espace ou le bouton central déplace la vue. La zone grise et la miniature
+du Navigateur permettent aussi de déplacer la vue. Le bouton du taux de zoom
+en bas à gauche ajuste et recentre. Chaque étude conserve son cadrage en
+mémoire pendant la navigation entre onglets, indépendamment des calques.
+
+### Photoshop — Informations sur le visuel
+
+La colonne de droite montre par défaut Informations au-dessus de Layers.
+La fiche suit le document actif et revient en haut au changement d’étude.
+Seul son contenu défile. Le menu Window permet de remplacer temporairement
+la fiche par Navigator, Color ou History et de revenir à Informations.
+
+**Design validé le 25 décembre 2026 pour la V1.** Conserver la présentation actuelle de Photoshop, y compris Informations au-dessus de Layers, pour les prochaines revues du contenu et de l’expérience.
