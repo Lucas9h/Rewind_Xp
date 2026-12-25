@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rewind XP · Comparateur visuel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#edead9;color:#14233b;font:13px Tahoma,Arial,sans-serif}
+header,section,footer,label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,section,footer{padding:7px 12px;border-bottom:1px solid #b5af9c;box-shadow:inset 0 1px #fff}
+header{background:linear-gradient(#4289ee,#0750be 70%,#144895);color:white;text-shadow:1px 1px #153d77}
+h1{font-size:15px;margin:0 auto 0 0}
+section{gap:8px 18px}
+select,button,input{font:inherit;accent-color:#175dcc}
+select,button,input[type=number]{background:white;border:1px solid #8197b5;padding:4px}
+button,input::file-selector-button{border:1px solid #405e89;border-radius:3px;padding:4px 9px;background:linear-gradient(white,#e3e1d3);cursor:pointer}
+button:hover{box-shadow:inset 0 0 0 2px #ffbf54}
+input[type=file]{width:180px}
+input[type=number]{width:72px}
+input[type=range]{width:115px}
+main{position:relative;flex:1;min-height:180px;background:#515969}
+#scroll{position:absolute;inset:0;overflow:auto;padding:21px 0 0 21px}
+#image{display:block;cursor:crosshair;image-rendering:pixelated}
+#rulers{position:absolute;left:0;top:0;pointer-events:none}
+#empty{position:absolute;top:40%;color:white;text-align:center;width:100%;pointer-events:none}
+footer{gap:16px;min-height:39px}
+output{font:12px monospace}
+i{display:inline-block;width:15px;height:15px;border:1px solid #7d827c;vertical-align:middle;margin-right:5px}
+#status{margin-left:auto}
+</style>
+<header><h1>Rewind XP · Comparateur visuel</h1><span id="source">Fichiers locaux</span></header>
+<section>
+<label>Référence <input type="file" id="ref" accept="image/*"></label>
+<label>Reproduction <input type="file" id="current" accept="image/*"></label>
+<span id="status" role="status"></span>
+</section>
+<section>
+<label>Vue <select id="mode">
+<option value="overlay">Superposition</option><option value="split">Avant / après</option>
+<option value="difference">Différence brute</option><option value="report" disabled>Carte du rapport</option>
+<option value="a">Référence</option><option value="b">Reproduction</option></select></label>
+<label><span id="mixLabel">Opacité</span><input id="mix" type="range" value="50"><output id="pct">50 %</output></label>
+<label>Zoom <select id="zoom"><option value="fit">Ajuster</option>
+<option value=".5">50 %</option><option value="1">100 %</option><option value="2">200 %</option>
+<option value="4">400 %</option><option value="8">800 %</option></select></label>
+<label>Décalage X <input type="number" id="x" value="0"></label>
+<label>Y <input type="number" id="y" value="0"></label>
+<button id="reset">Réinitialiser</button>
+<select id="zones" hidden aria-label="Examiner une zone" title="Pixels différents dans chaque zone du rapport initial"></select>
+</section>
+<main>
+<div id="scroll"><canvas id="image" width="0" height="0"></canvas></div>
+<canvas id="rulers"></canvas>
+<div id="empty">Choisissez une référence et une reproduction pour comparer les images.</div>
+</main>
+<footer>
+<output id="pos">X — Y —</output>
+<span>Référence <i id="ca"></i><output id="va">—</output></span>
+<span>Reproduction <i id="cb"></i><output id="vb">—</output></span>
+<span id="guide">Cliquez pour fixer un repère et mesurer un écart.</span>
+</footer>
+<script>
+const $ = id => document.getElementById(id)
+const canvas = $('image'), ctx = canvas.getContext('2d'), area = $('scroll')
+const ruler = $('rulers'), pen = ruler.getContext('2d')
+const mode = $('mode'), mix = $('mix'), zoom = $('zoom')
+const images = {}, versions = {}
+let scale = 1, pin = null, pointer = null
+const offset = axis => Math.round($(axis).valueAsNumber || 0)
+
+async function load(key, url) {
+  const version = versions[key] = (versions[key] || 0) + 1
+  const img = new Image()
+  img.src = url
+  try {
+    await img.decode()
+    if (versions[key] !== version) return
+    const layer = document.createElement('canvas')
+    layer.width = img.naturalWidth
+    layer.height = img.naturalHeight
+    layer.getContext('2d', {willReadFrequently:true}).drawImage(img, 0, 0)
+    images[key] = layer
+    draw()
+  } catch {
+    if (versions[key] === version) $('source').textContent = 'Chargement impossible · ' + key
+  } finally {
+    if (url.startsWith('blob:')) URL.revokeObjectURL(url)
+  }
+}
+
+function draw() {
+  const {a,b,diff} = images
+  const dx = offset('x'), dy = offset('y')
+  const map = mode.querySelector('[value=report]')
+  map.disabled = !diff || !a || !b || dx !== 0 || dy !== 0
+  $('zones').hidden = map.disabled || !$('zones').options.length
+  if (mode.value === 'report' && map.disabled) mode.value = 'difference'
+  const view = mode.value
+  mix.disabled = !['overlay','split'].includes(view)
+  $('mixLabel').textContent = view === 'split' ? 'Séparation' : 'Opacité'
+  $('pct').textContent = mix.value + ' %'
+  if (!a && !b) return
+  $('empty').hidden = true
+  const size = img => img ? img.width + ' × ' + img.height : '—'
+  $('status').textContent = size(a) + ' / ' + size(b) + ' px'
+  const w = Math.max(a?.width || 0,b?.width || 0)
+  const h = Math.max(a?.height || 0,b?.height || 0)
+  canvas.width = w
+  canvas.height = h
+  const cut = Math.round(w * mix.value / 100)
+  if (view === 'report') ctx.drawImage(diff,0,0)
+  else {
+    if (a && view !== 'b') ctx.drawImage(a,0,0)
+    if (b && view !== 'a') {
+      ctx.save()
+      if (view === 'split') {
+        ctx.beginPath()
+        ctx.rect(cut,0,w-cut,h)
+        ctx.clip()
+      }
+      if (view === 'overlay' && a) ctx.globalAlpha = mix.value / 100
+      if (view === 'difference') ctx.globalCompositeOperation = 'difference'
+      ctx.drawImage(b,dx,dy)
+      ctx.restore()
+    }
+  }
+  resize()
+}
+
+function resize() {
+  if (!canvas.width) return
+  const box = area.parentElement
+  scale = Number(zoom.value) || Math.min((box.clientWidth-22)/canvas.width,(box.clientHeight-22)/canvas.height,1)
+  canvas.style.width = canvas.width * scale + 'px'
+  canvas.style.height = canvas.height * scale + 'px'
+  ruler.width = area.clientWidth
+  ruler.height = area.clientHeight
+  guides()
+}
+
+function guides() {
+  const w = ruler.width, h = ruler.height
+  const sx = area.scrollLeft, sy = area.scrollTop
+  pen.clearRect(0,0,w,h)
+  pen.fillStyle = '#e4e9f1'
+  pen.fillRect(0,0,w,21)
+  pen.fillRect(0,0,21,h)
+  pen.fillStyle = '#334660'
+  pen.font = '10px monospace'
+  const step = Math.max(10,Math.ceil(45 / scale / 10)*10)
+  function ticks(start,end) {
+    for(let i = Math.floor(start / scale / step)*step; i*scale-start < end; i+=step) {
+      const px = Math.round(21+i*scale-start)
+      if (px<21) continue
+      pen.fillRect(px,13,1,8)
+      pen.fillText(i,px+2,11)
+    }
+  }
+  ticks(sx,w)
+  pen.save()
+  pen.transform(0,1,-1,0,21,0)
+  ticks(sy,h)
+  pen.restore()
+  if(mode.value === 'split') {
+    pen.fillStyle = '#ffcb28'
+    pen.fillRect(21+Math.round(canvas.width*mix.value/100)*scale-sx,21,1,h)
+  }
+  if(pin) {
+    pen.fillStyle = '#00dcff'
+    pen.fillRect(21+pin.x*scale-sx,0,1,h)
+    pen.fillRect(0,21+pin.y*scale-sy,w,1)
+  }
+  $('guide').textContent = pin ? 'Repère ('+pin.x+', '+pin.y+') · Cliquez pour retirer' : 'Cliquez pour fixer un repère et mesurer un écart.'
+  if(!pointer) return
+  const {x,y} = pointer
+  $('pos').textContent = 'X '+x+' Y '+y+(pin ? ' · ΔX '+(x-pin.x)+' ΔY '+(y-pin.y) : '')
+  for(const key of ['a','b']) {
+    const layer = images[key]
+    const u = key==='a' ? x : x-offset('x'), v = key==='a' ? y : y-offset('y')
+    let hex = ''
+    if(layer && u>=0 && v>=0 && u<layer.width && v<layer.height) {
+      const pixel = layer.getContext('2d').getImageData(u,v,1,1).data
+      hex = '#'+Array.from(pixel.slice(0,3), c=>c.toString(16).padStart(2,'0')).join('').toUpperCase()
+    }
+    $('c'+key).style.background = hex
+    $('v'+key).textContent = hex || '—'
+  }
+}
+
+canvas.onpointermove = event => {
+  pointer = {x:Math.floor(event.offsetX/scale), y:Math.floor(event.offsetY/scale)}
+  guides()
+}
+canvas.onclick = event => {
+  canvas.onpointermove(event)
+  pin = pin ? null : pointer
+  guides()
+}
+area.onscroll = guides
+new ResizeObserver(resize).observe(area.parentElement)
+for(const field of [mode,mix,$('x'),$('y')]) field.oninput = draw
+zoom.onchange = resize
+$('reset').onclick = () => {
+  $('zones').selectedIndex = 0
+  pin = null
+  mode.value = 'overlay'
+  zoom.value = 'fit'
+  mix.value = 50
+  $('x').value = $('y').value = 0
+  draw()
+}
+for(const [id,key] of [['ref','a'],['current','b']]) {
+  $(id).onchange = event => {
+    const file = event.target.files[0]
+    if(!file) return
+    versions.diff = (versions.diff || 0)+1
+    delete images.diff
+    $('source').textContent = 'Fichiers locaux'
+    load(key,URL.createObjectURL(file))
+  }
+}
+const report = new URLSearchParams(location.search).get('report')
+if(report && /^[a-zA-Z0-9_-]+$/.test(report)) {
+  $('source').textContent = 'Rapport · '+report
+  fetch('./reports/'+report+'/report.json').then(response=>response.json()).then(({regions})=>{
+    const zones = $('zones')
+    zones.add(new Option('Vue entière',''))
+    for (const [name,box] of Object.entries(regions))
+      zones.add(new Option(name+' · '+box.percent.toLocaleString('fr-FR')+' % différents',name))
+    zones.onchange = () => {
+      const box = regions[zones.value]
+      zoom.value = box ? '2' : 'fit'
+      resize()
+      area.scrollTo(box ? box.x*scale : 0,box ? box.y*scale : 0)
+    }
+    draw()
+  }).catch(()=>{ $('zones').hidden = true })
+  for(const [key,name] of Object.entries({a:'reference', b:'current', diff:'diff'}))
+    load(key,'./reports/'+report+'/'+name+'.png')
+}
+</script>
+</html>

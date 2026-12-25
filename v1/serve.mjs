@@ -8,6 +8,9 @@ const host = '127.0.0.1';
 const port = Number(process.env.PORT ?? 4174);
 const iconFolder = '../public/assets/icons/Windows_XP - Icons_Kit/';
 const routes = new Map([
+  ['/desktop/icons/Photoshop6.png', ['../docs/references/photoshop-cs2/6fc49646-f115-4614-a2ca-47f459db9506.png', 'image/png']],
+  ['/desktop/apps/photoshop/icons.png', ['../docs/references/photoshop-cs2/adobe-photoshop-6-0-07.png', 'image/png']],
+  ['/desktop/apps/photoshop/launch.png', ['../docs/references/photoshop-cs2/adobe-photoshop-6-0-01.png', 'image/png']],
   ['/', ['./index.html', 'text/html; charset=utf-8']],
   ['/design-system.css', ['./design-system.css', 'text/css; charset=utf-8']],
   ['/styles.css', ['./styles.css', 'text/css; charset=utf-8']],

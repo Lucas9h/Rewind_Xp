@@ -1150,3 +1150,55 @@ vers la fiche UGC du Guide affichent 2 h 03.
 **18 décembre 2026 — VALIDÉ par le responsable du projet.** Le chantier
 d’interface et de fonctionnement du lecteur Windows Media est terminé pour
 la V1. Les révisions à venir portent sur les médias et les contenus éditoriaux.
+
+### 25 décembre 2026 — Contrôle local de la V1
+
+Après lancement avec `node v1/serve.mjs`, une requête GET sur http://127.0.0.1:4174/ renvoie HTTP 200. Les trois tests de `node --test v1/desktop/windows.test.mjs` passent. Ce contrôle ne couvre pas le parcours dans le navigateur.
+
+### 25 décembre 2026 — Comparaison visuelle de Photoshop
+
+[Mode d’emploi et reproduction](../tools/visual/README.md). Trois tests unitaires passent avec `npm test`. Dans Chrome 159 sur macOS ARM, `npm run compare` a capturé Photoshop à 1 270 × 918 sans CRT. Le titre mesure 29 px dans la V1 contre environ 40 px dans la bande de référence. Les documents ouverts diffèrent. Aucune note de design déduite.
+
+Après `npm run baseline`, `npm run check` a relevé zéro pixel différent selon Pixelmatch sur la seconde capture de la V1. Témoin local expérimental. Dans le comparateur, contrôle des deux rapports, de la carte et du zoom sur les palettes. En mode manuel, deux exemplaires de 06-photoshop.png donnent la même couleur au point (9, 7) à 800 %. Les autres applications restent à automatiser.
+
+### 25 décembre 2026 — Photoshop, cadre et palettes
+
+Depuis tools/visual, `npm run compare` avec Chrome à 1 270 × 918 sans CRT.
+Part de pixels différents de la référence historique, avant puis après les retouches
+du cadre, des outils et des palettes.
+
+| Zone | Avant | Après |
+| --- | ---: | ---: |
+| Titre | 75,2 % | 11,6 % |
+| Menus | 16,3 % | 10,0 % |
+| Options | 36,8 % | 18,1 % |
+| Outils | 56,8 % | 30,4 % |
+| Palettes | 49,0 % | 41,1 % |
+| Statut | 33,7 % | 21,2 % |
+
+Avec la V1 sur 4174, `node smoke.mjs` a exercé les quatre outils, le changement
+d’étude, le verrouillage, la palette Historique, les notes et les deux exports
+JPEG de l’étude iPod (468 × 646) à 1 270, 700 et 500 px de large avec CRT.
+Les trois tests de fenêtres et les trois tests du comparateur passent.
+L’ancien témoin local est conservé pour comparaison. Le contenu des documents
+et les onglets diffèrent volontairement. Validation graphique à faire.
+
+### 25 décembre 2026 — Retour au cadre XP commun dans Photoshop
+
+Les écarts du tableau précédent précèdent ce changement volontaire. Après `npm run compare` dans tools/visual, contrôle de la barre de 29 px, du pictogramme et des boutons dans la capture Chrome. `node smoke.mjs` passe aux trois largeurs et les trois tests de fenêtres passent.
+
+**25 décembre 2026 — Couleurs XP de Photoshop.** Capture renouvelée avec `npm run compare`. Après harmonisation des bleus, `node smoke.mjs` passe à 1 270, 700 et 500 px dans Chrome depuis tools/visual.
+
+### 25 décembre 2026 — Interface et lancement de Photoshop 6
+
+Depuis tools/visual, npm run compare capture la fenêtre à 1 024 × 738 après
+le lancement. Avec la V1 sur 4174, node smoke.mjs vérifie le chargement,
+la mesure rectangulaire, la fermeture de la sélection, les outils, les couches,
+les calques, l’historique, les notes et les exports à 1 270, 700 et 500 px.
+À 1 270 px, restaurer ne rejoue pas le lancement. Fermer puis rouvrir le
+rejoue. Fermeture pendant le lancement vérifiée. Les trois tests des fenêtres
+et les trois tests du comparateur passent. La validation graphique reste ouverte.
+
+**25 décembre 2026 — Lancement différé.** Dans tools/visual, node smoke.mjs confirme à 1 270, 700 et 500 px que la fenêtre et le bouton Photoshop sont absents pendant le lancement, puis que l’application fonctionne. À 1 270 px, Échap annule le lancement et une restauration ne le rejoue pas. Les trois tests des fenêtres passent.
+
+**25 décembre 2026 — Raccourci Photoshop.** Dans Chrome sur /desktop/, contrôle visuel de l’icône Photoshop 6.0 de 48 × 48 px. Le double-clic affiche le lancement puis la fenêtre.

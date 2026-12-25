@@ -1,0 +1,19 @@
+{
+  "name": "rewind-visual",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compare": "node run.mjs compare",
+    "baseline": "node run.mjs baseline",
+    "check": "node run.mjs check",
+    "viewer": "node viewer.mjs",
+    "test": "node --test *.test.mjs",
+    "pair": "node run.mjs pair"
+  },
+  "devDependencies": {
+    "jpeg-js": "0.4.4",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0"
+  }
+}

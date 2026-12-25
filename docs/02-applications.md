@@ -1,5 +1,7 @@
 # 02 — Spécifications fonctionnelles par application
 
+Le [tableau de suivi](09-suivi-applications.md) distingue les validations du design, du contenu et de l’expérience dans chaque application avant les finitions globales.
+
 **Dernière synthèse : 18/11/2026**  
 **Les intentions VALIDÉES ci-dessous ne prouvent pas que les fonctions sont implémentées.** Pour chacune, vérifier le prototype avant toute modification.
 
@@ -131,7 +133,13 @@ contenus de la médiathèque et des fiches.
 photographie. La galerie DeviantArt et la passerelle de publication depuis
 Photoshop sont retirées de la V1. Photoshop enregistre ses JPEG localement.
 
-## Photoshop CS2 — Graphisme
+## Adobe Photoshop — Graphisme
+
+Le cadre Windows XP reste commun aux applications. À chaque ouverture,
+afficher brièvement le démarrage de Photoshop 6.0 puis l’espace de travail
+de la capture 07. Garder les onglets jointifs, les palettes accolées et les
+notes pédagogiques. La sélection rectangulaire mesure une zone du document
+sans modifier ses pixels. Le panneau Couches présente les aperçus RVB.
 
 Les cinq documents suivent le chapitre 03 de la présentation du groupe.
 Chaque toile contient un seul calque avec le visuel principal, à ses dimensions
@@ -154,7 +162,7 @@ Les fonctions disponibles sont actives. Les autres commandes et familles de
 sous-menus sont affichées comme boutons désactivés. L’export JPEG direct et les
 notes d’analyse restent accessibles dans File et Window. Les réglages
 supplémentaires propres à chaque outil restent à définir.
-[Capture de référence](references/photoshop-cs2/Photoshop_Ref_Interface.jpg)
+[Capture de référence](references/photoshop-cs2/adobe-photoshop-6-0-07.png)
 [Relevé des raccourcis et commandes de Photoshop CS2 pour Windows (2005)](https://morris-photographics.com/photoshop/shortcuts/downloads/PSCS2_Keyboard_Shortcuts_PC.pdf)
 [Adobe Photoshop CS2 Classroom in a Book (2005)](https://sc.edu/study/colleges_schools/medicine/research/research_facilities/instrumentation_resource_facility/images_and_documents/aobe_photoshop_manual.pdf)
 

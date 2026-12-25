@@ -1,5 +1,7 @@
 # Rewind XP — Reprendre le projet
 
+**[Suivi des validations par application et des finitions globales](09-suivi-applications.md)**
+
 **État de la V1 au 1er décembre 2026**
 
 Rewind XP est une expérience pédagogique sur la culture graphique des années
@@ -33,7 +35,7 @@ sur `http://127.0.0.1:4173/`. Les corrections courantes concernent la V1.
 | Bureau | Google Earth, globe interactif, cinq lieux et fiches agrandissables | Validée |
 | Accueil IE7 | eBay, dix objets documentés dont quatre issus des recherches du groupe, avec filtres et galeries | V1 validée, contenu mis à jour |
 | Bureau | Windows Media Player, lecteur de fichiers locaux et six fiches | Validée |
-| Bureau | Photoshop CS2, cinq études de graphisme du groupe, calques, notes d’analyse et export JPEG local | Intégrée, à valider |
+| Bureau | Adobe Photoshop, cinq études de graphisme du groupe, calques, notes d’analyse et export JPEG local | Intégrée, à valider |
 
 La validation indique un arbitrage du responsable. Les contrôles et les
 vérifications navigateur encore à faire figurent dans la roadmap.
@@ -46,7 +48,7 @@ vérifications navigateur encore à faire figurent dans la roadmap.
 | [v1/design-system.css](../v1/design-system.css) | Typographie, couleurs de texte et focus partagés entre la page et le bureau. |
 | [v1/desktop/desktop.js](../v1/desktop/desktop.js) | Registre des applications, menus, raccourcis et accessoires. |
 | [v1/desktop/windows.mjs](../v1/desktop/windows.mjs) | Fenêtres, focus, barre des tâches et libération des ressources à la fermeture. |
-| [v1/desktop/apps/](../v1/desktop/apps/) | Modules IE7 et ses sites, Google Earth, Windows Media Player et Photoshop CS2. |
+| [v1/desktop/apps/](../v1/desktop/apps/) | Modules IE7 et ses sites, Google Earth, Windows Media Player et Adobe Photoshop. |
 | [public/assets/](../public/assets/) | Icônes du kit, logo Windows XP, fond Bliss et police VT323 avec sa licence. Les URLs consommées par la V1 sont définies dans [son serveur local](../v1/serve.mjs). |
 
 Pour la reprise, ouvrir Photoshop depuis le bureau, déplacer et masquer des

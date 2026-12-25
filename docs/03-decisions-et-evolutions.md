@@ -172,3 +172,27 @@ Pour chaque nouvelle décision, ajouter : `DATE — STATUT — Objet : décision
 - **VALIDÉ.** Le responsable du projet juge l’application aboutie après les
   ajustements de l’interface et des commandes. Conserver cette version comme
   référence pour la V1. Seuls les contenus restent à faire évoluer.
+
+## 25 décembre 2026 — Validation des applications en trois volets
+
+- **VALIDÉ.** Suivre séparément le design, le contenu et l’expérience de chaque
+  application pour rendre visibles les éléments restant à approuver. Une fois
+  les trois volets validés partout, passer aux finitions globales, notamment
+  le lancement, les transitions et la fin. Voir le [suivi](09-suivi-applications.md).
+
+- **VALIDÉ — 25 décembre 2026.** Pour distinguer les finitions graphiques restantes des validations de la V1, suivre les estimations du responsable pour le design seul. Internet Explorer 7 et Wikipédia sont à 80 %, DaFont et Google Earth à 60 %, eBay à 70 %, Windows Media Player à 100 % et Photoshop CS2 à 50 %.
+
+## 25 décembre 2026 — Barre de titre Photoshop
+
+**VALIDÉ.** Pour assurer la cohérence du bureau, Photoshop utilise la barre de titre et les boutons communs aux fenêtres XP. Le style CS2 reste propre à l’intérieur de l’application.
+
+**25 décembre 2026 — VALIDÉ.** Harmoniser également les éléments internes de Photoshop avec le bleu XP du bureau. Réutiliser les couleurs de cadre et les dégradés système.
+
+## 25 décembre 2026 — Référence principale de Photoshop
+
+**VALIDÉ.** Adopter adobe-photoshop-6-0-07.png pour guider la reproduction.
+Prévoir un court lancement inspiré de photoshop-versions-history.jpeg.
+Conserver le cadre XP partagé et les aménagements de navigation du projet.
+Le délai et la présentation précise restent ajustables.
+
+**25 décembre 2026 — VALIDÉ.** Afficher le lancement de Photoshop sur le bureau avant de créer sa fenêtre et son bouton de barre des tâches afin de laisser le bureau visible.

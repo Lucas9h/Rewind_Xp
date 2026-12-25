@@ -3,7 +3,7 @@ import { createWindowManager } from './windows.mjs';
 import { mountInternetExplorer } from './apps/internet/internet.mjs';
 import { mountEarth } from './apps/earth/earth.mjs';
 import { mountMediaPlayer } from './apps/media/player.mjs';
-import { mountPhotoshop } from './apps/photoshop/photoshop.mjs';
+import { launchPhotoshop, mountPhotoshop } from './apps/photoshop/photoshop.mjs';
 import { readSession, saveSession } from '../session-state.mjs';
 
 (() => {
@@ -45,7 +45,7 @@ import { readSession, saveSession } from '../session-state.mjs';
     calculator: {title:'Calculatrice',icon:'Calculator',w:287,h:340, mount: renderCalculator},
     mediaplayer:{title:'Lecteur Windows Media',icon:'Windows Media Player',w:890,h:625,mount:mountMediaPlayer},
     photoshop: {
-      title: 'Adobe Photoshop CS2', icon: 'Paint', w: 1110, h: 705,
+      title: 'Adobe Photoshop', icon: 'Paint', desktopIcon: 'Photoshop6', w: 1110, h: 705,
       mount(win, signal) {
         mountPhotoshop(win, signal, {
           initialDocument: window.parent !== window ? readSession().photoshopDocument : undefined,
@@ -87,7 +87,7 @@ import { readSession, saveSession } from '../session-state.mjs';
         ${menuEntry('internet','Courrier électronique','Mail','Outlook Express','pinned')}
         <div class="start-line"></div>
         ${menuEntry('mediaplayer','Lecteur Windows Media','Windows Media Player','','program-item')}
-        ${menuEntry('photoshop','Adobe Photoshop CS2','Paint','','program-item')}
+        ${menuEntry('photoshop','Adobe Photoshop','Paint','','program-item')}
         ${menuEntry('internet','MSN','Microsoft News','','program-item')}
         ${menuEntry('messenger','Windows Messenger','Messenger','','program-item')}
         ${menuEntry('tour','Visite guidée de Windows XP','Windows Guided Tour','','program-item')}
@@ -118,7 +118,7 @@ import { readSession, saveSession } from '../session-state.mjs';
       ['explorer','Accessoires','Folder Close','›'],
       ['internet','Internet Explorer','Internet Explorer',''],
       ['earth','Google Earth','Globe',''],
-      ['photoshop','Adobe Photoshop CS2','Paint',''],
+      ['photoshop','Adobe Photoshop','Paint',''],
       ['mediaplayer','Lecteur Windows Media','Windows Media Player',''],
       ['notepad','Bloc-notes','Nodepad',''],
       ['paint','Paint','Paint',''],
@@ -138,7 +138,7 @@ import { readSession, saveSession } from '../session-state.mjs';
   startButton.addEventListener('click',e=>{e.stopPropagation();showStart(!startOpen)});
 
   function renderIcons(){
-    $('#desktop-icons').innerHTML=desktopShortcuts.map(({key,x,y})=>`<div class="desktop-icon" data-shortcut="${key}" style="left:${x}px;top:${y}px" tabindex="0">${iconMarkup(apps[key].icon)}<span>${esc(apps[key].title)}</span></div>`).join('');
+    $('#desktop-icons').innerHTML=desktopShortcuts.map(({key,x,y})=>`<div class="desktop-icon" data-shortcut="${key}" style="left:${x}px;top:${y}px" tabindex="0">${iconMarkup(apps[key].desktopIcon ?? apps[key].icon)}<span>${esc(apps[key].title)}</span></div>`).join('');
     $$('.desktop-icon').forEach(el=>{
       el.addEventListener('click', e => {
         e.stopPropagation();
@@ -181,6 +181,12 @@ import { readSession, saveSession } from '../session-state.mjs';
     if (!app.mount) {
       hideStart();
       showBalloon(`${app.title} sera ajouté dans une prochaine étape.`);
+      return;
+    }
+    if (id === 'photoshop' && !windows.get(id)) {
+      hideStart();
+      hideContext();
+      launchPhotoshop(dialogLayer, () => windows.open(id, app));
       return;
     }
     windows.open(id, app);
